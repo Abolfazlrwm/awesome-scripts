@@ -8,6 +8,21 @@ All notable releases of this repository. Every entry matches a published [GitHub
 
 ---
 
+## [Unreleased] — 🛠 Engineering Quality — planned as v1.30.0
+
+- **Pipeline test suite (41 tests)** — `tools/tests/`: catalog parser units, README ↔ catalog ↔ filesystem integration, secrets-hygiene rules, sitemap generation; offline, deterministic, and wired into CI as a new **Pipeline unit tests** job
+- **Real bug caught by the suite** — the committed `sitemap.xml` was stale (`bots/proxy-join-toolkit` missing); `generate_sitemap.py` gained a `--check` mode (lastmod-insensitive) and the **Validate**/**Release** workflows now gate it
+- **Release integrity** — releases now ship a `SHA256SUMS.txt` checksum file next to the ZIPs
+- **CI hardening** — the Lint workflow received least-privilege `permissions:`; Dependabot now also covers `pip` (`requirements-dev.txt`)
+- **Site accessibility** — `:focus-visible` ring, skip links and `prefers-reduced-motion` support on all four pages; duplicate `id="codeSearchLink"`/`id="statsLink"` fixed (the language toggle was rewriting whole anchors at runtime and destroying the icons)
+- **Mobile overflow fixed** — `header-actions` gained `flex-wrap` on every page; `compare.html` overflowed a 375 px viewport by 62 px → measured **0 px overflow on all pages** after the fix
+- **Stale hardcoded counts eliminated** — compare EN said "138", FA still said "۱۰۹", the 404 page said "109" and the release chip fallback said "v1.23"; UI strings are now derived from the catalog at runtime (`faNum()` helper for Persian digits), meta descriptions corrected to 192
+- **PWA** — service worker `VERSION` bumped to `as-v1.30.0` (was pinned at v1.22.0) and the precache shell now covers `search.html` + `stats.html`
+- **Documentation** — `docs/ARCHITECTURE.md` (Mermaid pipeline diagram, payload table, CI gates), `docs/DEVELOPMENT.md` (add-a-project recipe, site/a11y contract, regeneration matrix, release checklist), README Testing + Roadmap sections (EN + FA), CONTRIBUTING refresh (stale "74+" counter replaced, sitemap/pytest steps, docs pointers)
+- **Secrets-fixture hygiene** — test fixtures are split at the source so the repo-level scanner stays green with zero rule weakening and zero path exclusions
+
+کیفیت مهندسی: suite تست ۴۱تایی برای pipeline، گیت تازگی sitemap، چک‌سام SHA256 در ریلیزها، سخت‌سازی CI، دسترس‌پذیری (skip link، focus ring، reduced-motion) در چهار صفحه، رفع سرریز ۶۲ پیکسلی موبایل در compare و حذف کامل شمارنده‌های کهنه؛ مستندات معماری و توسعه و بخش‌های Testing/Roadmap هم اضافه شدند.
+
 ## [v1.29.0] — 2026-11-25 — 🛠 Professional Polish — vector banners & metadata refresh
 
 - **New vector banner** (`assets/banner.svg`) now heads the root README — crisp on any screen, and the numbers finally match the catalog: the terminal reads `validate: 192/192 projects green` (was 49/49) and the language chips show `+8 more` (was +5)
