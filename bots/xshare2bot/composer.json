@@ -5,7 +5,7 @@
     "require": {
         "nutgram/nutgram": "4.10.0",
         "illuminate/database": "10.28.0",
-        "symfony/cache": "6.3.5"
+        "symfony/cache": "6.4.40"
     },
     "homepage": "https://github.com/devdasher/xshare2bot",
     "license": "MIT",
