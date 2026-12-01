@@ -50,7 +50,7 @@
   .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:var(--text); }
   .brand .logo { font-size:22px; }
   .brand small { color:var(--muted); font-weight:600; }
-  .header-actions { margin-inline-start:auto; display:flex; gap:8px; align-items:center; }
+  .header-actions { margin-inline-start:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; max-width:100%; }
   .icon-btn {
     padding:8px 14px; border-radius:999px; cursor:pointer; user-select:none;
     background:var(--card); border:1px solid var(--line); color:var(--text);
@@ -99,9 +99,19 @@
     .kpis { grid-template-columns:repeat(2, 1fr); }
     .bar-row .nm { width:105px; }
   }
+
+  /* Accessibility: keyboard focus ring, skip link, reduced motion */
+  :focus-visible { outline:2px solid var(--a1,var(--accent,#6c8cff)); outline-offset:2px; }
+  .skip-link { position:absolute; left:-9999px; top:0; z-index:9999; background:var(--a1,var(--accent,#6c8cff)); color:#071018; padding:10px 18px; border-radius:0 0 12px 0; font-weight:700; text-decoration:none; }
+  .skip-link:focus-visible { left:0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    html { scroll-behavior:auto !important; }
+  }
 </style>
 </head>
 <body data-theme="dark">
+<a class="skip-link" href="#main">Skip to content · پرش به محتوا</a>
 <header class="site">
   <div class="header-inner">
     <a class="brand" href="./"><span class="logo">🤖</span><span>Awesome&nbsp;Scripts</span><small id="tSub"></small></a>
@@ -114,7 +124,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
     <h1 id="tTitle">📊 Stats &amp; Growth</h1>
     <p id="tDesc"></p>
@@ -164,7 +174,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var H = window.AWESOME_STATS_HISTORY || { releases: [], langs: {}, months: [] };
   var S = window.AWESOME_STATS || { totals: {}, projects: {} };
-  var C = window.AWESOME_CATALOG || { projects: [], count: 138 };
+  var C = window.AWESOME_CATALOG || { projects: [], count: 0 };
   var bySlug = {};
   C.projects.forEach(function (p) { bySlug[p.slug] = p; });
   var PAL = ["#6c8cff", "#8f6cff", "#34d399", "#fbbf24", "#f472b6",

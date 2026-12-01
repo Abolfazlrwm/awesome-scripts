@@ -1,4 +1,5 @@
 <?php
+/* ==============================
 * 📬 Telegram: @Abolfazl_rwm — ⚠️ استفاده، ویرایش و بازنشر فقط با ذکر منبع مجاز است؛ حذف این اعتبار اجازه نمی‌شود
 * Use, edit and redistribute only with attribution to @Abolfazl_rwm.
 * ============================== */
@@ -13,7 +14,7 @@ Channel: @botbiso
 */
 // تنظیمات اولیه
 define('BOT_TOKEN', 'توکن');
-define('ADMIN_ID', ایدی عددی ادمین);
+define('ADMIN_ID', 0); //ایدی عددی ادمین
 define('CHANNEL_LINK', 'ایدی چنل ');
 define('DB_FILE', 'users.json');
 

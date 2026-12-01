@@ -1,4 +1,5 @@
 <?php
+/* ==============================
 * 📬 Telegram: @Abolfazl_rwm — ⚠️ استفاده، ویرایش و بازنشر فقط با ذکر منبع مجاز است؛ حذف این اعتبار اجازه نمی‌شود
 * Use, edit and redistribute only with attribution to @Abolfazl_rwm.
 * ============================== */
@@ -160,9 +161,6 @@ function getPinterestMedia($url, $return_url = true) {
     $response = file_get_contents($api_url);
     return json_decode($response, true)['download_url'];
  }
-
- return 'error';
-}
 
 function formatTime($seconds)
 {
