@@ -1,9 +1,10 @@
-/* awesome-scripts service worker — v1.22.0
+/* awesome-scripts service worker — v1.30.0
    App shell precache + stale-while-revalidate for same-origin GETs;
-   network-first for navigations with cached-shell fallback (offline OK). */
-var VERSION = "as-v1.22.0";
+   network-first for navigations with cached-shell fallback (offline OK).
+   Bump VERSION on every release that changes shell files. */
+var VERSION = "as-v1.30.0";
 var SHELL = [
-  "./", "./compare.html", "./manifest.json",
+  "./", "./compare.html", "./search.html", "./stats.html", "./manifest.json",
   "./data/catalog.js", "./data/stats.js",
   "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png"
 ];
