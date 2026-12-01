@@ -8,7 +8,7 @@ All notable releases of this repository. Every entry matches a published [GitHub
 
 ---
 
-## [Unreleased] — 🛠 Engineering Quality — planned as v1.30.0
+## [v1.30.0] — 2026-12-01 — 🛠 Engineering Quality — pipeline test suite, release checksums, a11y & docs
 
 - **Pipeline test suite (41 tests)** — `tools/tests/`: catalog parser units, README ↔ catalog ↔ filesystem integration, secrets-hygiene rules, sitemap generation; offline, deterministic, and wired into CI as a new **Pipeline unit tests** job
 - **Real bug caught by the suite** — the committed `sitemap.xml` was stale (`bots/proxy-join-toolkit` missing); `generate_sitemap.py` gained a `--check` mode (lastmod-insensitive) and the **Validate**/**Release** workflows now gate it
