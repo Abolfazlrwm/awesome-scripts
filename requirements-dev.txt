@@ -1,3 +1,3 @@
 # Dev-only dependencies for the pipeline test suite (tools/tests/).
 # The runtime tooling in tools/ is stdlib-only on purpose.
-pytest>=8.0
+pytest>=9.2.0
