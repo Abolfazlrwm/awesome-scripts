@@ -50,7 +50,7 @@
   .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:var(--text); }
   .brand .logo { font-size:22px; }
   .brand small { color:var(--muted); font-weight:600; }
-  .header-actions { margin-inline-start:auto; display:flex; gap:8px; align-items:center; }
+  .header-actions { margin-inline-start:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; max-width:100%; }
   .icon-btn {
     padding:8px 14px; border-radius:999px; cursor:pointer; user-select:none;
     background:var(--card); border:1px solid var(--line); color:var(--text);
@@ -174,7 +174,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var H = window.AWESOME_STATS_HISTORY || { releases: [], langs: {}, months: [] };
   var S = window.AWESOME_STATS || { totals: {}, projects: {} };
-  var C = window.AWESOME_CATALOG || { projects: [], count: 138 };
+  var C = window.AWESOME_CATALOG || { projects: [], count: 0 };
   var bySlug = {};
   C.projects.forEach(function (p) { bySlug[p.slug] = p; });
   var PAL = ["#6c8cff", "#8f6cff", "#34d399", "#fbbf24", "#f472b6",
