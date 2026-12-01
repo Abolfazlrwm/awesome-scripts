@@ -353,13 +353,38 @@ python tools/validate_projects.py
 # rebuild the global code-search index consumed by search.html
 python tools/generate_code_index.py
 
+# regenerate sitemap.xml (root + every servable project page)
+python tools/generate_sitemap.py          # --check mode guards staleness in CI
+
 # rebuild the release-history dataset for stats.html
 python tools/generate_stats_history.py
 ```
 
-Both checks run automatically on every push and PR via the **Validate** workflow, and tagged
+All gates run automatically on every push and PR via the **Validate** workflow, and tagged
 versions (`v*`) are turned into [GitHub Releases](https://github.com/Abolfazlrwm/awesome-scripts/releases)
-with notes and a source ZIP by the **Release** workflow.
+with notes, a source ZIP and SHA256 checksums by the **Release** workflow.
+
+### 🧪 Testing
+
+The pipeline itself is covered by an offline, deterministic pytest suite — parser units,
+README ↔ catalog ↔ filesystem integration, secrets-hygiene rules and the sitemap generator:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tools/tests -q
+```
+
+Architecture and day-to-day development guides live in
+[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) and [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
+
+## 🗺 Roadmap
+
+Direction, not promises — each step ships as a MINOR release when it is ready:
+
+- **More curated batches** — new sources are reviewed, sanitized (secrets → placeholders), documented and released as versioned batches; spam/abuse tools are refused on purpose
+- **Stronger quality gate** — the validation pipeline (README quality, secrets hygiene, catalog/sitemap freshness, link checks) keeps growing; every new check lands with tests in `tools/tests/`
+- **Deeper site features** — richer filtering and comparison in the live gallery, driven entirely by the generated catalog data
+- **Live-demo coverage** — every web tool ships a working GitHub Pages demo; bots get copy-paste setup guides instead (they need real tokens, which are never committed)
 
 ## 🤝 Contributing
 
@@ -618,11 +643,34 @@ python tools/validate_projects.py
 # ایندکس جست‌وجوی کد را برای search.html از نو بساز
 python tools/generate_code_index.py
 
+# بازتولید sitemap.xml (ریشه + همه‌ی صفحات پروژه‌ی قابل‌سرو)
+python tools/generate_sitemap.py          # حالت --check در CI از کهنگی جلوگیری می‌کند
+
 # مجموعه‌داده‌ی تاریخچه‌ی ریلیزها را برای stats.html از نو بساز
 python tools/generate_stats_history.py
 ```
 
-هر دو چک به‌صورت خودکار روی هر پش و PR با ورک‌فلو **Validate** اجرا می‌شوند و تگ‌های نسخه (`v*`) با ورک‌فلو **Release** به [ریلیز گیت‌هاب](https://github.com/Abolfazlrwm/awesome-scripts/releases) با یادداشت و فایل ZIP تبدیل می‌شوند.
+همه‌ی این گیت‌ها به‌صورت خودکار روی هر پش و PR با ورک‌فلو **Validate** اجرا می‌شوند و تگ‌های نسخه (`v*`) با ورک‌فلو **Release** به [ریلیز گیت‌هاب](https://github.com/Abolfazlrwm/awesome-scripts/releases) با یادداشت، فایل ZIP و چک‌سام SHA256 تبدیل می‌شوند.
+
+### 🧪 تست
+
+خود pipeline هم پوشش تست دارد — یک suite با pytest، آفلاین و deterministic (واحدهای پارسر، سازگاری README ↔ کاتالوگ ↔ فایل‌سیستم، قوانین بهداشت سکرت و مولد sitemap):
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tools/tests -q
+```
+
+راهنمای معماری و توسعه‌ی روزمره در [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) و [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md) است.
+
+### 🗺 نقشه راه
+
+جهت‌گیری، نه قول — هر مورد آماده شد به‌صورت یک ریلیز MINOR منتشر می‌شود:
+
+- **دسته‌های منتخب جدید** — سورس‌های تازه بررسی، پاک‌سازی (سکرت → placeholder)، مستندسازی و به‌صورت دسته‌ی نسخه‌دار منتشر می‌شوند؛ ابزارهای اسپم/آزاری عمداً رد می‌شوند
+- **دروازه‌ی کیفیت قوی‌تر** — pipeline ولیدیشن (کیفیت README، بهداشت سکرت، تازگی کاتالوگ/sitemap، چک لینک‌ها) مدام بزرگ‌تر می‌شود؛ هر چک جدید با تست در `tools/tests/` می‌آید
+- **قابلیت‌های عمیق‌تر سایت** — فیلتر و مقایسه‌ی غنی‌تر در گالری زنده، همه با داده‌ی کاتالوگ تولیدشده
+- **پوشش دموی زنده** — هر ابزار وب دموی کاری GitHub Pages دارد؛ بات‌ها به‌جای دمو راهنمای نصب کپی‌وشده می‌گیرند (به توکن واقعی نیاز دارند که هرگز کامیت نمی‌شود)
 
 ### 🚀 شروع سریع
 
