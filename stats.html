@@ -99,9 +99,19 @@
     .kpis { grid-template-columns:repeat(2, 1fr); }
     .bar-row .nm { width:105px; }
   }
+
+  /* Accessibility: keyboard focus ring, skip link, reduced motion */
+  :focus-visible { outline:2px solid var(--a1,var(--accent,#6c8cff)); outline-offset:2px; }
+  .skip-link { position:absolute; left:-9999px; top:0; z-index:9999; background:var(--a1,var(--accent,#6c8cff)); color:#071018; padding:10px 18px; border-radius:0 0 12px 0; font-weight:700; text-decoration:none; }
+  .skip-link:focus-visible { left:0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    html { scroll-behavior:auto !important; }
+  }
 </style>
 </head>
 <body data-theme="dark">
+<a class="skip-link" href="#main">Skip to content · پرش به محتوا</a>
 <header class="site">
   <div class="header-inner">
     <a class="brand" href="./"><span class="logo">🤖</span><span>Awesome&nbsp;Scripts</span><small id="tSub"></small></a>
@@ -114,7 +124,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
     <h1 id="tTitle">📊 Stats &amp; Growth</h1>
     <p id="tDesc"></p>
