@@ -24,5 +24,27 @@ jobs:
       - name: Check catalog data is up to date
         run: python tools/generate_catalog.py --check
 
+      - name: Check sitemap is up to date
+        run: python tools/generate_sitemap.py --check
+
       - name: Validate project folders & secrets hygiene
         run: python tools/validate_projects.py
+
+  pipeline-tests:
+    name: Pipeline unit tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dev dependencies
+        run: pip install --disable-pip-version-check -r requirements-dev.txt
+
+      - name: Run pipeline test suite
+        run: python -m pytest tools/tests -q

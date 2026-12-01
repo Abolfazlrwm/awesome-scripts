@@ -1,4 +1,5 @@
 <?php
+/* ==============================
 * 📬 Telegram: @Abolfazl_rwm — ⚠️ استفاده، ویرایش و بازنشر فقط با ذکر منبع مجاز است؛ حذف این اعتبار اجازه نمی‌شود
 * Use, edit and redistribute only with attribution to @Abolfazl_rwm.
 * ============================== */
@@ -10,7 +11,7 @@ error_reporting(0);
 ob_implicit_flush(1);
 date_default_timezone_set('Asia/Tehran');
 //--------[Your Config]--------//
-$DeRtK = [*[ADMIN]*]; //ایدی ادمین
+$DeRtK = [0]; //ایدی ادمین //ایدی ادمین
 $FdCvBn = "[*[TOKEN]*]"; //توکن ربات
 define('TDKVSN',$FdCvBn);
 //------------------------------------------------------------------------------

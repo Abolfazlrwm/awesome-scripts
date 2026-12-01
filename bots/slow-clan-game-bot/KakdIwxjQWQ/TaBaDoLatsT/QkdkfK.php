@@ -1,4 +1,5 @@
 <?php
+/* ==============================
 * 📬 Telegram: @Abolfazl_rwm — ⚠️ استفاده، ویرایش و بازنشر فقط با ذکر منبع مجاز است؛ حذف این اعتبار اجازه نمی‌شود
 * Use, edit and redistribute only with attribution to @Abolfazl_rwm.
 * ============================== */
@@ -276,7 +277,7 @@ $porsant = "0.2";
 }
 /////////////------//////////
 if(file_exists("DaTaBoT/ZiRtExT.txt")){
-$idbot = [*[USERNAME]*];
+$idbot = ["mybot"]; //یوزرنیم ربات;
 $ZiRtExT = file_get_contents("DaTaBoT/ZiRtExT.txt");
 $ZiRtExT = str_replace('NAME',$first,$ZiRtExT);
 $ZiRtExT = str_replace('LAST',$last,$ZiRtExT);

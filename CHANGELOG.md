@@ -8,13 +8,39 @@ All notable releases of this repository. Every entry matches a published [GitHub
 
 ---
 
-## [v1.28.0] — ۱۹۲ پروژه
+## [v1.30.0] — 2026-12-01 — 🛠 Engineering Quality — pipeline test suite, release checksums, a11y & docs
+
+- **Pipeline test suite (41 tests)** — `tools/tests/`: catalog parser units, README ↔ catalog ↔ filesystem integration, secrets-hygiene rules, sitemap generation; offline, deterministic, and wired into CI as a new **Pipeline unit tests** job
+- **Real bug caught by the suite** — the committed `sitemap.xml` was stale (`bots/proxy-join-toolkit` missing); `generate_sitemap.py` gained a `--check` mode (lastmod-insensitive) and the **Validate**/**Release** workflows now gate it
+- **Release integrity** — releases now ship a `SHA256SUMS.txt` checksum file next to the ZIPs
+- **CI hardening** — the Lint workflow received least-privilege `permissions:`; Dependabot now also covers `pip` (`requirements-dev.txt`)
+- **Site accessibility** — `:focus-visible` ring, skip links and `prefers-reduced-motion` support on all four pages; duplicate `id="codeSearchLink"`/`id="statsLink"` fixed (the language toggle was rewriting whole anchors at runtime and destroying the icons)
+- **Mobile overflow fixed** — `header-actions` gained `flex-wrap` on every page; `compare.html` overflowed a 375 px viewport by 62 px → measured **0 px overflow on all pages** after the fix
+- **Stale hardcoded counts eliminated** — compare EN said "138", FA still said "۱۰۹", the 404 page said "109" and the release chip fallback said "v1.23"; UI strings are now derived from the catalog at runtime (`faNum()` helper for Persian digits), meta descriptions corrected to 192
+- **PWA** — service worker `VERSION` bumped to `as-v1.30.0` (was pinned at v1.22.0) and the precache shell now covers `search.html` + `stats.html`
+- **Documentation** — `docs/ARCHITECTURE.md` (Mermaid pipeline diagram, payload table, CI gates), `docs/DEVELOPMENT.md` (add-a-project recipe, site/a11y contract, regeneration matrix, release checklist), README Testing + Roadmap sections (EN + FA), CONTRIBUTING refresh (stale "74+" counter replaced, sitemap/pytest steps, docs pointers)
+- **Secrets-fixture hygiene** — test fixtures are split at the source so the repo-level scanner stays green with zero rule weakening and zero path exclusions
+
+کیفیت مهندسی: suite تست ۴۱تایی برای pipeline، گیت تازگی sitemap، چک‌سام SHA256 در ریلیزها، سخت‌سازی CI، دسترس‌پذیری (skip link، focus ring، reduced-motion) در چهار صفحه، رفع سرریز ۶۲ پیکسلی موبایل در compare و حذف کامل شمارنده‌های کهنه؛ مستندات معماری و توسعه و بخش‌های Testing/Roadmap هم اضافه شدند.
+
+## [v1.29.0] — 2026-11-25 — 🛠 Professional Polish — vector banners & metadata refresh
+
+- **New vector banner** (`assets/banner.svg`) now heads the root README — crisp on any screen, and the numbers finally match the catalog: the terminal reads `validate: 192/192 projects green` (was 49/49) and the language chips show `+8 more` (was +5)
+- **`banner.png` and `og-banner.png` re-rendered** from the same design, so every page and card that embeds them (site header/og images, stats, search, compare) shows correct counters too; `og-banner.svg` is added as the editable source of the social preview
+- **Repo metadata refresh** — description now advertises 192 projects (was 109) and topics gained `telethon`, `aiogram`, `userbot`, `lua` for search discoverability
+- **Changelog consistency** — the v1.28.0 entry was completed to the house format (date, `138 → 192` range, English summary mirroring the Persian bullets)
+
+بنر برداری جدید با شمارنده‌های به‌روز (۱۹۲/۱۹۲ و ۱۲ زبان) سرِ README نشست؛ نسخه‌های PNG و بنر social preview از همان طرح بازتولید شدند تا همه‌جا اعداد درست باشند؛ توضیحات ریپو به ۱۹۲ پروژه به‌روز شد و تاپیک‌های telethon/aiogram/userbot/lua برای جست‌وجو اضافه شدند؛ ورودی v1.28.0 نیز به قالب استاندارد CHANGELOG کامل شد.
+
+## [v1.28.0] — 2026-11-23 — 📦 54 new projects from the fifth upload batch — 138 → 192
 
 - **۵۴ پروژه‌ی جدید از دسته‌ی پنجم آپلودها**: ۴۹ بات تلگرام و ۵ ابزار وب — از سلف‌های پلاگین‌محور (SelfSaz با ۸۷ پلاگین، Source-Arz با ۱۸۶ پلاگین)، تبچی MadelineProto و بازی مافیا تا یوزربات Lua با موتور tdlua، APIهای عمومی و دایرکتوری وب‌سرویس
 - **زبان جدید Lua** به مجموعه اضافه شد (اکنون ۱۲ زبان) و ابزارهای آماری/جستجو برای آن به‌روزرسانی شدند
 - **بهداشت سکرت‌ها**: ۲۵ توکن بات، ۶ api_hash، ۸ api_id، ۸ رمز دیتابیس و کلیدهای سرویس در سورس‌های اصلی placeholder شدند
 - **پاک‌سازی حرفه‌ای**: باینری ۵۲ مگابایتی tdlua و دیتاهای اجرایی (db/pyc/room-data) حذف، بنر ۴.۷ مگابایتی فشرده، vendor با composer بازسازی می‌شود
 - همه‌ی پروژه‌ها attribution و بخش «🔒 ذکر منبع» دارند؛ ۵ آیتم هم‌خانواده‌ی پروژه‌های موجود اضافه نشد و افزونه‌ی تجاری Dokan Pro به‌دلیل کپی‌رایت منتشر نشد
+
+Fifty-four new projects from the fifth upload batch — 49 Telegram bots and 5 web tools — brought the catalog from 138 to 192; **Lua** joins the language list (now 12). Secrets hygiene: 25 bot tokens, 6 api_hash values, 8 api_id values, 8 database passwords and service keys were replaced with documented placeholders — revoke the originals. Cleanup: the 52 MB tdlua binary, runtime data (db/pyc/room-data) and a 4.7 MB banner were dropped; composer vendor directories are rebuilt on install. Every project README carries attribution and a 🔒 "ذکر منبع" section; 5 near-duplicate items and the commercial Dokan Pro plugin were refused on purpose.
 
 ## [v1.27.0] — 2026-11-23 — 📦 21 new projects from the second upload batch — 117 → 138
 

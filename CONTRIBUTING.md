@@ -24,10 +24,14 @@ python tools/new_project.py my-new-bot --lang python   # python | php | node | w
 
 ```bash
 python tools/generate_catalog.py       # بازتولید data/catalog.json و data/catalog.js
-python tools/validate_projects.py      # باید ۷۴+/۷۴+ سبز و «README/catalog consistency» پاس بشه
+python tools/generate_sitemap.py       # فقط اگر صفحات index.html پروژه‌ها تغییر کردند
+python tools/validate_projects.py      # باید همه‌ی پروژه‌ها سبز و «README/catalog consistency» پاس بشه
+python -m pytest tools/tests -q        # suite تست pipeline (نیازمند pip install -r requirements-dev.txt)
 ```
 
 > 📌 **نکته:** هر پروژه باید یک خط تماس شامل `Telegram: @Abolfazl_rwm` در README خودش داشته باشه و تبلیغ یا اسم شخص ثالث دیگه‌ای در کد یا مستندات نباید باشه.
+
+راهنمای کامل کار روی مخزن (ابزارها، سایت، قرارداد a11y، چک‌لیست ریلیز) در [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md) و معماری pipeline در [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) است.
 
 ## 🐛 گزارش باگ یا پیشنهاد
 

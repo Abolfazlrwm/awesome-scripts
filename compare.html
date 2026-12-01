@@ -9,17 +9,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awesome Scripts">
 <meta property="og:title" content="⚖️ Project Matrix — Awesome Scripts">
-<meta property="og:description" content="All 138 projects side-by-side — files, lines, size and demo status — with advanced filters, sorting and 4-way comparison.">
+<meta property="og:description" content="All 192 projects side-by-side — files, lines, size and demo status — with advanced filters, sorting and 4-way comparison.">
 <meta property="og:url" content="https://abolfazlrwm.github.io/awesome-scripts/compare.html">
 <meta property="og:image" content="https://abolfazlrwm.github.io/awesome-scripts/assets/og-banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="⚖️ Project Matrix — Awesome Scripts">
-<meta name="twitter:description" content="All 138 projects side-by-side — files, lines, size and demo status — with advanced filters, sorting and 4-way comparison.">
+<meta name="twitter:description" content="All 192 projects side-by-side — files, lines, size and demo status — with advanced filters, sorting and 4-way comparison.">
 <meta name="twitter:image" content="https://abolfazlrwm.github.io/awesome-scripts/assets/og-banner.png">
 <!-- Telegram: @Abolfazl_rwm -->
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Project Matrix — Awesome Scripts</title>
-<meta name="description" content="Compare all 138 projects side by side — files, lines of code, size, live demos and source links.">
+<meta name="description" content="Compare all 192 projects side by side — files, lines of code, size, live demos and source links.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
 <style>
   :root {
@@ -59,7 +59,7 @@
   .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:var(--text); }
   .brand .logo { font-size:22px; }
   .brand small { color:var(--muted); font-weight:600; }
-  .header-actions { margin-inline-start:auto; display:flex; gap:8px; align-items:center; }
+  .header-actions { margin-inline-start:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; max-width:100%; }
   .icon-btn {
     padding:8px 14px; border-radius:999px; cursor:pointer; user-select:none;
     background:var(--card); border:1px solid var(--line); color:var(--text);
@@ -184,15 +184,25 @@
     .filters input[type="search"] { min-width:140px; }
     .cm-panel { padding:16px 14px 24px; }
   }
+
+  /* Accessibility: keyboard focus ring, skip link, reduced motion */
+  :focus-visible { outline:2px solid var(--a1,var(--accent,#6c8cff)); outline-offset:2px; }
+  .skip-link { position:absolute; left:-9999px; top:0; z-index:9999; background:var(--a1,var(--accent,#6c8cff)); color:#071018; padding:10px 18px; border-radius:0 0 12px 0; font-weight:700; text-decoration:none; }
+  .skip-link:focus-visible { left:0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    html { scroll-behavior:auto !important; }
+  }
 </style>
 </head>
 <body data-theme="dark">
+<a class="skip-link" href="#main">Skip to content · پرش به محتوا</a>
 <header class="site">
   <div class="header-inner">
     <a class="brand" href="./"><span class="logo">🤖</span><span>Awesome&nbsp;Scripts</span><small id="tSub"></small></a>
     <div class="header-actions">
-      <a class="icon-btn" href="search.html" id="codeSearchLink">🔍 <span id="codeSearchLink">Code</span></a>
-      <a class="icon-btn" href="stats.html" id="statsLink">📊 <span id="statsLink">Stats</span></a>
+      <a class="icon-btn" href="search.html">🔍 <span id="codeSearchLink">Code</span></a>
+      <a class="icon-btn" href="stats.html">📊 <span id="statsLink">Stats</span></a>
       <a class="icon-btn" href="https://github.com/Abolfazlrwm/awesome-scripts" target="_blank" rel="noopener">⭐ GitHub</a>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀️</button>
       <button class="icon-btn" id="langBtn" type="button" aria-label="Toggle language">فا</button>
@@ -200,7 +210,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
     <h1 id="tTitle">⚖️ Project Matrix</h1>
     <p id="tDesc"></p>
@@ -277,13 +287,15 @@
   var REPO = "https://github.com/Abolfazlrwm/awesome-scripts";
   var $ = function (id) { return document.getElementById(id); };
   var projects = data.projects || [];
+  var N = projects.length; // single source for every "All N projects" string
+  var faNum = function (n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
   var bySlug = {};
   projects.forEach(function (p) { bySlug[p.slug] = p; });
 
   var T = {
     en: {
-      sub: "· Matrix", title: "⚖️ Project Matrix", desc: "All 138 projects, measured — filter, sort, and compare up to 4 side by side.",
-      search: "Search 138 projects…", all: "All categories", lang: "All languages",
+      sub: "· Matrix", title: "⚖️ Project Matrix", desc: "All " + N + " projects, measured — filter, sort, and compare up to 4 side by side.",
+      search: "Search " + N + " projects…", all: "All categories", lang: "All languages",
       demo: "▶ has demo", prev: "🖼 has preview", loc: "LOC", sort: [
         ["loc", "LOC ↓"], ["files", "Files ↓"], ["bytes", "Size ↓"], ["name", "Name A→Z"]
       ],
@@ -298,8 +310,8 @@
       proj: "projects", gen: "Stats generated", made: "Made with ♥ — open the", gallery: "interactive gallery", themeLight: "☀️", themeDark: "🌙", faBtn: "فا", code: "🔍 Code", stats: "📊 Stats"
     },
     fa: {
-      sub: "· ماتریس", title: "⚖️ ماتریس پروژه‌ها", desc: "هر ۱۰۹ پروژه با اعداد واقعی — فیلتر، مرتب‌سازی و مقایسه‌ی ۴تایی کنار هم.",
-      search: "جست‌وجو در ۱۰۹ پروژه…", all: "همه‌ی دسته‌ها", lang: "همه‌ی زبان‌ها",
+      sub: "· ماتریس", title: "⚖️ ماتریس پروژه‌ها", desc: "هر " + faNum(N) + " پروژه با اعداد واقعی — فیلتر، مرتب‌سازی و مقایسه‌ی ۴تایی کنار هم.",
+      search: "جست‌وجو در " + faNum(N) + " پروژه…", all: "همه‌ی دسته‌ها", lang: "همه‌ی زبان‌ها",
       demo: "▶ دمودار", prev: "🖼 عکس‌دار", loc: "LOC", sort: [
         ["loc", "خط کد ↓"], ["files", "فایل ↓"], ["bytes", "حجم ↓"], ["name", "نام الف→ی"]
       ],
