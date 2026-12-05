@@ -3,10 +3,10 @@
 # 🤖 Awesome Scripts
 
 <p align="center"><img src="assets/banner.svg" alt="awesome-scripts banner" width="100%"></p>
-**192 complete, ready-to-run projects — Telegram bots, web tools & desktop utilities — each in its own folder with a step-by-step setup guide.**
+**201 complete, ready-to-run projects — Telegram bots, web tools & desktop utilities — each in its own folder with a step-by-step setup guide.**
 
 <p align="center"><img src="assets/gallery.png" alt="project gallery" width="88%"></p>
-![Projects](https://img.shields.io/badge/projects-192-blue)
+![Projects](https://img.shields.io/badge/projects-201-blue)
 ![License](https://img.shields.io/github/license/Abolfazlrwm/awesome-scripts)
 [![Lint](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml)
 [![Validate](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml)
@@ -21,7 +21,7 @@
 </div>
 
 > [!NOTE]
-> **Scope: community utility collection.** 192 small, practical scripts, bots
+> **Scope: community utility collection.** 201 small, practical scripts, bots
 > and tools — breadth, not depth. This is not where I demonstrate engineering
 > depth; the flagship projects are pinned on [my profile](https://github.com/Abolfazlrwm).
 
@@ -36,9 +36,9 @@
 **[▶ مشاهده‌ی زنده‌ی همه‌ی پروژه‌ها](https://abolfazlrwm.github.io/awesome-scripts/)** — جست‌وجوی زنده، فیلتر دسته/زبان، علاقه‌مندی‌ها و پیش‌نمایش واقعی داخل مودال؛ انتشار خودکار با **GitHub Actions** در هر push.
 <p align="center"><a href="https://abolfazlrwm.github.io/awesome-scripts/"><img src="assets/site-demo.gif" alt="walkthrough — search, live preview, project matrix" width="85%"></a></p>
 
-**⏱ 40-second walkthrough** — live search → in-modal product preview → the **⚖️ [Project Matrix](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: all 192 projects measured (files · lines of code · size) with advanced filters and side-by-side comparison of up to 4 projects.
+**⏱ 40-second walkthrough** — live search → in-modal product preview → the **⚖️ [Project Matrix](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: all 201 projects measured (files · lines of code · size) with advanced filters and side-by-side comparison of up to 4 projects.
 
-**⏱ ویدیوی چهل‌ثانیه‌ای** — جست‌وجوی زنده → پیش‌نمایش محصول داخل مودال → **⚖️ [ماتریس پروژه‌ها](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: همه‌ی ۱۹۲ پروژه با تعداد فایل، خط کد و حجم + فیلترهای پیشرفته و مقایسه‌ی کنارِ‌هم تا ۴ پروژه.
+**⏱ ویدیوی چهل‌ثانیه‌ای** — جست‌وجوی زنده → پیش‌نمایش محصول داخل مودال → **⚖️ [ماتریس پروژه‌ها](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: همه‌ی ۲۰۱ پروژه با تعداد فایل، خط کد و حجم + فیلترهای پیشرفته و مقایسه‌ی کنارِ‌هم تا ۴ پروژه.
 
 **📲 PWA & shareable views** — the gallery installs as an app (service worker, offline shell) and every search/filter combo is a shareable URL — try `?q=tetris&demo=1` or `?fa=1`. The header has a 🎲 random-project button, a 🚀 latest-release chip and ⬇️ one-click ZIP download.
 
@@ -48,9 +48,9 @@
 
 **🔍 جست‌وجوی کد** — جست‌وجوی grep-مانند در **همه‌ی ۱٬۲۶۰ فایل سورس** (~۴۱۹ هزار خط) تمام پروژه‌ها: هر شناسه، رشته یا کامنت — مثلاً [`aiogram`](https://abolfazlrwm.github.io/awesome-scripts/search.html?q=aiogram) — با لینک مستقیم به فایل و خط دقیق در گیت‌هاب؛ ایندکس از قبل ساخته و فشرده شده (~۵.۳ مگابایت، با Service Worker آفلاین هم می‌ماند).
 
-**📊 Stats & Growth** — [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) measures the whole history straight from git: one data point per release tag (38 projects / 53k lines at v1.0.0 → 192 / 425k today), language share, top-15 biggest projects and the monthly commit pulse. Zero chart libraries — hand-rolled SVG, bilingual, offline.
+**📊 Stats & Growth** — [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) measures the whole history straight from git: one data point per release tag (38 projects / 53k lines at v1.0.0 → 201 / 430k today), language share, top-15 biggest projects and the monthly commit pulse. Zero chart libraries — hand-rolled SVG, bilingual, offline.
 
-**📊 آمار و رشد** — صفحه‌ی [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) کل تاریخچه را مستقیم از گیت اندازه می‌گیرد: یک نقطه به‌ازای هر ریلیز (۳۸ پروژه/۵۳ هزار خط در v1.0.0 → ۱۹۲/۴۲۵ هزار خط امروز)، سهم زبان‌ها، ۱۵ پروژه‌ی بزرگ‌تر و ضربان ماهانه‌ی کامیت‌ها؛ بدون هیچ کتابخانه‌ی نمودار — SVG دست‌ساز، دوزبانه و آفلاین.
+**📊 آمار و رشد** — صفحه‌ی [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) کل تاریخچه را مستقیم از گیت اندازه می‌گیرد: یک نقطه به‌ازای هر ریلیز (۳۸ پروژه/۵۳ هزار خط در v1.0.0 → ۲۰۱/۴۲۵ هزار خط امروز)، سهم زبان‌ها، ۱۵ پروژه‌ی بزرگ‌تر و ضربان ماهانه‌ی کامیت‌ها؛ بدون هیچ کتابخانه‌ی نمودار — SVG دست‌ساز، دوزبانه و آفلاین.
 
 
 ## 🎬 Try it in one click — محصولات شاخص
@@ -124,7 +124,7 @@ Most bots only need a token from [@BotFather](https://t.me/BotFather) and an adm
 
 ## 📦 Catalog
 
-### 🤖 Telegram bots — 136
+### 🤖 Telegram bots — 142
 
 | Project | Lang | What it does |
 | --- | --- | --- |
@@ -265,8 +265,14 @@ Most bots only need a token from [@BotFather](https://t.me/BotFather) and an adm
 | [mafia-game-bot](./bots/mafia-game-bot) | PHP | Mafia party game — 9/12-player modes, role distribution, day/night |
 | [vak-sms-bot](./bots/vak-sms-bot) | PHP | Buy virtual numbers via the vak-sms service, read OTPs, cancel orders |
 | [makoran-chat-bot](./bots/makoran-chat-bot) | PHP | Anonymous chat with random pairing, reports and an RTL payment panel |
+| [what-i-own-bot](./bots/what-i-own-bot) | Python | Replica of @WhatIOwnBot — native request-chat buttons list the channels & groups you own or administer; zero database |
+| [gfw-music-bot](./bots/gfw-music-bot) | Python | Music bot on Aiogram 3 — search/stream/download via GFw Music API, DB cache, throttling middleware, Docker, own test suite |
+| [siko-userbot](./bots/siko-userbot) | Python | Modular kurigram userbot framework — ext/ plugin system (AI assistant, store, panel, secretary, guards), documented env config, MIT |
+| [her-self-builder](./bots/her-self-builder) | Python | Selfbot builder bot — spawns in-process pyrogram selfbots, AES-256-GCM session encryption, diamond economy, admin panel |
+| [stars-game-miniapp](./bots/stars-game-miniapp) | PHP | Telegram Stars game WebApp — 5×5 tic-tac-toe, multiplayer Arena & Crash, dice/rock games, referral commission, admin panel |
+| [siko-reaction-worker](./bots/siko-reaction-worker) | JavaScript | Cloudflare Worker reaction engine — emoji presets & strategies on channel posts via Bot API, embedded help page |
 
-### 🌐 Web tools — 49
+### 🌐 Web tools — 51
 
 | Project | Lang | What it does | Live demo |
 | --- | --- | --- | --- |
@@ -320,8 +326,10 @@ Most bots only need a token from [@BotFather](https://t.me/BotFather) and an adm
 | [wireguard-config-panel](./web/wireguard-config-panel) | HTML/CSS/JS | Single-file Persian panel for composing WireGuard configs |
 | [public-api-suite](./web/public-api-suite) | PHP | Bundle of standalone JSON APIs — Digikala search, OCR, temp mail and more |
 | [web-services-directory](./web/web-services-directory) | PHP | Web-services directory site with an admin panel and view stats |
+| [shomal-vip-landing](./web/shomal-vip-landing) | HTML/CSS/JS | Persian VPN-config shop landing — plans & pricing, discounts, support section, single-file RTL | [demo](https://abolfazlrwm.github.io/awesome-scripts/web/shomal-vip-landing/) |
+| [persian-gpt-ui](./web/persian-gpt-ui) | HTML/CSS/JS | Persian ChatGPT-style chat UI — bring-your-own OpenAI-compatible key, conversation history, Markdown, RTL | [demo](https://abolfazlrwm.github.io/awesome-scripts/web/persian-gpt-ui/) |
 
-### 🖥 Desktop tools — 7
+### 🖥 Desktop tools — 8
 
 | Project | Lang | What it does |
 | --- | --- | --- |
@@ -332,6 +340,7 @@ Most bots only need a token from [@BotFather](https://t.me/BotFather) and an adm
 | [bulk-renamer-cli](./desktop/bulk-renamer-cli) | Python | Safe bulk file renamer — numbered templates, regex, dry-run default, undo log |
 | [dupe-file-finder](./desktop/dupe-file-finder) | Python | Duplicate-file CLI — 3-phase hashing, wasted-space report, CSV export, safe delete |
 | [c-practice-projects](./desktop/c-practice-projects) | C | Two C learning exercises — substring check with strstr, 50-digit big-number arithmetic; Code::Blocks projects |
+| [nullx-scanner](./desktop/nullx-scanner) | Python | NullX v5 recon & vulnerability-detection CLI — ~70 detection checks, scope-enforced, rate-limited, stdlib-only, HTML/CSV reports; authorized targets only |
 
 > 🚧 More projects are on the way — hit **Star** / **Watch** to catch the new ones.
 
@@ -414,7 +423,7 @@ Released under the [MIT License](./LICENSE). If this collection saved you time, 
 
 ### 📦 فهرست پروژه‌ها
 
-#### 🤖 ربات‌های تلگرام (136)
+#### 🤖 ربات‌های تلگرام (142)
 
 | پروژه | زبان | توضیح کوتاه |
 | --- | --- | --- |
@@ -555,8 +564,14 @@ Released under the [MIT License](./LICENSE). If this collection saved you time, 
 | [🕵️‍♂️ مافیا](./bots/mafia-game-bot) | PHP | بازی مافیا ۹ و ۱۲ نفره با شب/روز و توزیع نقش |
 | [☎️ شماره vak-sms](./bots/vak-sms-bot) | PHP | خرید شماره مجازی و خواندن OTP از وب‌سرویس |
 | [💬 چت Makoran](./bots/makoran-chat-bot) | PHP | چت ناشناس با گزارش تخلف و پنل پرداخت RTL |
+| [🧭 مالکیت من](./bots/what-i-own-bot) | Python | باز‌سازی @WhatIOwnBot — دکمه‌های request-chat بومی، فهرست کانال و گروه‌هایی که مالک یا ادمین‌شان هستید؛ بدون دیتابیس |
+| [🎧 موزیک GFw](./bots/gfw-music-bot) | Python | ربات موزیک با Aiogram 3 — جستجو، استریم و دانلود از GFw Music API، کش دیتابیس، محدودیت نرخ، داکر و تست اختصاصی |
+| [🧩 سلف Siko](./bots/siko-userbot) | Python | فریم‌ورک ماژولار سلف‌باز kurigram — سیستم پلاگین ext/ (دستیار AI، فروشگاه، پنل، منشی، گارد)، پیکربندی env مستند، مجوز MIT |
+| [🛠 سازنده‌ی سلف](./bots/her-self-builder) | Python | ربات سازنده‌ی سلف — ساخت سلف‌های pyrogram درون‌پروسه‌ای، رمزنگاری سشن با AES-256-GCM، اقتصاد الماس، پنل ادمین |
+| [🎮 بازی استارز](./bots/stars-game-miniapp) | PHP | مینی‌اپ بازی با استارز تلگرام — دوز ۵×۵، آرنا و انفجار چندنفره، تاس و سنگ، کمیسیون معرفی، پنل ادمین |
+| [⚡ ری‌اکشن Siko](./bots/siko-reaction-worker) | JavaScript | سرویس ری‌اکشن روی Cloudflare Worker — پیش‌ست‌های ایموجی و استراتژی‌ها روی پست‌های کانال با Bot API، صفحه‌ی راهنما |
 
-#### 🌐 ابزارهای وب (49)
+#### 🌐 ابزارهای وب (51)
 
 | پروژه | زبان | توضیح کوتاه |
 | --- | --- | --- |
@@ -610,8 +625,10 @@ Released under the [MIT License](./LICENSE). If this collection saved you time, 
 | [🧾 پنل WireGuard](./web/wireguard-config-panel) | HTML/CSS/JS | صفحه‌ی تک‌فایلی فارسی ساخت کانفیگ WireGuard |
 | [🧫 مجموعه API](./web/public-api-suite) | PHP | بسته APIهای مستقل — دیجی‌کالا، OCR، ایمیل موقت و… |
 | [🗂 دایرکتوری وب‌سرویس](./web/web-services-directory) | PHP | سایت مرجع وب‌سرویس‌ها با پنل مدیریت و آمار بازدید |
+| [🛍 شمال وی‌آی‌پی](./web/shomal-vip-landing) | HTML/CSS/JS | لندینگ فروش کانفیگ و اشتراک وی‌پی‌ان — پلن‌ها و قیمت، تخفیف، بخش پشتیبانی؛ تک‌فایل و RTL |
+| [💬 جی‌پی‌تی فارسی](./web/persian-gpt-ui) | HTML/CSS/JS | رابط چت فارسی به سبک ChatGPT — کلید API سازگار با OpenAI خودتان، تاریخچه‌ی گفتگو، Markdown، RTL |
 
-#### 🖥 ابزارهای دسکتاپ (7)
+#### 🖥 ابزارهای دسکتاپ (8)
 
 | پروژه | زبان | توضیح کوتاه |
 | --- | --- | --- |
@@ -622,6 +639,7 @@ Released under the [MIT License](./LICENSE). If this collection saved you time, 
 | [📋 تاریخچه کلیپ‌بورد](./desktop/clipboard-history-manager) | Python | تاریخچه‌ی قابل‌جستجوی کلیپ‌بورد با سنجاق، حذف تکراری و ذخیره‌سازی JSON |
 | [🧬 یافتن فایل تکراری](./desktop/dupe-file-finder) | Python | یابنده‌ی فایل تکراری با هش سه‌مرحله‌ای، گزارش فضای هدررفته، خروجی CSV و حذف امن |
 | [🧮 تمرین‌های C](./desktop/c-practice-projects) | C | دو تمرین کلاسیک C — تشخیص زیررشته با strstr و محاسبات اعداد ۵۰ رقمی |
+| [🔎 NullX](./desktop/nullx-scanner) | Python | ابزار خط‌فرمانی ریکان و شناسایی آسیب‌پذیری NullX v5 — حدود ۷۰ چک تشخیصی، محدود به اسکوپ، محدودیت نرخ، کتابخانه‌ی استاندارد؛ فقط روی اهداف مجاز |
 
 > 🚧 در حال توسعه و افزودن سورس‌های جدید هستم — با **Star** و **Watch** از پروژه‌های تازه باخبر شوید.
 
