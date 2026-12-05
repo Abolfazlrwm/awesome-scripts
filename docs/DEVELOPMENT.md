@@ -30,7 +30,7 @@ python tools/validate_projects.py
 python -m pytest tools/tests -q
 ```
 
-5. **Ship** — one project per PR; CI runs Validate (catalog + sitemap + hygiene + tests), Lint (syntax across 8 languages) and CodeQL. The maintainer tags the merge as a new MINOR release.
+5. **Ship** — one project per PR; CI runs Validate (catalog + sitemap + hygiene + tests), Lint (Python, JavaScript and PHP syntax checks) and CodeQL. The current Lint workflow does not yet compile-check C#, C/C++, Java or Lua projects. The maintainer tags the merge as a new MINOR release.
 
 ## Working on the site
 
