@@ -1,0 +1,4 @@
+kurigram>=2.2
+tgcrypto
+uvloop; sys_platform != "win32"
+httpx>=0.27
