@@ -1,0 +1,4 @@
+aiohttp>=3.9
+Pillow>=10.0
+cryptography>=42.0
+kurigram>=2.0
