@@ -4,21 +4,21 @@ window.AWESOME_CATALOG = {
   "repo": "Abolfazlrwm/awesome-scripts",
   "repo_url": "https://github.com/Abolfazlrwm/awesome-scripts",
   "site_url": "https://abolfazlrwm.github.io/awesome-scripts/",
-  "generated_at": "2026-12-05T11:03:55+03:30",
-  "count": 201,
+  "generated_at": "2026-12-05T14:18:59+03:30",
+  "count": 208,
   "stats": {
     "categories": {
       "web-tool": 51,
-      "telegram-bot": 142,
+      "telegram-bot": 149,
       "desktop-tool": 8
     },
     "languages": {
       "HTML/CSS/JS": 41,
-      "Python": 82,
-      "PHP": 59,
+      "Python": 87,
+      "PHP": 60,
       "Lua": 1,
       "C": 1,
-      "JavaScript": 6,
+      "JavaScript": 7,
       "PowerShell": 1,
       "Node.js": 5,
       "HTML/CSS": 2,
@@ -531,6 +531,18 @@ window.AWESOME_CATALOG = {
       "preview": null
     },
     {
+      "slug": "darkself-bot",
+      "path": "bots/darkself-bot",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "DarkSelf Bot",
+      "description_en": "Single-file ~800KB Pyrogram selfbot — anti-delete, g4f AI assistant, yt-dlp downloads, Persian text shaping",
+      "demo": null,
+      "name_fa": "دارک‌سلف",
+      "description_fa": "سلف تک‌فایلی ~۸۰۰KB روی Pyrogram — ضدحذف، دستیار g4f، دانلود yt-dlp و متن فارسی",
+      "preview": null
+    },
+    {
       "slug": "dice-duel-bot",
       "path": "bots/dice-duel-bot",
       "category": "telegram-bot",
@@ -684,6 +696,18 @@ window.AWESOME_CATALOG = {
       "demo": null,
       "name_fa": "پروفایل Faker",
       "description_fa": "پروفایل تصادفی فارسی و عضویت چند اکانت با Telethon",
+      "preview": null
+    },
+    {
+      "slug": "faoxima-panel-bot",
+      "path": "bots/faoxima-panel-bot",
+      "category": "telegram-bot",
+      "language": "PHP",
+      "name_en": "Faoxima Panel Bot",
+      "description_en": "Mirza-refactored VPN shop bot — Marzban/x-ui/Hiddify/IBSng/WGDashboard panels, web admin, sub links, composer vendor",
+      "demo": null,
+      "name_fa": "فاکسیما",
+      "description_fa": "ریفکتور ربات میرزا — فروشگاه VPN چندپنلی (Marzban/x-ui/Hiddify/IBSng/WGDashboard)، پنل وب و لینک اشتراک",
       "preview": null
     },
     {
@@ -1239,6 +1263,18 @@ window.AWESOME_CATALOG = {
       "preview": "bots/multi-account-manager/docs/preview.png"
     },
     {
+      "slug": "neon-assistant-selfbot",
+      "path": "bots/neon-assistant-selfbot",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "Neon Assistant Selfbot",
+      "description_en": "Hybrid Telethon+PTB assistant selfbot — AI replies, translation, TTS, QR, news/prices, PV cleanup, neon inline panel",
+      "demo": null,
+      "name_fa": "سلف نئون",
+      "description_fa": "سلف دستیار ترکیبی Telethon+PTB — پاسخ AI، ترجمه، TTS، QR، اخبار/قیمت و پاک‌سازی PV",
+      "preview": null
+    },
+    {
       "slug": "nextpay-vpn-seller",
       "path": "bots/nextpay-vpn-seller",
       "category": "telegram-bot",
@@ -1275,6 +1311,18 @@ window.AWESOME_CATALOG = {
       "preview": null
     },
     {
+      "slug": "numberland-checker",
+      "path": "bots/numberland-checker",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "NumberLand Checker",
+      "description_en": "NumberLand.ir account checker — proxy support, rate-limit recovery, live captures (by professorzal, archived as-is)",
+      "demo": null,
+      "name_fa": "چکر نامبرلند",
+      "description_fa": "چکر اکانت NumberLand.ir — پشتیبانی پروکسی، ریکاوری rate-limit و کپچر زنده (اثر professorzal)",
+      "preview": null
+    },
+    {
       "slug": "parsi-ai-chat-bot",
       "path": "bots/parsi-ai-chat-bot",
       "category": "telegram-bot",
@@ -1284,6 +1332,18 @@ window.AWESOME_CATALOG = {
       "demo": null,
       "name_fa": "چت هوشمند پارسی",
       "description_fa": "چت AI خصوصی با شمارش مصرف و آمار روزانه",
+      "preview": null
+    },
+    {
+      "slug": "parsi-editor-bot",
+      "path": "bots/parsi-editor-bot",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "Parsi Editor Bot",
+      "description_en": "Image/PDF editor bot on PTB — watermark, resize/crop, 30+ PIL filters, banner maker, PDF convert/merge, SQLite state",
+      "demo": null,
+      "name_fa": "ادیتور پارسی",
+      "description_fa": "ربات ادیتور تصویر و PDF — واترمارک، resize/crop، بیش از ۳۰ فیلتر PIL، ساخت بنر و تبدیل/ادغام PDF",
       "preview": null
     },
     {
@@ -1719,6 +1779,18 @@ window.AWESOME_CATALOG = {
       "preview": null
     },
     {
+      "slug": "siko-crypto-worker",
+      "path": "bots/siko-crypto-worker",
+      "category": "telegram-bot",
+      "language": "JavaScript",
+      "name_en": "Siko Crypto Worker",
+      "description_en": "Cloudflare Worker crypto bot — live coin prices & portfolio on D1, full Persian deploy guide, serverless",
+      "demo": null,
+      "name_fa": "ورکر کریپتو سیکو",
+      "description_fa": "بات ارز دیجیتال روی Cloudflare Worker — قیمت لحظه‌ای و سبد روی D1، راهنمای فارسی",
+      "preview": null
+    },
+    {
       "slug": "siko-reaction-worker",
       "path": "bots/siko-reaction-worker",
       "category": "telegram-bot",
@@ -2076,6 +2148,18 @@ window.AWESOME_CATALOG = {
       "demo": null,
       "name_fa": "میل موقت",
       "description_fa": "wrapper تک‌فایلی روی API میل موقت temp-mail.io — صندوق یک‌بارمصرف با خروجی JSON",
+      "preview": null
+    },
+    {
+      "slug": "temp-mail-bot",
+      "path": "bots/temp-mail-bot",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "Temp Mail Bot",
+      "description_en": "Disposable-email bot on pyTeleBot — upstream mail API, inline inbox panel, retry-backed sessions, channel lock",
+      "demo": null,
+      "name_fa": "ایمیل موقت",
+      "description_fa": "ربات ایمیل یک‌بارمصرف — API سرویس، صندوق اینلاین، سشن retry-دار و قفل کانال",
       "preview": null
     },
     {
