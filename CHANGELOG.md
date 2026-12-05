@@ -8,6 +8,23 @@ All notable releases of this repository. Every entry matches a published [GitHub
 
 ---
 
+## [v1.31.0] — 2026-12-05 — 🆕 Nine New Projects — bots ×6 · web ×2 · desktop ×1
+
+- **what-i-own-bot** (Python) — clean from-scratch replica of @WhatIOwnBot: the bot's four request-chat buttons (channel/group × admin/owner) make the user's own client filter their chats; zero database, ships a smoke test
+- **gfw-music-bot** (Python) — music search/stream/download on Aiogram 3 via the GFw Music API, SQLite cache, throttling middleware, Docker + systemd deployment and its own test suite
+- **siko-userbot** (Python) — modular kurigram userbot framework (MIT): `core.py` + `ext/` plugin system (AI assistant with safety/prompt services, store, panel, secretary, presence, price, forwards, access), all config from a documented env file
+- **her-self-builder** (Python) — single-file selfbot builder: in-process pyrogram instances, AES-256-GCM + scrypt session encryption, diamond economy, multi-channel forced join, admin panel
+- **stars-game-miniapp** (PHP) — Telegram Stars game WebApp: 5×5 tic-tac-toe, multiplayer Arena & Crash, dice/rock games, referral commission, withdrawal lock, admin panel; PNG game assets included
+- **siko-reaction-worker** (JavaScript) — Cloudflare Worker reaction engine: emoji presets & named strategies on channel posts through the Bot API, embedded help page, stateless
+- **shomal-vip-landing** (HTML/CSS/JS) — Persian single-file landing for VPN config shops — plans, pricing, discounts, support; RTL, dependency-free, live demo
+- **persian-gpt-ui** (HTML/CSS/JS) — Persian ChatGPT-style chat UI — bring-your-own OpenAI-compatible key (stays in the browser), conversation history, Markdown, RTL, live demo
+- **nullx-scanner** (Python) — NullX v5 recon & vulnerability-**detection** CLI: ~70 checks, scope-enforced, rate-limited, stdlib-only, HTML/CSV reports; authorized targets only
+- **Hygiene** — one upload shipped a real bot token, `API_ID`/`API_HASH` and owner ID hardcoded as env fallbacks; all four were replaced with empty placeholders and documented before integration — the scanner stays **201/201 secrets-clean**
+- **Counters & assets** — every "192" prose counter, meta description and banner moved to **201** (142 bots · 51 web · 8 desktop); both banner PNGs re-rendered; `data/stats-history.js` now spans all 32 release points (v1.0.0 → v1.30.0) plus the current state; sitemap grew to 53 URLs (two new live demos)
+- One upload was **rejected** on purpose: an SMS-bomber that spams Telegram login codes at arbitrary phone numbers — harassment tooling, out of scope for this collection
+
+نُه پروژه‌ی تازه: شش ربات (بازسازی WhatIOwnBot، موزیک GFw، فریم‌ورک سلف‌باز Siko، سازنده‌ی سلف، مینی‌اپ بازی استارز، ورکر ری‌اکشن)، دو ابزار وب (لندینگ شمال وی‌آی‌پی و رابط جی‌پی‌تی فارسی با کلید خود کاربر) و یک ابزار دسکتاپ (NullX فقط-تشخیصی). اعتبارنامه‌ی هاردکد یک آپلود پیش از افزودن پاک شد و مجموعه ۲۰۱/۲۰۱ تمیز ماند؛ همه‌ی شمارنده‌ها و بنرها به ۲۰۱ به‌روز شدند و یک آپلود مزاحمت‌افزار هم عمداً رد شد.
+
 ## [v1.30.0] — 2026-12-01 — 🛠 Engineering Quality — pipeline test suite, release checksums, a11y & docs
 
 - **Pipeline test suite (41 tests)** — `tools/tests/`: catalog parser units, README ↔ catalog ↔ filesystem integration, secrets-hygiene rules, sitemap generation; offline, deterministic, and wired into CI as a new **Pipeline unit tests** job
