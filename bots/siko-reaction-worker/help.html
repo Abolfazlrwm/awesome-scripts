@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Reaction Army — راهنمای کامل نصب و استفاده | Complete setup and usage guide">
+<meta name="theme-color" content="#0a0405">
+<meta name="color-scheme" content="dark">
+<title>Reaction Army — راهنمای کامل | Complete Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪖%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0405;--card:rgba(255,255,255,.045);--glass:rgba(255,255,255,.07);
+  --border:rgba(255,60,80,.22);--border-hi:rgba(255,60,80,.5);--txt:#fff0f0;--muted:#b39497;
+  --accent:#ff2d55;--accent2:#ff6b35;--accent3:#ffd32a;--ok:#3ddc97;--warn:#ffd32a;--bad:#ff1e45;
+  --on:#1a0508;--code:#0d0507;--nav-h:60px;
+  --grad:linear-gradient(135deg,#ff1e45,#ff6b35,#ffd32a);
+  --font:'Vazirmatn','IRANSans','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
+  --mono:'Cascadia Code',Consolas,'SF Mono',Menlo,monospace;
+  --emoji:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+  color-scheme:dark}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);line-height:1.9;overflow-x:clip;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent3);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;top:-80px;inset-inline-start:12px;z-index:200;padding:10px 18px;border-radius:10px;background:var(--grad);color:var(--on);font-weight:700;text-decoration:none}
+.skip:focus{top:10px}
+.progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:110}
+.progress span{display:block;height:100%;width:0;background:var(--grad)}
+.bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.16;animation:float 14s ease-in-out infinite alternate;will-change:transform}
+.orb:nth-child(1){width:480px;height:480px;background:var(--accent);top:-10%;inset-inline-end:-5%}
+.orb:nth-child(2){width:420px;height:420px;background:var(--accent2);bottom:-15%;inset-inline-start:-10%;animation-delay:-5s}
+.orb:nth-child(3){width:360px;height:360px;background:var(--accent3);top:40%;inset-inline-start:55%;animation-delay:-9s;opacity:.1}
+@keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,-50px) scale(1.15)}}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 75%)}
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn-glass{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:14px;border:1px solid var(--border);background:var(--glass);color:var(--txt);cursor:pointer;font:inherit;font-size:.95rem;transition:.3s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-decoration:none}
+.btn-glass:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 30px rgba(255,45,85,.28)}
+.btn-glass.primary{background:var(--grad);color:var(--on);font-weight:700;border:none}
+nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:rgba(10,4,5,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{margin-inline-end:auto;font-weight:800;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;text-decoration:none}
+.links{display:flex;align-items:center;gap:4px;order:1}
+.links a{color:var(--muted);text-decoration:none;font-size:.86rem;padding:6px 12px;border-radius:9px;transition:.3s;white-space:nowrap}
+.links a:hover,.links a.active{color:var(--txt);background:var(--card)}
+.links a.active{box-shadow:inset 0 -2px 0 var(--accent)}
+.lang-switch,.menu-btn{font:inherit;cursor:pointer;border:1px solid var(--border);background:transparent;border-radius:9px;padding:5px 14px;color:var(--accent);font-size:.85rem;transition:.3s;user-select:none}
+.lang-switch{order:2}
+.lang-switch:hover,.menu-btn:hover{background:var(--card)}
+.menu-btn{display:none;order:3;font-size:1.1rem;line-height:1.4}
+@media(max-width:900px){
+  .menu-btn{display:inline-flex}
+  .links{position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px 16px 16px;background:rgba(10,4,5,.97);border-bottom:1px solid var(--border);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
+  nav.open .links{opacity:1;visibility:visible;transform:none}
+  .links a{padding:12px 14px;font-size:.95rem}
+}
+header.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav-h) + 40px) 20px 90px;position:relative}
+.hero .badge{padding:6px 18px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:.8rem;color:var(--accent);margin-bottom:22px;animation:fadeUp .8s both}
+.hero h1{font-size:clamp(2.1rem,7vw,4.6rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp .8s .1s both;line-height:1.35}
+.hero p.sub{color:var(--muted);max-width:640px;margin:22px auto 32px;font-size:1.05rem;animation:fadeUp .8s .25s both}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .3s both}
+.hero .stats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;animation:fadeUp .8s .4s both}
+.hero .stat{padding:12px 22px;text-align:center;min-width:110px}
+.hero .stat b{display:block;font-size:1.5rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .stat span{font-size:.75rem;color:var(--muted)}
+.scroll-hint{position:absolute;bottom:28px;font-size:1.4rem;color:var(--muted);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+main{max-width:1080px;margin:0 auto;padding:0 20px 100px}
+section{margin-top:80px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+section>h3{margin:34px 0 14px;font-size:1.2rem}
+.sec-title{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sec-title .num{font-size:2.6rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--accent);opacity:.5;line-height:1.2}
+.sec-title h2{font-size:1.7rem;font-weight:800;line-height:1.5}
+.sec-sub{color:var(--muted);margin-bottom:28px;font-size:.95rem}
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{padding:24px;transition:.35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:var(--border-hi);box-shadow:0 14px 44px rgba(0,0,0,.45)}
+.card .icon{font-size:1.9rem;margin-bottom:12px;display:inline-block;animation:pulse 3s infinite;font-family:var(--emoji)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.card h3{font-size:1.06rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.88rem;font-family:var(--font)}
+.card .tag{position:absolute;top:16px;inset-inline-end:16px;font-size:.62rem;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--border);color:var(--accent)}
+.step{display:flex;gap:20px;margin-bottom:22px;position:relative}
+.step::before{content:'';position:absolute;inset-inline-start:25px;top:52px;bottom:-22px;width:2px;background:linear-gradient(var(--border),transparent)}
+.step:not(:has(+ .step))::before{display:none}
+.step .s-num{flex-shrink:0;width:52px;height:52px;border-radius:16px;background:var(--grad);color:var(--on);font-weight:900;font-size:1.25rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.step .s-body{flex:1;min-width:0;padding:22px;position:relative}
+.step h3{margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.6}
+.step .time{font-size:.66rem;color:var(--warn);border:1px solid var(--border);padding:2px 10px;border-radius:99px}
+.step p{color:var(--muted);font-size:.9rem;margin-bottom:12px;overflow-wrap:anywhere}
+.step ol{padding-inline-start:24px;color:var(--muted);font-size:.9rem}
+.code-wrap{position:relative;margin:14px 0;direction:ltr;text-align:left}
+.copy-btn{position:absolute;top:10px;right:10px;padding:5px 14px;font:inherit;font-size:.72rem;border-radius:8px;border:1px solid var(--border);background:var(--glass);color:var(--accent);cursor:pointer;transition:.3s;z-index:2}
+.copy-btn:hover{background:var(--accent);color:var(--on)}
+.copy-btn.done{background:var(--ok);color:var(--on);border-color:transparent}
+pre{background:var(--code);border:1px solid var(--border);border-radius:14px;padding:42px 18px 18px;overflow-x:auto;font-family:var(--mono);font-size:.82rem;line-height:1.85;color:#ffd9dc;-webkit-overflow-scrolling:touch}
+pre .c{color:#8a666b;unicode-bidi:isolate}
+:not(pre)>code{background:var(--card);padding:1px 8px;border-radius:6px;font-family:var(--mono);font-size:.8rem;color:var(--accent3);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.tbl{overflow-x:auto;margin:16px 0;border-radius:14px;border:1px solid var(--border);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:560px}
+th{background:var(--card);padding:12px 16px;text-align:start;font-weight:700;color:var(--accent);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td b{color:var(--txt)}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+details{margin:12px 0;border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden;transition:border-color .3s}
+details[open]{border-color:var(--border-hi)}
+summary{padding:16px 22px;cursor:pointer;font-weight:700;font-size:.95rem;list-style:none;display:flex;align-items:center;gap:10px;transition:.3s;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸';color:var(--accent);transition:.3s;font-size:.8rem}
+html[dir=rtl] summary::before{content:'◂'}
+details[open] summary::before{transform:rotate(90deg)}
+html[dir=rtl] details[open] summary::before{transform:rotate(-90deg)}
+summary:hover{color:var(--accent)}
+details .inner{padding:0 22px 20px;color:var(--muted);font-size:.9rem}
+.note{padding:16px 20px;border-radius:14px;margin:16px 0;font-size:.88rem;border-inline-start:4px solid;overflow-wrap:anywhere}
+.note.ok{background:rgba(61,220,151,.08);border-color:var(--ok)}
+.note.warn{background:rgba(255,211,42,.08);border-color:var(--warn)}
+.note.bad{background:rgba(255,30,69,.1);border-color:var(--bad)}
+.note.info{background:rgba(255,107,53,.09);border-color:var(--accent2)}
+.note b{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{padding:8px 20px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:.82rem;transition:.3s}
+.tabs button:hover{color:var(--txt);border-color:var(--border-hi)}
+.tabs button.active{background:var(--grad);color:var(--on);font-weight:700;border-color:transparent}
+.tab-c{display:none}
+.tab-c.active{display:block}
+.flow{display:flex;flex-direction:column;margin:20px 0}
+.fnode{padding:16px 22px;text-align:center;transition:.3s;overflow-wrap:anywhere}
+.fnode:hover{transform:scale(1.02);border-color:var(--accent)}
+.fnode b{color:var(--accent)}
+.farrow{text-align:center;color:var(--accent);font-size:1.3rem;padding:4px 0;animation:pulse 2.5s infinite}
+.tree{padding:20px 24px;font-family:var(--font);font-size:.9rem;line-height:2.1}
+.tree .t-root{color:var(--accent);font-weight:700}
+.tree .t-item{color:var(--txt);padding-block:4px;line-height:1.9}
+.tree .t-desc{color:var(--muted);font-size:.8rem}
+.tree .t-emoji{margin-inline-end:6px;font-family:var(--emoji)}
+.emoji-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:22px}
+.emo{font-family:var(--emoji);font-size:1.7rem;line-height:1;width:54px;height:54px;background:transparent;border:1px solid transparent;border-radius:12px;cursor:pointer;transition:.2s}
+.emo:hover{background:var(--card);border-color:var(--border-hi);transform:scale(1.15)}
+footer{padding:50px 20px calc(50px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--border);margin-top:80px}
+.creator-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 36px;border-radius:18px;background:var(--grad);color:var(--on);font-weight:800;font-size:1.02rem;text-decoration:none;transition:.35s;box-shadow:0 10px 40px rgba(255,45,85,.35)}
+.creator-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 55px rgba(255,45,85,.5)}
+.creator-btn .crown{font-size:1.3rem;animation:pulse 2s infinite}
+footer .foot-sub{margin-top:18px;color:var(--muted);font-size:.78rem}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:40px 0}
+.badge-pill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:.68rem;margin-inline-start:6px;white-space:nowrap}
+.pill-ok{background:rgba(61,220,151,.14);color:var(--ok)}
+.pill-warn{background:rgba(255,211,42,.14);color:var(--warn)}
+.pill-bad{background:rgba(255,30,69,.16);color:#ff6b86}
+.pill-info{background:rgba(255,107,53,.16);color:var(--accent2)}
+#toTop{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-end:20px;z-index:90;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--grad);color:var(--on);font-weight:900;text-decoration:none;box-shadow:0 8px 28px rgba(255,45,85,.4);opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;z-index:120;padding:10px 22px;border-radius:99px;background:var(--ok);color:var(--on);font-weight:700;font-size:.85rem;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:.3s;pointer-events:none}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:640px){
+  main{padding:0 14px 80px}
+  section{margin-top:56px}
+  .sec-title{gap:10px}
+  .sec-title .num{font-size:2rem}
+  .sec-title h2{font-size:1.3rem}
+  .step{gap:12px}
+  .step::before{inset-inline-start:19px;top:40px}
+  .step .s-num{width:40px;height:40px;border-radius:12px;font-size:1rem}
+  .step .s-body{padding:16px}
+  .card{padding:20px}
+  pre{font-size:.75rem;padding:42px 14px 14px}
+  .tree{padding:14px 16px}
+  .hero .stats{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:340px}
+  .hero .stat{min-width:0;padding:10px}
+  .actions .btn-glass{flex:1 1 100%}
+  .emo{width:46px;height:46px;font-size:1.45rem}
+  details .inner,summary{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{
+  nav,.bg-orbs,.grid-bg,.progress,#toTop,#toast,.copy-btn,.scroll-hint,.skip{display:none!important}
+  .js .reveal{opacity:1;transform:none}
+  body{background:#fff;color:#000}
+  .glass,details,.note{background:none;border-color:#999;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tab-c{display:block}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-fa="پرش به محتوا" data-en="Skip to content">پرش به محتوا</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="bg-orbs" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<nav aria-label="Main">
+  <a class="logo" href="#top">🪖 Reaction Army</a>
+  <button class="lang-switch" id="langSwitch" type="button">🌐 EN</button>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="منو">☰</button>
+  <div class="links" id="links">
+    <a href="#install" data-fa="نصب" data-en="Setup">نصب</a>
+    <a href="#commands" data-fa="کامندها" data-en="Commands">کامندها</a>
+    <a href="#menus" data-fa="منوها" data-en="Menus">منوها</a>
+    <a href="#patterns" data-fa="پترن‌ها" data-en="Patterns">پترن‌ها</a>
+    <a href="#emoji" data-fa="ایموجی" data-en="Emoji">ایموجی</a>
+    <a href="#troubleshoot" data-fa="عیب‌یابی" data-en="Troubleshooting">عیب‌یابی</a>
+    <a href="#internals" data-fa="پشت صحنه" data-en="Internals">پشت صحنه</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="badge" data-fa="✨ نسخه 4.1 — موتور هوشمند پترن‌ها + حالت عمومی" data-en="✨ Version 4.1 — Smart Pattern Engine + Public Mode">✨ نسخه 4.1 — موتور هوشمند پترن‌ها + حالت عمومی</div>
+  <h1 data-fa="ارتش ری‌اکشن خودکار تلگرام" data-en="Telegram Auto-Reaction Army">ارتش ری‌اکشن خودکار تلگرام</h1>
+  <p class="sub" data-fa="ربات‌های سرباز شما روی پست‌های کانال، به‌صورت خودکار و کاملاً طبیعی ری‌اکشن می‌گذارند — رایگان، بدون سرور، روی Cloudflare Workers" data-en="Your soldier bots automatically react to channel posts — free, serverless, on Cloudflare Workers">ربات‌های سرباز شما روی پست‌های کانال، به‌صورت خودکار و کاملاً طبیعی ری‌اکشن می‌گذارند — رایگان، بدون سرور، روی Cloudflare Workers</p>
+  <div class="actions">
+    <a class="btn-glass primary" href="#install" data-fa="🚀 شروع نصب" data-en="🚀 Start Setup">🚀 شروع نصب</a>
+    <a class="btn-glass" href="#internals" data-fa="🔬 پشت صحنه" data-en="🔬 Internals">🔬 پشت صحنه</a>
+  </div>
+  <div class="stats">
+    <div class="stat glass"><b>∞</b><span data-fa="سرباز" data-en="Soldiers">سرباز</span></div>
+    <div class="stat glass"><b>11</b><span data-fa="پترن آماده" data-en="Presets">پترن آماده</span></div>
+    <div class="stat glass"><b>0$</b><span data-fa="هزینه سرور" data-en="Server cost">هزینه سرور</span></div>
+    <div class="stat glass"><b>~74</b><span data-fa="ایموجی مجاز" data-en="Allowed emojis">ایموجی مجاز</span></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">↓</div>
+</header>
+<main id="main">
+<section id="install">
+  <div class="sec-title reveal"><span class="num">01</span><h2 data-fa="نصب و راه‌اندازی ۰ تا ۱۰۰ (فقط داشبورد)" data-en="Setup 0-100 (Dashboard Only)">نصب و راه‌اندازی ۰ تا ۱۰۰ (فقط داشبورد)</h2></div>
+  <p class="sec-sub reveal" data-fa="بدون خط فرمان، بدون wrangler، بدون Node.js — همه‌چیز از مرورگر. حتی با گوشی موبایل 📱" data-en="No terminal, no wrangler, no Node.js — everything from the browser. Even on mobile 📱">بدون خط فرمان، بدون wrangler، بدون Node.js — همه‌چیز از مرورگر. حتی با گوشی موبایل 📱</p>
+  <div class="note info reveal"><b data-fa="📦 پیش‌نیازها" data-en="📦 Prerequisites">📦 پیش‌نیازها</b><span data-fa="یک ایمیل + یک اکانت تلگرام + مرورگر. تمام — هیچ ابزار فنی نصب نمی‌شود." data-en="An email + a Telegram account + a browser. Nothing to install.">یک ایمیل + یک اکانت تلگرام + مرورگر. تمام — هیچ ابزار فنی نصب نمی‌شود.</span></div>
+  <div class="note warn reveal"><b data-fa="📱 نکته موبایل" data-en="📱 Mobile tip">📱 نکته موبایل</b><span data-fa="همه مراحل با گوشی انجام‌پذیر است. فقط paste کد (قدم ۵) روی گوشی طولانی‌تر است — سورس را در Saved Messages تلگرام ذخیره کن، کپی کن و در ادیتور paste کن." data-en="Every step works on mobile. Only the code paste (step 5) is longer on phones — save the source in Telegram Saved Messages, copy, and paste into the editor.">همه مراحل با گوشی انجام‌پذیر است. فقط paste کد (قدم ۵) روی گوشی طولانی‌تر است — سورس را در Saved Messages تلگرام ذخیره کن، کپی کن و در ادیتور paste کن.</span></div>
+  <div class="step reveal"><div class="s-num">1</div><div class="s-body glass">
+    <h3><span data-fa="☁️ ساخت حساب Cloudflare" data-en="☁️ Create a Cloudflare Account">☁️ ساخت حساب Cloudflare</span> <span class="time" data-fa="~۲ دقیقه" data-en="~2 min">~۲ دقیقه</span></h3>
+    <p data-fa="به dash.cloudflare.com بروید • دکمه Sign Up • ایمیل و رمز دلخواه • لینک تأیید در ایمیل را باز کنید • پلن Free را انتخاب کنید (بدون کارت بانکی)." data-en="Go to dash.cloudflare.com • Sign Up • email &amp; password • open the verification link • choose the Free plan (no credit card).">به dash.cloudflare.com بروید • دکمه Sign Up • ایمیل و رمز دلخواه • لینک تأیید در ایمیل را باز کنید • پلن Free را انتخاب کنید (بدون کارت بانکی).</p>
+    <p data-fa="بعد از ورود، آیتم‌های مهم داشبورد که استفاده می‌کنیم:" data-en="After login, the dashboard items we will use:">بعد از ورود، آیتم‌های مهم داشبورد که استفاده می‌کنیم:</p>
+    <div class="tbl"><table><thead><tr><th scope="col" data-fa="آیتم داشبورد" data-en="Dashboard item">آیتم داشبورد</th><th scope="col" data-fa="چیست؟" data-en="What is it?">چیست؟</th><th scope="col" data-fa="استفاده ما" data-en="We use it for">استفاده ما</th></tr></thead><tbody>
+      <tr><td><b>Workers &amp; Pages</b></td><td data-fa="میزبانی کد بدون سرور" data-en="Serverless code hosting">میزبانی کد بدون سرور</td><td data-fa="ربات اصلی" data-en="The bot itself">ربات اصلی</td></tr>
+      <tr><td><b>Storage &amp; Databases • D1</b></td><td data-fa="دیتابیس SQLite" data-en="SQLite database">دیتابیس SQLite</td><td data-fa="ذخیره سربازها/کانال‌ها/کارها" data-en="Storing soldiers/channels/jobs">ذخیره سربازها/کانال‌ها/کارها</td></tr>
+      <tr><td><b>Settings ورکر</b></td><td data-fa="تنظیمات هر ورکر" data-en="Per-worker settings">تنظیمات هر ورکر</td><td data-fa="Secrets / بایند D1 / Cron" data-en="Secrets / D1 binding / Cron">Secrets / بایند D1 / Cron</td></tr>
+      <tr><td><b>Logs</b></td><td data-fa="لاگ زنده ورکر" data-en="Live worker logs">لاگ زنده ورکر</td><td data-fa="عیب‌یابی — جایگزین ترمینال!" data-en="Debugging — terminal replacement!">عیب‌یابی — جایگزین ترمینال!</td></tr>
+    </tbody></table></div>
+  </div></div>
+  <div class="step reveal"><div class="s-num">2</div><div class="s-body glass">
+    <h3><span data-fa="🤖 ساخت ربات‌ها از BotFather" data-en="🤖 Create Bots via BotFather">🤖 ساخت ربات‌ها از BotFather</span> <span class="time" data-fa="~۲ دقیقه" data-en="~2 min">~۲ دقیقه</span></h3>
+    <p data-fa="در تلگرام به @BotFather پیام بدهید • /newbot • اسم و یوزرنیم (با bot تمام شود) • توکن را بگیرید و در جای امن ذخیره کنید. این رباتِ اصلی (Master) شماست." data-en="In Telegram message @BotFather • /newbot • name + username (must end with bot) • save the token. This is your Master bot.">در تلگرام به @BotFather پیام بدهید • /newbot • اسم و یوزرنیم (با bot تمام شود) • توکن را بگیرید و در جای امن ذخیره کنید. این رباتِ اصلی (Master) شماست.</p>
+    <p data-fa="برای هر سرباز همین را تکرار کنید: /newbot • soldier1_bot, soldier2_bot …" data-en="Repeat for each soldier: /newbot • soldier1_bot, soldier2_bot …">برای هر سرباز همین را تکرار کنید: /newbot • soldier1_bot, soldier2_bot …</p>
+    <div class="note ok"><b data-fa="💡 نکته" data-en="💡 Tip">💡 نکته</b><span data-fa="تعداد واکنش‌های هر پست = تعداد سربازها (۱ تا ۴۸+)" data-en="Reactions per post = number of soldiers (1 to 48+)">تعداد واکنش‌های هر پست = تعداد سربازها (۱ تا ۴۸+)</span></div>
+  </div></div>
+  <div class="step reveal"><div class="s-num">3</div><div class="s-body glass">
+    <h3><span data-fa="🗄️ ساخت دیتابیس D1" data-en="🗄️ Create the D1 Database">🗄️ ساخت دیتابیس D1</span> <span class="time" data-fa="~۱ دقیقه" data-en="~1 min">~۱ دقیقه</span></h3>
+    <p data-fa="در داشبورد Cloudflare • منوی کناری • Storage &amp; Databases • D1 SQL Database • دکمه Create (یا Create database) • نام: reaction-army • Create." data-en="Cloudflare dashboard • sidebar • Storage &amp; Databases • D1 SQL Database • Create • name: reaction-army • Create.">در داشبورد Cloudflare • منوی کناری • Storage &amp; Databases • D1 SQL Database • دکمه Create (یا Create database) • نام: reaction-army • Create.</p>
+    <p data-fa="در روش داشبورد نیازی به کپی Database ID نیست — فقط نامش را به یاد داشته باشید (قدم ۷ به آن بایند می‌کنیم)." data-en="In the dashboard method you don't need the Database ID — just remember the name (we bind it in step 7).">در روش داشبورد نیازی به کپی Database ID نیست — فقط نامش را به یاد داشته باشید (قدم ۷ به آن بایند می‌کنیم).</p>
+  </div></div>
+  <div class="step reveal"><div class="s-num">4</div><div class="s-body glass">
+    <h3><span data-fa="🛠️ ساخت Worker" data-en="🛠️ Create the Worker">🛠️ ساخت Worker</span> <span class="time" data-fa="~۱ دقیقه" data-en="~1 min">~۱ دقیقه</span></h3>
+    <p data-fa="منوی کناری • Workers &amp; Pages (زیر Compute) • دکمه Create • گزینه Create Worker • نام: reaction-army • دکمه Deploy." data-en="Sidebar • Workers &amp; Pages (under Compute) • Create • Create Worker • name: reaction-army • Deploy.">منوی کناری • Workers &amp; Pages (زیر Compute) • دکمه Create • گزینه Create Worker • نام: reaction-army • دکمه Deploy.</p>
+    <p data-fa="نمونه Hello World دیپلوی می‌شود — طبیعی است! در قدم بعد کد اصلی جایگزین می‌شود." data-en="A Hello World sample deploys — that's normal! We replace it in the next step.">نمونه Hello World دیپلوی می‌شود — طبیعی است! در قدم بعد کد اصلی جایگزین می‌شود.</p>
+  </div></div>
+  <div class="step reveal"><div class="s-num">5</div><div class="s-body glass">
+    <h3><span data-fa="📋 جایگزینی کد و دیپلوی" data-en="📋 Replace Code &amp; Deploy">📋 جایگزینی کد و دیپلوی</span> <span class="time" data-fa="~۱ دقیقه" data-en="~1 min">~۱ دقیقه</span></h3>
+    <p data-fa="روی صفحه ورکر • دکمه Edit code • ادیتور آنلاین باز می‌شود • کل کد موجود را انتخاب (Ctrl+A) و پاک کنید • کل سورس worker.js را paste کنید • دکمه Deploy (گوشه بالا) • صبر تا پیام Success." data-en="On the worker page • Edit code • the online editor opens • select all existing code (Ctrl+A) and delete • paste the full worker.js source • Deploy (top corner) • wait for Success.">روی صفحه ورکر • دکمه Edit code • ادیتور آنلاین باز می‌شود • کل کد موجود را انتخاب (Ctrl+A) و پاک کنید • کل سورس worker.js را paste کنید • دکمه Deploy (گوشه بالا) • صبر تا پیام Success.</p>
+    <div class="note info"><b data-fa="🔁 بعداً برای تغییر کد" data-en="🔁 Changing the code later">🔁 بعداً برای تغییر کد</b><span data-fa="همین مسیر: Edit code • کد جدید paste • Deploy" data-en="Same path: Edit code • paste new code • Deploy">همین مسیر: Edit code • کد جدید paste • Deploy</span></div>
+  </div></div>
+  <div class="step reveal"><div class="s-num">6</div><div class="s-body glass">
+    <h3><span data-fa="🔑 Variables و Secrets" data-en="🔑 Variables &amp; Secrets">🔑 Variables و Secrets</span> <span class="time" data-fa="~۲ دقیقه" data-en="~2 min">~۲ دقیقه</span></h3>
+    <p data-fa="صفحه ورکر • Settings • قسمت Bindings / Variables and Secrets • دکمه Add • هر مورد را با Type درست اضافه کنید:" data-en="Worker page • Settings • Bindings / Variables and Secrets • Add • add each item with the correct Type:">صفحه ورکر • Settings • قسمت Bindings / Variables and Secrets • دکمه Add • هر مورد را با Type درست اضافه کنید:</p>
+    <div class="tbl"><table><thead><tr><th scope="col" data-fa="نام" data-en="Name">نام</th><th scope="col" data-fa="نوع" data-en="Type">نوع</th><th scope="col" data-fa="ضرورت" data-en="Level">ضرورت</th><th scope="col" data-fa="مقدار" data-en="Value">مقدار</th></tr></thead><tbody>
+      <tr><td><code>BOT_TOKEN</code></td><td>Secret</td><td><span class="badge-pill pill-bad" data-fa="ضروری" data-en="Required">ضروری</span></td><td data-fa="توکن ربات اصلی از BotFather" data-en="Master bot token from BotFather">توکن ربات اصلی از BotFather</td></tr>
+      <tr><td><code>ENCRYPTION_KEY</code></td><td>Secret</td><td><span class="badge-pill pill-warn" data-fa="خیلی توصیه" data-en="Highly recommended">خیلی توصیه</span></td><td data-fa="۳۲ کاراکتر تصادفی — مثلاً kJ8mN2pQ7wR4tY9uA1bC3dE5fG6hJ7k" data-en="32 random chars — e.g. kJ8mN2pQ7wR4tY9uA1bC3dE5fG6hJ7k">۳۲ کاراکتر تصادفی — مثلاً kJ8mN2pQ7wR4tY9uA1bC3dE5fG6hJ7k</td></tr>
+      <tr><td><code>WEBHOOK_URL</code></td><td>Secret</td><td><span class="badge-pill pill-warn" data-fa="توصیه" data-en="Recommended">توصیه</span></td><td data-fa="https://reaction-army.yourname.workers.dev — آدرس نهایی ورکر (اگر الان نمی‌دانید، بعد از قدم ۹ اضافه کنید)" data-en="https://reaction-army.yourname.workers.dev — your final worker URL (add after step 9 if unknown now)">https://reaction-army.yourname.workers.dev — آدرس نهایی ورکر (اگر الان نمی‌دانید، بعد از قدم ۹ اضافه کنید)</td></tr>
+      <tr><td><code>MASTER_WEBHOOK_SECRET</code></td><td>Secret</td><td><span class="badge-pill pill-info" data-fa="اختیاری" data-en="Optional">اختیاری</span></td><td data-fa="رشته تصادفی — کلید امن‌تر برای لینک setup" data-en="Random string — a safer key for the setup URL">رشته تصادفی — کلید امن‌تر برای لینک setup</td></tr>
+      <tr><td><code>ADMIN_IDS</code></td><td>Text</td><td><span class="badge-pill pill-info" data-fa="اختیاری" data-en="Optional">اختیاری</span></td><td data-fa="آیدی عددی تلگرام شما (از @userinfobot بگیرید) — با کاما جدا. حتی بدون این، اولین /setup شما را OWNER می‌کند" data-en="Your numeric Telegram ID (from @userinfobot) — comma separated. Even without it, the first /setup makes you OWNER">آیدی عددی تلگرام شما (از @userinfobot بگیرید) — با کاما جدا. حتی بدون این، اولین /setup شما را OWNER می‌کند</td></tr>
+    </tbody></table></div>
+    <p data-fa="بعد از افزودن، اگر دکمه Save / Deploy ظاهر شد، بزنید تا اعمال شود." data-en="After adding, click Save / Deploy if a button appears.">بعد از افزودن، اگر دکمه Save / Deploy ظاهر شد، بزنید تا اعمال شود.</p>
+    <div class="note warn"><b>⚠️ ENCRYPTION_KEY</b><span data-fa="اگر ست نکنید و بعداً BOT_TOKEN را عوض کنید، توکن سربازهای ثبت‌شده قابل رمزگشایی نیستند و باید دوباره ثبت شوند." data-en="If you skip it and later change BOT_TOKEN, stored soldier tokens become undecryptable and must be re-registered.">اگر ست نکنید و بعداً BOT_TOKEN را عوض کنید، توکن سربازهای ثبت‌شده قابل رمزگشایی نیستند و باید دوباره ثبت شوند.</span></div>
+  </div></div>
+  <div class="step reveal"><div class="s-num">7</div><div class="s-body glass">
+    <h3><span data-fa="🔗 بایند D1" data-en="🔗 Bind D1">🔗 بایند D1</span> <span class="time" data-fa="~۱ دقیقه" data-en="~1 min">~۱ دقیقه</span></h3>
+    <p data-fa="Settings ورکر • Bindings • Add • نوع D1 database • در فیلد Variable name دقیقاً بنویسید DB • از لیست، دیتابیس reaction-army را انتخاب • Save / Deploy." data-en="Worker Settings • Bindings • Add • D1 database • Variable name: exactly DB • select reaction-army • Save / Deploy.">Settings ورکر • Bindings • Add • نوع D1 database • در فیلد Variable name دقیقاً بنویسید DB • از لیست، دیتابیس reaction-army را انتخاب • Save / Deploy.</p>
+    <div class="note bad"><b data-fa="⛔ حیاتی" data-en="⛔ Critical">⛔ حیاتی</b><span data-fa="نام بایند باید دقیقاً DB باشد (حروف بزرگ) — وگرنه ربات خطای دیتابیس می‌دهد." data-en="The binding name must be exactly DB (uppercase) — otherwise the bot throws database errors.">نام بایند باید دقیقاً DB باشد (حروف بزرگ) — وگرنه ربات خطای دیتابیس می‌دهد.</span></div>
+  </div></div>
+  <div class="step reveal"><div class="s-num">8</div><div class="s-body glass">
+    <h3>⏰ Cron Trigger <span class="time" data-fa="~۱ دقیقه" data-en="~1 min">~۱ دقیقه</span></h3>
+    <p data-fa="Settings ورکر • Triggers (یا Events) • Cron Triggers • Add Cron Trigger • این عبارت را وارد کنید:" data-en="Worker Settings • Triggers (or Events) • Cron Triggers • Add Cron Trigger • enter:">Settings ورکر • Triggers (یا Events) • Cron Triggers • Add Cron Trigger • این عبارت را وارد کنید:</p>
+    <div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre>* * * * *</pre></div>
+    <p data-fa="هر ۱ دقیقه اجرا می‌شود — پردازش‌کننده پشتیبان کارهای جامانده. (*/5 * * * * هم کار می‌کند ولی کندتر است.)" data-en="Runs every minute — the backup processor for leftover jobs. (*/5 * * * * also works but slower.)">هر ۱ دقیقه اجرا می‌شود — پردازش‌کننده پشتیبان کارهای جامانده. (*/5 * * * * هم کار می‌کند ولی کندتر است.)</p>
+  </div></div>
+  <div class="step reveal"><div class="s-num">9</div><div class="s-body glass">
+    <h3 data-fa="🌐 آدرس Production ورکر" data-en="🌐 Worker Production URL">🌐 آدرس Production ورکر</h3>
+    <p data-fa="از صفحه Overview ورکر یا Settings • Domains &amp; Routes — آدرس workers.dev را بردارید. دقت: بدون پیشوند هگز!" data-en="From the worker Overview page or Settings • Domains &amp; Routes — take the workers.dev URL. No hex prefix!">از صفحه Overview ورکر یا Settings • Domains &amp; Routes — آدرس workers.dev را بردارید. دقت: بدون پیشوند هگز!</p>
+    <div class="code-wrap"><pre><span class="c">✅ https://reaction-army.yourname.workers.dev      ← Production (درست)</span>
+<span class="c">❌ https://a4f3b2c1-reaction-army...workers.dev   ← Preview (بعد از هر دیپلوی می‌میرد!)</span></pre></div>
+  </div></div>
+  <div class="step reveal"><div class="s-num">10</div><div class="s-body glass">
+    <h3><span data-fa="⚡ راه‌اندازی اولیه در مرورگر (اجباری!)" data-en="⚡ Initial Browser Setup (Mandatory!)">⚡ راه‌اندازی اولیه در مرورگر (اجباری!)</span> <span class="time" data-fa="~۱ دقیقه" data-en="~1 min">~۱ دقیقه</span></h3>
+    <p data-fa="این آدرس را یک بار در مرورگر باز کنید — به جای key، توکن ربات اصلی (یا MASTER_WEBHOOK_SECRET) را بگذارید:" data-en="Open this URL once in your browser — replace key with your master token (or MASTER_WEBHOOK_SECRET):">این آدرس را یک بار در مرورگر باز کنید — به جای key، توکن ربات اصلی (یا MASTER_WEBHOOK_SECRET) را بگذارید:</p>
+    <div class="code-wrap"><button class="copy-btn" type="button" data-copy>Copy</button><pre>https://reaction-army.yourname.workers.dev/setup?key=توکن-ربات-اصلی</pre></div>
+    <p data-fa="پاسخ مورد انتظار: OK. Master webhook set, soldiers synced: 0" data-en="Expected response: OK. Master webhook set, soldiers synced: 0">پاسخ مورد انتظار: OK. Master webhook set, soldiers synced: 0</p>
+    <div class="note bad"><b data-fa="⛔ چرا این قدم اجباری است؟" data-en="⛔ Why is this step mandatory?">⛔ چرا این قدم اجباری است؟</b><span data-fa="ربات تازه هیچ وب‌هوکی در تلگرام ندارد. تا این آدرس را باز نکنید، تلگرام نمی‌داند آپدیت‌ها را کجا بفرستد — حتی دستور /setup هم به ورکر نمی‌رسد!" data-en="A fresh bot has no webhook registered with Telegram. Until you open this URL, Telegram doesn't know where to send updates — even /setup never reaches the worker!">ربات تازه هیچ وب‌هوکی در تلگرام ندارد. تا این آدرس را باز نکنید، تلگرام نمی‌داند آپدیت‌ها را کجا بفرستد — حتی دستور /setup هم به ورکر نمی‌رسد!</span></div>
+    <p data-fa="حالا در تلگرام به ربات اصلی /setup بفرستید • شما OWNER می‌شوید." data-en="Now send /setup to the master bot in Telegram • you become OWNER.">حالا در تلگرام به ربات اصلی /setup بفرستید • شما OWNER می‌شوید.</p>
+  </div></div>
+  <div class="step reveal"><div class="s-num">11</div><div class="s-body glass">
+    <h3><span data-fa="🪖 ثبت ارتش (داخل ربات)" data-en="🪖 Register the Army (inside the bot)">🪖 ثبت ارتش (داخل ربات)</span> <span class="time" data-fa="~۵ دقیقه" data-en="~5 min">~۵ دقیقه</span></h3>
+    <ol>
+      <li data-fa="➕ افزودن سرباز — توکن‌ها را بفرستید (تا ۱۰ عدد، هر خط یک توکن)" data-en="➕ Add Soldier — send tokens (up to 10, one per line)">➕ افزودن سرباز — توکن‌ها را بفرستید (تا ۱۰ عدد، هر خط یک توکن)</li>
+      <li data-fa="➕ افزودن کانال — فوروارد پیام کانال یا @username (شما + ربات اصلی باید ادمین کانال باشید — ربات خودش چک می‌کند)" data-en="➕ Add Channel — forward a post or @username (you + master bot must be admins — the bot verifies)">➕ افزودن کانال — فوروارد پیام کانال یا @username (شما + ربات اصلی باید ادمین کانال باشید — ربات خودش چک می‌کند)</li>
+      <li data-fa="🎯 استراتژی — یک پترن آماده انتخاب کنید و به کانال لینک کنید" data-en="🎯 Strategy — pick a preset and link it to the channel">🎯 استراتژی — یک پترن آماده انتخاب کنید و به کانال لینک کنید</li>
+      <li data-fa="🚀 استقرار ارتش — کانال را 🟢 فعال کنید" data-en="🚀 Deploy Army — toggle the channel 🟢 ON">🚀 استقرار ارتش — کانال را 🟢 فعال کنید</li>
+    </ol>
+    <div class="note bad"><b data-fa="⛔ فراموش نشود" data-en="⛔ Don’t forget">⛔ فراموش نشود</b><span data-fa="همه ربات‌ها (اصلی + سربازها) باید ادمین کانال هدف باشند وگرنه واکنشی ثبت نمی‌شود!" data-en="All bots (master + soldiers) must be admins in the target channel — otherwise no reactions!">همه ربات‌ها (اصلی + سربازها) باید ادمین کانال هدف باشند وگرنه واکنشی ثبت نمی‌شود!</span></div>
+  </div></div>
+  <div class="step reveal"><div class="s-num">12</div><div class="s-body glass">
+    <h3 data-fa="🎉 تست نهایی" data-en="🎉 Final Test">🎉 تست نهایی</h3>
+    <p data-fa="در کانال هدف یک پست جدید بگذارید • طی ۰.۵ تا ۵ ثانیه، سربازها واکنش می‌گذارند!" data-en="Post something new in the target channel • within 0.5-5 seconds, your soldiers react!">در کانال هدف یک پست جدید بگذارید • طی ۰.۵ تا ۵ ثانیه، سربازها واکنش می‌گذارند!</p>
+    <div class="note ok"><b data-fa="✅ تبریک!" data-en="✅ Congratulations!">✅ تبریک!</b><span data-fa="ارتش شما زنده است. عیب‌یابی: /debug در ربات + لاگ زنده: صفحه ورکر • Logs • Begin log stream (جایگزین کامل ترمینال)" data-en="Your army is live. Debugging: /debug in the bot + live logs: worker page • Logs • Begin log stream (full terminal replacement)">ارتش شما زنده است. عیب‌یابی: /debug در ربات + لاگ زنده: صفحه ورکر • Logs • Begin log stream (جایگزین کامل ترمینال)</span></div>
+  </div></div>
+  <div class="note warn reveal"><b data-fa="💡 اسم منوها فرق دارد؟" data-en="💡 Menu names look different?">💡 اسم منوها فرق دارد؟</b><span data-fa="Cloudflare گاهی اسم منوها را کمی تغییر می‌دهد (مثلاً Triggers/Events). همیشه نزدیک‌ترین گزینه را انتخاب کنید." data-en="Cloudflare occasionally renames menus (e.g. Triggers/Events). Always pick the closest match.">Cloudflare گاهی اسم منوها را کمی تغییر می‌دهد (مثلاً Triggers/Events). همیشه نزدیک‌ترین گزینه را انتخاب کنید.</span></div>
+</section>
+<div class="divider"></div>
+<section id="commands">
+  <div class="sec-title reveal"><span class="num">02</span><h2 data-fa="کامندهای ربات" data-en="Bot Commands">کامندهای ربات</h2></div>
+  <p class="sec-sub reveal" data-fa="همه دستورات متنی که می‌توانید به ربات اصلی بفرستید" data-en="All text commands you can send to the master bot">همه دستورات متنی که می‌توانید به ربات اصلی بفرستید</p>
+  <div class="tbl reveal"><table><thead><tr><th scope="col" data-fa="کامند" data-en="Command">کامند</th><th scope="col" data-fa="سطح دسترسی" data-en="Access">سطح دسترسی</th><th scope="col" data-fa="کارکرد" data-en="Function">کارکرد</th></tr></thead><tbody>
+    <tr><td><code>/start</code></td><td><span class="badge-pill pill-ok" data-fa="همه" data-en="All">همه</span></td><td data-fa="شروع / منوی اصلی — <b>تنها دستوری که منوی جدید می‌سازد</b> (بقیه ناوبری همان منو را ویرایش می‌کنند تا چت تمیز بماند)" data-en="Start / main menu — <b>the only command that creates a new menu message</b> (everything else edits the existing one to keep the chat clean)">شروع / منوی اصلی — <b>تنها دستوری که منوی جدید می‌سازد</b> (بقیه ناوبری همان منو را ویرایش می‌کنند تا چت تمیز بماند)</td></tr>
+    <tr><td><code>/setup</code></td><td><span class="badge-pill pill-info" data-fa="اولین کاربر / ادمین" data-en="First user / Admin">اولین کاربر / ادمین</span></td><td data-fa="راه‌اندازی: وب‌هوک اصلی تنظیم + همگام‌سازی همه سربازها + اگر اولین بار باشد، شما OWNER می‌شوید" data-en="Setup: registers master webhook + syncs all soldiers + if first time, promotes you to OWNER">راه‌اندازی: وب‌هوک اصلی تنظیم + همگام‌سازی همه سربازها + اگر اولین بار باشد، شما OWNER می‌شوید</td></tr>
+    <tr><td><code>/sync</code></td><td><span class="badge-pill pill-info" data-fa="ادمین" data-en="Admin">ادمین</span></td><td data-fa="مثل /setup — وب‌هوک‌ها دوباره ثبت می‌شوند (شفابخش اگر ربات بی‌جواب شد)" data-en="Same as /setup — re-registers webhooks (heals the bot if it goes silent)">مثل /setup — وب‌هوک‌ها دوباره ثبت می‌شوند (شفابخش اگر ربات بی‌جواب شد)</td></tr>
+    <tr><td><code>/debug</code></td><td><span class="badge-pill pill-info" data-fa="ادمین" data-en="Admin">ادمین</span></td><td data-fa="گزارش کامل: وضعیت وب‌هوک + کانال‌ها + سربازها + لینک‌ها + آخرین پست‌ها + آخرین کارها و خطاها — ابزار #۱ عیب‌یابی" data-en="Full report: webhook status + channels + soldiers + links + last posts + last jobs &amp; errors — the #1 debugging tool">گزارش کامل: وضعیت وب‌هوک + کانال‌ها + سربازها + لینک‌ها + آخرین پست‌ها + آخرین کارها و خطاها — ابزار #۱ عیب‌یابی</td></tr>
+    <tr><td><code>/cancel</code></td><td><span class="badge-pill pill-ok" data-fa="همه" data-en="All">همه</span></td><td data-fa="لغو عملیات در حال انجام (مثلاً وسط ثبت توکن) و بازگشت به منوی اصلی" data-en="Cancel any in-progress operation (e.g. mid-token entry) and return to the main menu">لغو عملیات در حال انجام (مثلاً وسط ثبت توکن) و بازگشت به منوی اصلی</td></tr>
+    <tr><td><code>/remove</code></td><td><span class="badge-pill pill-info" data-fa="ادمین" data-en="Admin">ادمین</span></td><td data-fa="فقط در حالت «تنظیم عکس منو» — عکس فعلی را حذف می‌کند" data-en="Only during 'menu photo' state — removes the current photo">فقط در حالت «تنظیم عکس منو» — عکس فعلی را حذف می‌کند</td></tr>
+  </tbody></table></div>
+</section>
+<div class="divider"></div>
+<section id="menus">
+  <div class="sec-title reveal"><span class="num">03</span><h2 data-fa="راهنمای کامل منوها و دکمه‌ها" data-en="Complete Menu &amp; Button Guide">راهنمای کامل منوها و دکمه‌ها</h2></div>
+  <div class="tabs reveal" role="tablist">
+    <button type="button" role="tab" class="active" aria-selected="true" aria-controls="m-adm" data-tab="m-adm" data-fa="🪖 منوی ادمین" data-en="🪖 Admin Menu">🪖 منوی ادمین</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="m-usr" data-tab="m-usr" data-fa="👤 منوی کاربر" data-en="👤 User Menu">👤 منوی کاربر</button>
+  </div>
+  <div id="m-adm" role="tabpanel" class="tab-c active reveal">
+    <div class="tree glass">
+      <div class="t-root" data-fa="🏠 منوی اصلی (ادمین)" data-en="🏠 Main Menu (Admin)">🏠 منوی اصلی (ادمین)</div>
+      <div class="t-item"><span class="t-emoji">➕</span>افزودن سرباز <span class="t-desc">— توکن‌ها را بفرستید؛ تا ۱۰ عدد در هر پیام، هر خط یک توکن. تکراری‌ها رد/فعال مجدد می‌شوند</span></div>
+      <div class="t-item"><span class="t-emoji">➕</span>افزودن کانال <span class="t-desc">— فوروارد یا @username؛ باید شما + ربات اصلی ادمین باشید (احراز مالکیت خودکار)</span></div>
+      <div class="t-item"><span class="t-emoji">🚀</span>استقرار ارتش <span class="t-desc">— لیست کانال‌ها؛ کلیک = فعال/غیرفعال 🟢/🔴 + لینک خودکار سربازها و استراتژی</span></div>
+      <div class="t-item"><span class="t-emoji">📊</span>داشبورد <span class="t-desc">— آمار زنده: سربازها، کانال‌ها، کارها، نرخ موفقیت، تأخیر</span></div>
+      <div class="t-item"><span class="t-emoji">🎯</span>استراتژی‌ها <span class="t-desc">— استراتژی‌های خودتان + ۱۱ پترن آماده (بخش ۴)</span></div>
+      <div class="t-item"><span class="t-emoji">🏥</span>وضعیت سلامت <span class="t-desc">— هر سرباز: شکست‌های متوالی، موفق/ناموفق، آخرین خطا</span></div>
+      <div class="t-item"><span class="t-emoji">📋</span>مانیتور کارها <span class="t-desc">— شمارش pending/processing/completed/failed + آخرین خطاها</span></div>
+      <div class="t-item"><span class="t-emoji">👥</span>همه کاربران <span class="t-desc">— آیدی (کلیک = پروفایل) + یوزرنیم + آخرین فعالیت</span></div>
+      <div class="t-item"><span class="t-emoji">⚙️</span>تنظیمات سیستم <span class="t-desc">— حالت عمومی/خصوصی، توقف سیستم، حالت تعمیر + نمایش URL وب‌هوک</span></div>
+      <div class="t-item"><span class="t-emoji">🖼</span>تنظیم عکس منو <span class="t-desc">— عکس بفرستید؛ از این به بعد همه منوها با همان قالب رندر می‌شوند (/remove برای حذف)</span></div>
+      <div class="t-item"><span class="t-emoji">🔐</span>کانال‌های اجباری <span class="t-desc">— کانال‌هایی که کاربران عمومی باید عضو شوند؛ لینک عضویت خودکار ساخته می‌شود</span></div>
+      <div class="t-item"><span class="t-emoji">🔄</span>بروزرسانی <span class="t-desc">— رفرش منوی فعلی</span></div>
+      <div class="t-item"><span class="t-emoji">㊙️</span>سازنده <span class="t-desc">— اطلاعات تماس سازنده</span></div>
+      <div class="t-item"><span class="t-emoji">🌐</span>English/فارسی <span class="t-desc">— تغییر زبان با یک کلیک</span></div>
+    </div>
+  </div>
+  <div id="m-usr" role="tabpanel" class="tab-c reveal">
+    <div class="tree glass">
+      <div class="t-root" data-fa="🏠 منوی کاربر (حالت عمومی)" data-en="🏠 User Menu (Public Mode)">🏠 منوی کاربر (حالت عمومی)</div>
+      <div class="t-item"><span class="t-emoji">➕</span>افزودن سرباز / کانال <span class="t-desc">— مثل ادمین ولی فقط برای خودشان</span></div>
+      <div class="t-item"><span class="t-emoji">🎯</span>استراتژی‌ها <span class="t-desc">— شخصی خودشان + پترن‌ها</span></div>
+      <div class="t-item"><span class="t-emoji">🚀</span>استقرار ارتش <span class="t-desc">— فقط کانال‌های خودشان</span></div>
+      <div class="t-item"><span class="t-emoji">📈</span>آمار من <span class="t-desc">— آمار ۲۴ ساعته خود کاربر</span></div>
+      <div class="t-item"><span class="t-emoji">🔒</span>گیت عضویت <span class="t-desc">— اگر کانال اجباری تنظیم شده، اول باید عضو شود (با لینک)</span></div>
+    </div>
+    <div class="note info"><b data-fa="💡 تفاوت" data-en="💡 Difference">💡 تفاوت</b><span data-fa="کاربران عمومی پنل‌های سیستم (داشبورد، سلامت، تنظیمات…) را نمی‌بینند — فقط ارتش خودشان را مدیریت می‌کنند." data-en="Public users don't see system panels (dashboard, health, settings…) — they manage only their own army.">کاربران عمومی پنل‌های سیستم (داشبورد، سلامت، تنظیمات…) را نمی‌بینند — فقط ارتش خودشان را مدیریت می‌کنند.</span></div>
+  </div>
+</section>
+<div class="divider"></div>
+<section id="patterns">
+  <div class="sec-title reveal"><span class="num">04</span><h2 data-fa="موتور پترن‌های هوشمند" data-en="Smart Pattern Engine">موتور پترن‌های هوشمند</h2></div>
+  <p class="sec-sub reveal" data-fa="۱۱ پترن آماده + دو منطق توزیع + تنظیم شانس یکدستی" data-en="11 ready presets + two distribution logics + unified-chance tuning">۱۱ پترن آماده + دو منطق توزیع + تنظیم شانس یکدستی</p>
+  <div class="grid reveal">
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">🤣</div><h3 data-fa="خنده" data-en="Laugh">خنده</h3><p>🤣 😁 🤡</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">❤</div><h3 data-fa="لایک" data-en="Like">لایک</h3><p>❤ 👌 👍</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">👎</div><h3 data-fa="دیسلایک" data-en="Dislike">دیسلایک</h3><p>👎 🖕 😐</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">🔥</div><h3 data-fa="مثبت" data-en="Positive">مثبت</h3><p>🔥 💯 ❤‍🔥 ❤ 👍</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">🤬</div><h3 data-fa="منفی" data-en="Negative">منفی</h3><p>👎 🖕 🤮 💩 🤬 😡 😐</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">🙏</div><h3 data-fa="تشکر" data-en="Thanks">تشکر</h3><p>🙏 👌 🫡 😘</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">🤯</div><h3 data-fa="تعجب" data-en="Surprise">تعجب</h3><p>🤯 😱 😨 🤔 🤨</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">🗿</div><h3 data-fa="حنثی" data-en="Neutral">حنثی</h3><p>🗿 🕊 🤷‍♂ 🥱 🥴</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">💔</div><h3 data-fa="ناراحت" data-en="Sad">ناراحت</h3><p>💔 😭 😢</p></div>
+    <div class="card glass"><span class="tag">🎲 random</span><div class="icon">🤩</div><h3 data-fa="انرژی" data-en="Energy">انرژی</h3><p>🤩 ❤‍🔥 🔥 💯 ⚡ 🍾</p></div>
+    <div class="card glass"><span class="tag">🎲 random · theme</span><div class="icon">🆒</div><h3 data-fa="متفرقه" data-en="Mixed">متفرقه</h3><p data-fa="~۷۴ ایموجی — هر پست یک تم تصادفی ۲–۵ تایی" data-en="~74 emojis — each post gets a random 2–5 theme">~۷۴ ایموجی — هر پست یک تم تصادفی ۲–۵ تایی</p></div>
+  </div>
+  <h3 class="reveal" data-fa="⚙️ دو منطق توزیع" data-en="⚙️ Two Distribution Logics">⚙️ دو منطق توزیع</h3>
+  <div class="tbl reveal"><table><thead><tr><th scope="col" data-fa="نوع" data-en="Type">نوع</th><th scope="col" data-fa="منطق" data-en="Logic">منطق</th><th scope="col" data-fa="مثال" data-en="Example">مثال</th></tr></thead><tbody>
+    <tr><td><b>🎲 پترن (random)</b></td><td data-fa="هر سرباز مستقل و کاملاً تصادفی از استخر پترن انتخاب می‌کند — هر پست ترکیب جدید" data-en="Each soldier independently picks randomly from the pattern pool — every post is a fresh mix">هر سرباز مستقل و کاملاً تصادفی از استخر پترن انتخاب می‌کند — هر پست ترکیب جدید</td><td><code>خنده</code> با ۶ سرباز • 😁4 🤣1 🤡1 / 🤣6 / …</td></tr>
+    <tr><td><b>🔢 شمارشی (exact)</b></td><td data-fa="تعداد دقیق هر ایموجی تضمین می‌شود (وقتی مجموع ≤ سربازها)" data-en="Exact count per emoji guaranteed (when total ≤ soldiers)">تعداد دقیق هر ایموجی تضمین می‌شود (وقتی مجموع ≤ سربازها)</td><td><code>🫡5,🎅11</code> با ۴۸ سرباز • دقیقاً ۵×🫡 + ۱۱×🎅 + بقیه رندوم</td></tr>
+  </tbody></table></div>
+  <div class="note info reveal"><b data-fa="🎪 شانس «همه یکسان» (UNIFIED_CHANCE)" data-en="🎪 “All Identical” Chance (UNIFIED_CHANCE)">🎪 شانس «همه یکسان» (UNIFIED_CHANCE)</b>
+    <span data-fa="به‌صورت پیش‌فرض ۲۵٪ هر پست «یکدست» می‌شود — یک ایموجی رندوم به همه سربازها داده می‌شود (رفتار وایرال طبیعی). برای تغییر، در سورس مقدار <code>UNIFIED_CHANCE=0.25</code> را عوض کنید و دوباره دیپلوی کنید." data-en="By default, 25% of posts become 'unified' — one random emoji given to all soldiers (natural viral look). To change it, edit <code>UNIFIED_CHANCE=0.25</code> in the source and redeploy.">به‌صورت پیش‌فرض ۲۵٪ هر پست «یکدست» می‌شود — یک ایموجی رندوم به همه سربازها داده می‌شود (رفتار وایرال طبیعی). برای تغییر، در سورس مقدار <code>UNIFIED_CHANCE=0.25</code> را عوض کنید و دوباره دیپلوی کنید.</span></div>
+  <div class="note ok reveal"><b data-fa="🛡 دکمه بررسی سربازها" data-en="🛡 Soldier Check Button">🛡 دکمه بررسی سربازها</b>
+    <span data-fa="داخل جزئیات هر استراتژی، دکمه 🛡 ادمین‌بودن تک‌تک سربازها را در کانال‌های متصل چک می‌کند (parallel). غیرادمین‌ها از صف خارج می‌شوند (enabled=0) — بعد از ادمین‌کردن، فقط دوباره 🛡 را بزنید. عدد 🪖 کنار هر کانال = همین شمارش هوشمند." data-en="Inside each strategy's detail view, the 🛡 button checks every linked soldier's admin status in connected channels (parallel). Non-admins are excluded from the queue (enabled=0) — after promoting them, just tap 🛡 again. The 🪖 number next to each channel = this smart count.">داخل جزئیات هر استراتژی، دکمه 🛡 ادمین‌بودن تک‌تک سربازها را در کانال‌های متصل چک می‌کند (parallel). غیرادمین‌ها از صف خارج می‌شوند (enabled=0) — بعد از ادمین‌کردن، فقط دوباره 🛡 را بزنید. عدد 🪖 کنار هر کانال = همین شمارش هوشمند.</span></div>
+</section>
+<div class="divider"></div>
+<section id="emoji">
+  <div class="sec-title reveal"><span class="num">05</span><h2 data-fa="ایموجی‌های مجاز تلگرام" data-en="Allowed Telegram Emojis">ایموجی‌های مجاز تلگرام</h2></div>
+  <p class="sec-sub reveal" data-fa="تلگرام فقط این ایموجی‌ها را برای ری‌اکشن API قبول می‌کند — هر چیز دیگری = خطای REACTION_INVALID" data-en="Telegram only accepts these emojis for the reaction API — anything else = REACTION_INVALID error">تلگرام فقط این ایموجی‌ها را برای ری‌اکشن API قبول می‌کند — هر چیز دیگری = خطای REACTION_INVALID</p>
+  <p class="sec-sub reveal" data-fa="برای کپی روی هر ایموجی بزنید" data-en="Tap any emoji to copy it">برای کپی روی هر ایموجی بزنید</p>
+  <div class="card glass emoji-grid reveal"><button class="emo" type="button">⭐</button><button class="emo" type="button">❤</button><button class="emo" type="button">👍</button><button class="emo" type="button">👎</button><button class="emo" type="button">🔥</button><button class="emo" type="button">🥰</button><button class="emo" type="button">👏</button><button class="emo" type="button">😁</button><button class="emo" type="button">🤔</button><button class="emo" type="button">🤯</button><button class="emo" type="button">😱</button><button class="emo" type="button">🤬</button><button class="emo" type="button">😢</button><button class="emo" type="button">🎉</button><button class="emo" type="button">🤩</button><button class="emo" type="button">🤮</button><button class="emo" type="button">💩</button><button class="emo" type="button">🙏</button><button class="emo" type="button">👌</button><button class="emo" type="button">🕊</button><button class="emo" type="button">🤡</button><button class="emo" type="button">🥱</button><button class="emo" type="button">🥴</button><button class="emo" type="button">😍</button><button class="emo" type="button">🐳</button><button class="emo" type="button">❤‍🔥</button><button class="emo" type="button">🌚</button><button class="emo" type="button">🌭</button><button class="emo" type="button">💯</button><button class="emo" type="button">🤣</button><button class="emo" type="button">⚡</button><button class="emo" type="button">🍌</button><button class="emo" type="button">🏆</button><button class="emo" type="button">💔</button><button class="emo" type="button">🤨</button><button class="emo" type="button">😐</button><button class="emo" type="button">🍓</button><button class="emo" type="button">🍾</button><button class="emo" type="button">💋</button><button class="emo" type="button">🖕</button><button class="emo" type="button">😈</button><button class="emo" type="button">😴</button><button class="emo" type="button">😭</button><button class="emo" type="button">🤓</button><button class="emo" type="button">👻</button><button class="emo" type="button">👨‍💻</button><button class="emo" type="button">👀</button><button class="emo" type="button">🎃</button><button class="emo" type="button">🙈</button><button class="emo" type="button">😇</button><button class="emo" type="button">😨</button><button class="emo" type="button">🤝</button><button class="emo" type="button">✍</button><button class="emo" type="button">🤗</button><button class="emo" type="button">🫡</button><button class="emo" type="button">🎅</button><button class="emo" type="button">🎄</button><button class="emo" type="button">☃</button><button class="emo" type="button">💅</button><button class="emo" type="button">🤪</button><button class="emo" type="button">🗿</button><button class="emo" type="button">🆒</button><button class="emo" type="button">💘</button><button class="emo" type="button">🙉</button><button class="emo" type="button">🦄</button><button class="emo" type="button">😘</button><button class="emo" type="button">💊</button><button class="emo" type="button">🤐</button><button class="emo" type="button">🙊</button><button class="emo" type="button">😎</button><button class="emo" type="button">👾</button><button class="emo" type="button">🤷‍♂</button><button class="emo" type="button">🤷</button><button class="emo" type="button">🤷‍♀</button><button class="emo" type="button">😡</button></div>
+  <div class="note warn reveal"><b data-fa="⚠️ غیرمجازهای رایج" data-en="⚠️ Common Disallowed Emojis">⚠️ غیرمجازهای رایج</b>
+    <span data-fa="<code>❤️‍🔥</code> (قلب آتشین با VS16 اضافه) — فرم استاندارد <code>❤‍🔥</code> مجاز است و ربات خودکار نرمال می‌کند. <code>⭐</code> ممکن است ری‌اکشن پولی (Stars) باشد و از طریق API خطا بدهد." data-en="<code>❤️‍🔥</code> (with extra VS16) — the canonical form <code>❤‍🔥</code> is allowed and auto-normalized. <code>⭐</code> may be a paid (Stars) reaction and error via API."><code>❤️‍🔥</code> (قلب آتشین با VS16 اضافه) — فرم استاندارد <code>❤‍🔥</code> مجاز است و ربات خودکار نرمال می‌کند. <code>⭐</code> ممکن است ری‌اکشن پولی (Stars) باشد و از طریق API خطا بدهد.</span></div>
+  <h3 class="reveal" data-fa="📝 قالب‌های ورودی استراتژی شمارشی" data-en="📝 Counted-Strategy Input Formats">📝 قالب‌های ورودی استراتژی شمارشی</h3>
+  <div class="code-wrap reveal"><button class="copy-btn" type="button" data-copy>Copy</button><pre>👍, ❤, 🔥, 💯              <span class="c">← کامای انگلیسی</span>
+👍، ❤، 🔥، 💯              <span class="c">← کامای فارسی</span>
+❤
+🔥                          <span class="c">← هر خط یکی</span>
+💯
+
+🫡5, 🎅11, 💘9             <span class="c">← emoji+عدد = تعداد دقیق (1–99)</span>
+🗿30, 😎18                 <span class="c">← تا ۳۰۰ توکن مجموع</span>
+👎, 👎, 👎                 <span class="c">← تکرار جمع می‌شود = 👎×3</span></pre></div>
+</section>
+<div class="divider"></div>
+<section id="troubleshoot">
+  <div class="sec-title reveal"><span class="num">06</span><h2 data-fa="عیب‌یابی" data-en="Troubleshooting">عیب‌یابی</h2></div>
+  <details class="reveal"><summary data-fa="🔴 هیچ ری‌اکشنی ثبت نمی‌شود" data-en="🔴 No reactions are registered">🔴 هیچ ری‌اکشنی ثبت نمی‌شود</summary><div class="inner">
+    <p>۱) <code>/debug</code> بفرست • جدول تصمیم:</p>
+    <div class="tbl"><table><thead><tr><th scope="col" data-fa="نشانه در /debug" data-en="Sign in /debug">نشانه در /debug</th><th scope="col" data-fa="علت" data-en="Cause">علت</th><th scope="col" data-fa="فیکس" data-en="Fix">فیکس</th></tr></thead><tbody>
+      <tr><td data-fa="allowed_updates بدون channel_post" data-en="allowed_updates missing channel_post">allowed_updates بدون channel_post</td><td data-fa="وب‌هوک قدیمی" data-en="old webhook">وب‌هوک قدیمی</td><td><code>/setup</code></td></tr>
+      <tr><td data-fa="LAST POSTS: NONE" data-en="LAST POSTS: NONE">LAST POSTS: NONE</td><td data-fa="chat_id کانال match نمی‌شود" data-en="channel chat_id mismatch">chat_id کانال match نمی‌شود</td><td data-fa="کانال را دوباره فوروارد کن" data-en="re-forward the channel">کانال را دوباره فوروارد کن</td></tr>
+      <tr><td data-fa="strategy↔channel: NONE" data-en="strategy↔channel: NONE">strategy↔channel: NONE</td><td data-fa="استراتژی لینک نیست" data-en="strategy not linked">استراتژی لینک نیست</td><td data-fa="در جزئیات استراتژی، کانال را بزن" data-en="tap channel in strategy detail">در جزئیات استراتژی، کانال را بزن</td></tr>
+      <tr><td data-fa="JOBS: failed + error_msg" data-en="JOBS: failed + error_msg">JOBS: failed + error_msg</td><td data-fa="خطای API — متنش می‌گوید" data-en="API error — the text tells you">خطای API — متنش می‌گوید</td><td data-fa="MESSAGE_ID_INVALID=chat_id غلط / Unauthorized=توکن باطل" data-en="MESSAGE_ID_INVALID=wrong chat_id / Unauthorized=revoked token">MESSAGE_ID_INVALID=chat_id غلط / Unauthorized=توکن باطل</td></tr>
+    </tbody></table></div>
+    <p>۲) <code>npx wrangler tail</code> را باز نگه‌دار و پست بگذار — لاگ‌های <code>[CHANNEL_POST]</code> و <code>[PIPELINE]</code> مسیر را نشان می‌دهند.</p>
+  </div></details>
+  <details class="reveal"><summary>🟠 Error 1031 (Invalid Workers Preview)</summary><div class="inner"><p data-fa="آدرس Preview (با پیشوند هگز) استفاده می‌شود که بعد از دیپلوی می‌میرد. آدرس Production را از <code>wrangler deployments list</code> بگیر • <code>https://آدرس-درست/setup?key=توکن</code> را در مرورگر باز کن • در تلگرام <code>/setup</code>." data-en="A Preview URL (with hex prefix) was used; it dies after each deploy. Get the Production URL from <code>wrangler deployments list</code> • open <code>https://CORRECT-URL/setup?key=TOKEN</code> in a browser • then <code>/setup</code> in Telegram.">آدرس Preview (با پیشوند هگز) استفاده می‌شود که بعد از دیپلوی می‌میرد. آدرس Production را از <code>wrangler deployments list</code> بگیر • <code>https://آدرس-درست/setup?key=توکن</code> را در مرورگر باز کن • در تلگرام <code>/setup</code>.</p></div></details>
+  <details class="reveal"><summary data-fa="🟠 ربات اصلاً جواب نمی‌دهد" data-en="🟠 The bot doesn’t respond at all">🟠 ربات اصلاً جواب نمی‌دهد</summary><div class="inner"><p data-fa="وب‌هوک خراب شده. در مرورگر: <code>https://آدرس-ورکر/setup?key=توکن-ربات</code> — اگر باز نشد، <code>wrangler tail</code> را چک کن. اگر سربازها هم مرده‌اند، بعد از setup در تلگرام <code>/sync</code> بفرست." data-en="Webhook is broken. In browser: <code>https://worker-url/setup?key=token</code> — if that fails, check <code>wrangler tail</code>. If soldiers are dead too, send <code>/sync</code> in Telegram after setup.">وب‌هوک خراب شده. در مرورگر: <code>https://آدرس-ورکر/setup?key=توکن-ربات</code> — اگر باز نشد، <code>wrangler tail</code> را چک کن. اگر سربازها هم مرده‌اند، بعد از setup در تلگرام <code>/sync</code> بفرست.</p></div></details>
+  <details class="reveal"><summary data-fa="🟡 ثبت سرباز ناموفق (توکن)" data-en="🟡 Soldier registration failed (token)">🟡 ثبت سرباز ناموفق (توکن)</summary><div class="inner"><p data-fa="فرمت باید <code>123456789:AA...x</code> باشد؛ اگر از BotFather تازه Revoke شده، توکن جدید بگیر. اگر «already registered by another user» — آن سرباز متعلق به کاربر دیگری است." data-en="Format must be <code>123456789:AA...x</code>; if recently revoked at BotFather, get a new token. 'Already registered by another user' = that soldier belongs to someone else.">فرمت باید <code>123456789:AA...x</code> باشد؛ اگر از BotFather تازه Revoke شده، توکن جدید بگیر. اگر «already registered by another user» — آن سرباز متعلق به کاربر دیگری است.</p></div></details>
+  <details class="reveal"><summary data-fa="🟡 ثبت کانال ناموفق (امنیت)" data-en="🟡 Channel registration failed (security)">🟡 ثبت کانال ناموفق (امنیت)</summary><div class="inner"><p data-fa="ربات قبل از ثبت چک می‌کند: (۱) شما ادمین/سازنده کانال هستید؟ (۲) ربات اصلی ادمین است؟ اگر هیچ‌کدام • «ربات اصلی ادمین نیست» • اول ربات را ادمین کن و دوباره بفرست. اگر فقط ربات ادمین است و شما نه • «شما ادمین نیستید»." data-en="Before registering, the bot checks: (1) are you an admin/creator of the channel? (2) is the master bot an admin? If neither • 'bot not admin' • add the bot as admin first and resend. If only the bot is admin but you're not • 'you are not admin'.">ربات قبل از ثبت چک می‌کند: (۱) شما ادمین/سازنده کانال هستید؟ (۲) ربات اصلی ادمین است؟ اگر هیچ‌کدام • «ربات اصلی ادمین نیست» • اول ربات را ادمین کن و دوباره بفرست. اگر فقط ربات ادمین است و شما نه • «شما ادمین نیستید».</p></div></details>
+  <details class="reveal"><summary data-fa="🟢 سرباز 💀 (dead) شده" data-en="🟢 Soldier is 💀 (dead)">🟢 سرباز 💀 (dead) شده</summary><div class="inner"><p data-fa="توکنش باطل شده (Revoke در BotFather). هر ساعت سیستم خودکار چک می‌کند (recheck) — اگر توکن را در BotFactory ری‌جنره کنی، دوباره همان توکن را به ربات بفرست • active می‌شود. یا توکن جدید بساز و بفرست." data-en="Its token was revoked (Revoke in BotFather). The system auto-checks hourly (recheck) — if you regenerate the token at BotFather, resend the same token to the bot • it reactivates. Or create a new bot and send that token.">توکنش باطل شده (Revoke در BotFather). هر ساعت سیستم خودکار چک می‌کند (recheck) — اگر توکن را در BotFactory ری‌جنره کنی، دوباره همان توکن را به ربات بفرست • active می‌شود. یا توکن جدید بساز و بفرست.</p></div></details>
+</section>
+<div class="divider"></div>
+<section id="internals">
+  <div class="sec-title reveal"><span class="num">07</span><h2 data-fa="پشت صحنه — معماری فنی" data-en="Behind the Scenes — Technical Architecture">پشت صحنه — معماری فنی</h2></div>
+  <p class="sec-sub reveal" data-fa="برای توسعه‌دهندگان: ورکر، تلگرام و D1 دقیقاً چطور با هم کار می‌کنند" data-en="For developers: how the worker, Telegram and D1 work together">برای توسعه‌دهندگان: ورکر، تلگرام و D1 دقیقاً چطور با هم کار می‌کنند</p>
+  <h3 class="reveal" data-fa="🔄 جریان کامل یک ری‌اکشن" data-en="🔄 Full Reaction Flow">🔄 جریان کامل یک ری‌اکشن</h3>
+  <div class="flow reveal">
+    <div class="fnode glass">📢 <b>پست جدید در کانال</b> — تلگرام به همه ادمین‌ها (ربات اصلی + سربازها) آپدیت <b>channel_post</b> می‌فرستد</div>
+    <div class="farrow">↓</div>
+    <div class="fnode glass">🌐 <b>Webhook • Worker</b> — مسیر مخفی با secret: <code>/worker/&lt;secret&gt;</code> یا <code>/sw/&lt;secret&gt;</code></div>
+    <div class="farrow">↓</div>
+    <div class="fnode glass">📇 <b>handleChannelPost</b> — کانال با chat_id پیدا • dedup با UNIQUE • رکورد posts</div>
+    <div class="farrow">↓</div>
+    <div class="fnode glass">🎯 <b>enqueueReactions</b> — استراتژی لینک‌شده + سربازهای enabled • برای هر سرباز یک job با تأخیر تصادفی ۰.۵–۵s</div>
+    <div class="farrow">↓</div>
+    <div class="fnode glass">⏳ <b>ctx.waitUntil(processJobs)</b> — پردازش غیرهمزمان؛ claim با <code>locked_until</code> (ضد race)</div>
+    <div class="farrow">↓</div>
+    <div class="fnode glass">🔐 <b>decryptToken</b> — توکن سرباز با AES-GCM از D1 رمزگشایی</div>
+    <div class="farrow">↓</div>
+    <div class="fnode glass">💬 <b>setMessageReaction</b> — فراخوانی API تلگرام با توکن خود سرباز + retry هوشمند</div>
+    <div class="farrow">↓</div>
+    <div class="fnode glass">✅ <b>ثبت نتیجه</b> — jobs/reaction_events/soldier_health/channel_health بروزرسانی</div>
+  </div>
+  <h3 class="reveal" data-fa="🗄️ ساختار دیتابیس (D1)" data-en="🗄️ Database Schema (D1)">🗄️ ساختار دیتابیس (D1)</h3>
+  <div class="tbl reveal"><table><thead><tr><th scope="col" data-fa="جدول" data-en="Table">جدول</th><th scope="col" data-fa="نقش" data-en="Role">نقش</th><th scope="col" data-fa="ستون‌های کلیدی" data-en="Key columns">ستون‌های کلیدی</th></tr></thead><tbody>
+    <tr><td><code>soldiers</code></td><td data-fa="ربات‌های سرباز" data-en="soldier bots">ربات‌های سرباز</td><td>encrypted_token (AES-GCM) · webhook_secret · bot_user_id · status</td></tr>
+    <tr><td><code>channels</code></td><td data-fa="کانال‌های هدف" data-en="target channels">کانال‌های هدف</td><td>chat_id (-100…) · owner_user_id · status on/off</td></tr>
+    <tr><td><code>strategies</code></td><td data-fa="استراتژی‌ها" data-en="strategies">استراتژی‌ها</td><td>reaction_pool (JSON) · distribution ('random'/'{}') · timing_min/max</td></tr>
+    <tr><td><code>channel_strategies</code></td><td data-fa="اتصال کانال↔استراتژی" data-en="channel↔strategy link">اتصال کانال↔استراتژی</td><td>channel_id (PK — یک استراتژی per کانال) · strategy_id</td></tr>
+    <tr><td><code>soldier_channels</code></td><td data-fa="اتصال سرباز↔کانال" data-en="soldier↔channel link">اتصال سرباز↔کانال</td><td>enabled (چک ادمین 🛡) · priority</td></tr>
+    <tr><td><code>posts</code></td><td data-fa="پست‌های کانال" data-en="channel posts">پست‌های کانال</td><td>UNIQUE(channel_id,message_id) — dedup · status</td></tr>
+    <tr><td><code>jobs</code></td><td data-fa="کارهای ری‌اکشن" data-en="reaction jobs">کارهای ری‌اکشن</td><td>emoji · delay · locked_until (claim) · attempts · error_msg</td></tr>
+    <tr><td><code>reaction_events</code></td><td data-fa="لاگ رویدادها" data-en="event log">لاگ رویدادها</td><td>status · latency_ms — منبع آمار داشبورد</td></tr>
+    <tr><td><code>user_sessions</code></td><td data-fa="نشست کاربران" data-en="user sessions">نشست کاربران</td><td>active_menu_message_id (منوی واحد!) · lang · username</td></tr>
+  </tbody></table></div>
+  <h3 class="reveal" data-fa="🛡️ لایه‌های پایداری" data-en="🛡️ Stability Layers">🛡️ لایه‌های پایداری</h3>
+  <div class="grid reveal">
+    <div class="card glass"><div class="icon">🔒</div><h3 data-fa="ضد race" data-en="Anti-race">ضد race</h3><p data-fa="claim با UPDATE+WHERE status='pending' — دو isolate همزمان نمی‌توانند یک job را بگیرند" data-en="claim via UPDATE+WHERE status='pending' — two isolates can never take the same job">claim با UPDATE+WHERE status='pending' — دو isolate همزمان نمی‌توانند یک job را بگیرند</p></div>
+    <div class="card glass"><div class="icon">🚦</div><h3 data-fa="Limiter ها" data-en="Limiters">Limiter ها</h3><p data-fa="سراسری ۲۰ همزمان + هر سرباز ۱ همزمان — ضد بن تلگرام" data-en="Global 20 concurrent + 1 per soldier — anti-ban">سراسری ۲۰ همزمان + هر سرباز ۱ همزمان — ضد بن تلگرام</p></div>
+    <div class="card glass"><div class="icon">🔁</div><h3 data-fa="Retry هوشمند" data-en="Smart Retry">Retry هوشمند</h3><p data-fa="۴۲۹•retryAfter دقیق / ۵xx•backoff / ۴۰۱•dead+اطلاع به OWNER" data-en="429•exact retryAfter / 5xx•backoff / 401•dead+notify OWNER">۴۲۹•retryAfter دقیق / ۵xx•backoff / ۴۰۱•dead+اطلاع به OWNER</p></div>
+    <div class="card glass"><div class="icon">⏰</div><h3 data-fa="۳ لایه پردازش" data-en="3 Processing Layers">۳ لایه پردازش</h3><p data-fa="waitUntil فوری + sweep تعاملی (۵s) + cron (۱min) — هیچ jobی گم نمی‌شود" data-en="immediate waitUntil + interactive sweep (5s) + cron (1min) — no job is ever lost">waitUntil فوری + sweep تعاملی (۵s) + cron (۱min) — هیچ jobی گم نمی‌شود</p></div>
+    <div class="card glass"><div class="icon">🔍</div><h3 data-fa="دید کامل" data-en="Full Visibility">دید کامل</h3><p data-fa="/debug + Job Monitor + wrangler tail — هیچ خطایی بی‌صدا نیست" data-en="/debug + Job Monitor + wrangler tail — no silent errors">/debug + Job Monitor + wrangler tail — هیچ خطایی بی‌صدا نیست</p></div>
+    <div class="card glass"><div class="icon">🔐</div><h3 data-fa="امنیت" data-en="Security">امنیت</h3><p data-fa="توکن‌ها AES-GCM + احراز مالکیت کانال + webhooks با secret مخفی" data-en="AES-GCM tokens + channel ownership verification + secret webhooks">توکن‌ها AES-GCM + احراز مالکیت کانال + webhooks با secret مخفی</p></div>
+  </div>
+  <h3 class="reveal" data-fa="🪟 راز «منوی واحد»" data-en="🪟 The 'Single Menu' Secret">🪟 راز «منوی واحد»</h3>
+  <div class="note info reveal"><b data-fa="چرا چت تمیز می‌ماند؟" data-en="Why does the chat stay clean?">چرا چت تمیز می‌ماند؟</b>
+    <span data-fa="در جدول <code>user_sessions</code>، ستون <code>active_menu_message_id</code> پیام منوی فعلی را نگه می‌دارد. هر کلیک روی دکمه، <code>editMessageText/Media</code> صدا می‌زند (همان پیام ویرایش می‌شود) — فقط /start پیام جدید می‌سازد و id را آپدیت می‌کند. اگر ویرایش fail شود (پیام پاک شده)، fallback خودکار sendNewMenu اجرا می‌شود." data-en="The <code>user_sessions</code> table stores <code>active_menu_message_id</code>. Every button click calls <code>editMessageText/Media</code> (the same message gets edited) — only /start creates a new message and updates the id. If the edit fails (message deleted), it automatically falls back to sendNewMenu.">در جدول <code>user_sessions</code>، ستون <code>active_menu_message_id</code> پیام منوی فعلی را نگه می‌دارد. هر کلیک روی دکمه، <code>editMessageText/Media</code> صدا می‌زند (همان پیام ویرایش می‌شود) — فقط /start پیام جدید می‌سازد و id را آپدیت می‌کند. اگر ویرایش fail شود (پیام پاک شده)، fallback خودکار sendNewMenu اجرا می‌شود.</span></div>
+</section>
+</main>
+<footer>
+  <a class="creator-btn" href="https://t.me/SikoTMT" target="_blank" rel="noopener">
+    <span class="crown">㊙️</span>
+    <span data-fa="سازنده — SIKO TMT" data-en="Creator — SIKO TMT">سازنده — SIKO TMT</span>
+  </a>
+  <p class="foot-sub" data-fa="Reaction Army v4.1 · " data-en="Reaction Army v4.1 · ">Reaction Army v4.1 · </p>
+</footer>
+<a id="toTop" href="#top" aria-label="بازگشت به بالا">↑</a>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const L={fa:{copy:'Copy',ok:'✓',fail:'⚠ Ctrl+C',toast:'کپی شد',lang:'🌐 EN',menu:'منو',top:'بازگشت به بالا'},en:{copy:'Copy',ok:'✓',fail:'⚠ Ctrl+C',toast:'Copied',lang:'🌐 FA',menu:'Menu',top:'Back to top'}};
+let lang='fa',tt;
+const toast=$('#toast'),lb=$('#langSwitch'),nav=$('nav'),mb=$('#menuBtn');
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)};
+const legacy=t=>{try{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok===true}catch(e){return false}};
+const copy=async t=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}return legacy(t)};
+const preText=pre=>{const c=pre.cloneNode(true);$$('.c',c).forEach(n=>n.remove());return c.textContent.split('\n').map(l=>l.trimEnd()).join('\n').trim()};
+const select=n=>{try{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}};
+const setLang=l=>{
+  lang=l;
+  const d=document.documentElement;
+  d.lang=l;d.dir=l==='fa'?'rtl':'ltr';
+  $$('[data-fa]').forEach(e=>{e.innerHTML=e.dataset[l]});
+  $$('.copy-btn').forEach(b=>{b.textContent=L[l].copy});
+  lb.textContent=L[l].lang;
+  mb.setAttribute('aria-label',L[l].menu);
+  $('#toTop').setAttribute('aria-label',L[l].top);
+  store.set('ra-lang',l);
+};
+const closeMenu=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');
+  if(b){
+    const pre=$('pre',b.parentElement),ok=await copy(preText(pre));
+    b.classList.toggle('done',ok);
+    b.textContent=ok?L[lang].ok:L[lang].fail;
+    if(!ok)select(pre);
+    setTimeout(()=>{b.classList.remove('done');b.textContent=L[lang].copy},1800);
+    return;
+  }
+  const m=e.target.closest('.emo');
+  if(m){const ok=await copy(m.textContent);say(ok?m.textContent+' '+L[lang].toast:L[lang].fail);return}
+  const t=e.target.closest('[data-tab]');
+  if(t){
+    $$('[role=tab]').forEach(x=>{const on=x===t;x.classList.toggle('active',on);x.setAttribute('aria-selected',on)});
+    $$('[role=tabpanel]').forEach(p=>{const on=p.id===t.dataset.tab;p.classList.toggle('active',on);if(on)p.classList.add('in')});
+    return;
+  }
+  if(!nav.contains(e.target))closeMenu();
+});
+lb.addEventListener('click',()=>setLang(lang==='fa'?'en':'fa'));
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+$$('.links a').forEach(a=>a.addEventListener('click',closeMenu));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+addEventListener('beforeprint',()=>$$('details').forEach(d=>{d.open=true}));
+const items=$$('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -6% 0px'});
+  items.forEach(i=>io.observe(i));
+  const links=$$('.links a');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    links.forEach(a=>{
+      const on=a.getAttribute('href')==='#'+e.target.id;
+      a.classList.toggle('active',on);
+      if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+    });
+  }),{rootMargin:'-35% 0px -60% 0px'});
+  $$('section[id]').forEach(s=>spy.observe(s));
+}else items.forEach(i=>i.classList.add('in'));
+const bar=$('.progress span'),top=$('#toTop');
+let tick=false;
+const onScroll=()=>{
+  tick=false;
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  top.classList.toggle('show',scrollY>600);
+};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+if(store.get('ra-lang')==='en')setLang('en');
+})();
+</script>
+</body>
+</html>
