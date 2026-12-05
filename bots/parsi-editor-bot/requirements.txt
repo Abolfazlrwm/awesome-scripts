@@ -1,0 +1,7 @@
+python-telegram-bot>=21.0
+Pillow
+img2pdf
+pytz
+# optional GPU/Video extras:
+# opencv-python
+# numpy

@@ -1,0 +1,8 @@
+telethon
+python-telegram-bot>=21.0
+aiohttp
+# optional feature packs:
+gTTS
+Pillow
+qrcode
+# yt-dlp
