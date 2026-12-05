@@ -1,5 +1,17 @@
 # 📋 Changelog — تاریخچه تغییرات
 
+## [Unreleased]
+
+- Correct the remaining 201-project fallbacks and social SVG to the current
+  208-project catalog; refresh the code-search inventory figures to
+  2,430 files / 725,882 lines.
+- Align the architecture and development guides with the actual Lint
+  workflow (Python, JavaScript and PHP), rather than claiming eight-language
+  syntax coverage that the workflow does not currently provide.
+- Bump the service-worker cache namespace so installed PWAs refresh the
+  corrected gallery shell and its metadata.
+
+
 All notable releases of this repository. Every entry matches a published [GitHub Release](https://github.com/Abolfazlrwm/awesome-scripts/releases) with a downloadable ZIP archive.
 تمام نسخه‌های منتشرشده‌ی این مخزن — هر مورد با یک [GitHub Release](https://github.com/Abolfazlrwm/awesome-scripts/releases) دارای فایل ZIP مطابق است.
 
