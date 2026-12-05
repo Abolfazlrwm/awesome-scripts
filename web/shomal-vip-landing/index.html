@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" style="--sub-font:17px">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" id="metaTheme">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>شمال وی آی پی</title>
+
+<style>
+:root, [data-theme="dark"] {
+  --bg:#000; --bg2:#1c1c1e; --card:#1c1c1e; --sep:#2c2c2e;
+  --text:#f5f5f7; --muted:#8e8e93; --border:rgba(255,255,255,.08);
+  --accent:#0a84ff; --fill:#2c2c2e; --ok:#30d158; --err:#ff453a;
+  --shadow:0 8px 30px rgba(0,0,0,.35); --sheet:#1c1c1e;
+}
+[data-theme="light"] {
+  --bg:#f2f2f7; --bg2:#fff; --card:#fff; --sep:#e5e5ea;
+  --text:#1c1c1e; --muted:#8e8e93; --border:rgba(0,0,0,.06);
+  --accent:#007aff; --fill:#e5e5ea; --ok:#34c759; --err:#ff3b30;
+  --shadow:0 8px 24px rgba(0,0,0,.06); --sheet:#fff;
+}
+:root {
+  --radius:16px; --radius-sm:12px; --gap:12px; --pad:16px; --card-border:0; --card-shadow:var(--shadow);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { overflow-x:hidden; max-width:100vw; }
+body {
+  font-family:'Vazirmatn',-apple-system,system-ui,sans-serif;
+  background:var(--bg); color:var(--text); min-height:100dvh; line-height:1.5;
+  -webkit-font-smoothing:antialiased; padding-bottom:72px;
+}
+.wrap { max-width:420px; margin:0 auto; padding:16px 16px 24px; }
+.top {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin:0 0 16px; padding:10px 0; position:sticky; top:0; z-index:40;
+  background:var(--bg);
+}
+.brand { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
+.top-actions {
+  display:flex; align-items:center; gap:8px; flex-shrink:0;
+  direction:ltr; /* منو چپ · تم راستِ منو · هر دو در سمت چپ هدر */
+}
+.logo {
+  width:40px; height:40px; border-radius:10px; background:transparent;
+  display:grid; place-items:center; font-size:22px; color:var(--text); flex-shrink:0; overflow:hidden;
+}
+.logo img { width:40px; height:40px; object-fit:cover; display:block; border-radius:10px; }
+.brand h1 { font-size:1.1rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.brand p { font-size:.75rem; color:var(--muted); }
+.icon-btn {
+  width:36px; height:36px; border-radius:50%; border:none;
+  background:var(--fill); color:var(--text); cursor:pointer; font-size:16px; flex-shrink:0;
+}
+.btn-renew-entry {
+  display:flex; align-items:center; gap:12px; width:100%; margin-bottom:12px;
+  padding:14px 16px; border-radius:14px;
+  border:1.5px solid var(--sep); background:var(--card);
+  color:var(--text); font-family:inherit; cursor:pointer; text-align:right;
+  box-shadow:var(--card-shadow);
+}
+.btn-renew-entry .renew-ico {
+  width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent);
+  font-size:1.25rem; font-weight:700; flex-shrink:0;
+}
+.btn-renew-entry .renew-txt { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.btn-renew-entry .renew-title { font-size:.92rem; font-weight:700; color:var(--text); }
+.btn-renew-entry .renew-sub { font-size:.75rem; font-weight:400; color:var(--muted); }
+.btn-renew-entry.on {
+  border-color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 10%, var(--card));
+}
+.renew-info {
+  background:var(--fill); border-radius:12px; padding:12px 14px; margin-bottom:12px;
+  font-size:.84rem; font-weight:400; color:var(--muted); line-height:1.7;
+}
+.sub-preview {
+  background:var(--fill); border-radius:12px; padding:12px 14px; margin:10px 0 4px;
+  font-size:.84rem; color:var(--muted); line-height:1.75;
+}
+.sub-preview .row { display:flex; justify-content:space-between; gap:8px; }
+.sub-preview .val { color:var(--text); font-weight:600; }
+.sub-preview.err { color:var(--err); }
+#usersField.hidden-renew { display:none !important; }
+.cat-tabs { display:flex; gap:6px; background:var(--fill); padding:4px; border-radius:12px; margin-bottom:12px; }
+.cat-tab {
+  flex:1; border:none; background:transparent; color:var(--muted); padding:8px;
+  border-radius:10px; font-family:inherit; font-size:.85rem; font-weight:600; cursor:pointer;
+}
+.cat-tab.on { background:var(--card); color:var(--text); box-shadow:var(--card-shadow); }
+.cat-hint { font-size:.8rem; color:var(--muted); margin-bottom:12px; line-height:1.5; }
+.steps { display:flex; gap:4px; margin-bottom:14px; }
+.step-dot { height:3px; flex:1; border-radius:3px; background:var(--fill); }
+.step-dot.on { background:var(--accent); }
+.panel { display:none; animation:fade .3s ease; }
+.panel.active { display:block; }
+@keyframes fade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+.packages { display:grid; gap:var(--gap); }
+.pkg {
+  background:var(--card); border:var(--card-border); border-radius:var(--radius);
+  padding:var(--pad); cursor:pointer; transition:.2s; box-shadow:var(--card-shadow); position:relative;
+}
+.pkg.selected { box-shadow:0 0 0 2px var(--accent); }
+.pkg.pinned {
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 10%, var(--card)), var(--card) 55%) padding-box,
+    linear-gradient(135deg, #ffd60a 0%, var(--accent) 50%, #bf5af2 100%) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--accent) 25%, transparent);
+  overflow: hidden;
+}
+.pkg.pinned::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in srgb, #ffd60a 18%, transparent), transparent 55%);
+}
+.pkg.pinned.selected {
+  box-shadow: 0 0 0 2px var(--accent), 0 14px 36px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.pkg.pinned .pkg-title { font-size:1.08rem; font-weight:800; position: relative; }
+.pkg-price .price-old, .price-old { font-size:.72rem; font-weight:400; color:var(--muted); opacity:.75; text-decoration:line-through; margin-inline-start:6px; display:inline; }
+.pkg-price { font-size:1.08rem; }
+.pkg.pinned .pkg-desc, .pkg.pinned .pkg-meta { position: relative; }
+.pin-bar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin: -2px 0 10px; position: relative;
+}
+.pin-ribbon {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: .7rem; font-weight: 800; letter-spacing: .01em;
+  padding: 4px 10px; border-radius: 20px;
+  background: linear-gradient(135deg, #ffd60a, #ff9f0a); color: #1c1c1e;
+  box-shadow: 0 3px 10px rgba(255, 159, 10, .35);
+}
+.pkg-badge {
+  display: inline-flex; font-size: .65rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 20px; background: var(--accent); color: #fff;
+}
+.pkg:not(.pinned) .pkg-badge {
+  position: absolute; top: 10px; left: 10px;
+}
+.pkg:not(.pinned) .pkg-title { padding-left: 0; }
+.pkg-title { font-size:1rem; font-weight:700; }
+.pkg-desc { color:var(--muted); font-size:.82rem; margin-top:2px; }
+.pkg-meta { display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; flex-wrap:wrap; }
+.pkg-price { font-weight:700; font-size:.95rem; color:var(--accent); }
+.pkg-ppg { font-size:.72rem; color:var(--muted); }
+.pkg.pinned .pkg-ppg {
+  background: color-mix(in srgb, var(--accent) 14%, var(--fill));
+  color: var(--text); padding: 3px 9px; border-radius: 8px; font-weight: 600;
+}
+.field { margin-bottom:12px; }
+.field label { display:block; font-size:.78rem; color:var(--muted); margin-bottom:6px; }
+.field input {
+  width:100%; padding:12px 14px; border-radius:var(--radius-sm); border:none;
+  background:var(--fill); color:var(--text); font-family:inherit; font-size:.95rem;
+}
+.field input:focus { outline:none; }
+* { -webkit-tap-highlight-color: transparent; }
+input:focus, select:focus, textarea:focus, button:focus, a:focus { outline: none !important; box-shadow: none !important; }
+.hint { font-size:.72rem; color:var(--muted); margin-top:5px; }
+.btn {
+  width:100%; padding:13px; border:none; border-radius:12px; font-family:inherit;
+  font-size:.95rem; font-weight:600; cursor:pointer;
+}
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:disabled { opacity:.4; cursor:not-allowed; }
+.btn-ghost { background:transparent; color:var(--accent); margin-top:8px; }
+.btn-home { background:var(--fill); color:var(--text); margin-top:14px; }
+.card-box {
+  background:var(--card); border-radius:var(--radius); padding:var(--pad);
+  box-shadow:var(--card-shadow); border:var(--card-border); margin-bottom:14px; text-align:center;
+}
+.pay-amount { font-size:1.55rem; font-weight:800; color:var(--accent); margin:8px 0 4px; }
+.card-num {
+  font-size:1.2rem; font-weight:700; letter-spacing:.08em; direction:ltr;
+  margin:14px 0 10px; color:var(--text);
+}
+.btn-copy-card {
+  display:inline-flex; padding:10px 20px; border-radius:20px; border:none;
+  background:var(--accent); color:#fff; font-family:inherit; font-size:.85rem; font-weight:600; cursor:pointer;
+}
+.pay-note { font-size:.8rem; color:var(--muted); margin-top:12px; line-height:1.65; }
+.contact-type { display:flex; gap:8px; margin-bottom:10px; }
+.ct-btn {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:10px; border-radius:12px; border:1.5px solid var(--sep); background:var(--card);
+  color:var(--muted); font-family:inherit; font-size:.85rem; font-weight:600; cursor:pointer;
+}
+.ct-btn.on { border-color:var(--accent); color:var(--accent); }
+.ct-btn img { width:20px; height:20px; border-radius:50%; object-fit:cover; flex-shrink:0; display:block; }
+.upload-zone {
+  border:1.5px dashed var(--sep); border-radius:var(--radius-sm); padding:18px;
+  text-align:center; cursor:pointer; background:var(--card); font-size:.88rem; color:var(--muted);
+}
+.upload-zone.has { border-color:var(--accent); color:var(--text); }
+.upload-zone input { display:none; }
+.wait-box {
+  text-align:center; padding:32px 16px; background:var(--card); border-radius:var(--radius);
+  box-shadow:var(--card-shadow); border:var(--card-border);
+}
+.spinner {
+  width:36px; height:36px; margin:0 auto 14px; border:3px solid var(--fill);
+  border-top-color:var(--accent); border-radius:50%; animation:spin .7s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.result-card {
+  background:var(--card); border-radius:var(--radius); padding:var(--pad);
+  box-shadow:var(--card-shadow); border:var(--card-border); overflow-wrap:anywhere;
+}
+.link-box {
+  background:var(--fill); border-radius:var(--radius-sm); padding:12px;
+  margin:10px 0; direction:ltr; text-align:left; font-size:var(--sub-font, 14px); line-height:1.45;
+  overflow-wrap:anywhere; word-break:break-all; max-width:100%;
+}
+.srv-row {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px; border-radius:12px; background:var(--fill); margin-bottom:8px;
+}
+.srv-name { font-weight:600; font-size:.9rem; }
+.srv-status { font-size:.85rem; font-weight:700; direction:ltr; }
+.srv-status.ok { color:var(--ok); }
+.srv-status.good { color:#0a84ff; }
+.srv-status.bad { color:var(--err); }
+.srv-status.wait { color:var(--muted); }
+.link-box button {
+  display:block; width:100%; margin-top:10px; padding:10px; border:none;
+  border-radius:10px; background:var(--accent); color:#fff; font-family:inherit;
+  font-size:.82rem; font-weight:600; cursor:pointer;
+}
+.app-links { margin-top:14px; font-size:.82rem; color:var(--muted); line-height:1.7; }
+.app-links a { color:var(--accent); text-decoration:none; font-weight:600; }
+.summary { font-size:.84rem; color:var(--muted); margin-bottom:12px; }
+.summary strong { color:var(--text); }
+.alert {
+  background:color-mix(in srgb, var(--err) 12%, transparent); color:var(--err);
+  padding:12px; border-radius:var(--radius-sm); font-size:.86rem; margin-bottom:14px;
+}
+.toast {
+  position:fixed; bottom:88px; left:50%; transform:translateX(-50%) translateY(80px);
+  background:var(--text); color:var(--bg); padding:10px 18px; border-radius:20px;
+  font-size:.82rem; z-index:60; opacity:0; transition:.3s; max-width:90vw;
+}
+.toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+.fab-menu {
+  width:36px; height:36px; border-radius:50%; border:1px solid var(--border);
+  background:var(--fill); color:var(--text); font-size:16px; cursor:pointer;
+  display:grid; place-items:center; flex-shrink:0; padding:0;
+}
+.sticky-continue {
+  position:fixed; left:12px; right:12px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:35;
+  max-width:396px; margin:0 auto; padding:0;
+  transform:translateY(120%); opacity:0; pointer-events:none;
+  transition:transform .28s cubic-bezier(.32,.72,0,1), opacity .22s;
+}
+.sticky-continue.show { transform:translateY(0); opacity:1; pointer-events:auto; }
+.sticky-continue.hide-scroll { transform:translateY(120%); opacity:0; pointer-events:none; }
+.sticky-continue .btn { margin:0; box-shadow:0 8px 28px color-mix(in srgb, var(--accent) 40%, transparent); }
+.sheet-bg {
+  position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:45; opacity:0; pointer-events:none; transition:.25s;
+}
+.sheet-bg.open { opacity:1; pointer-events:auto; }
+.sheet {
+  position:fixed; left:0; right:0; bottom:0; z-index:50; max-width:420px; margin:0 auto;
+  background:var(--sheet); border-radius:20px 20px 0 0; padding:12px 16px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(110%); transition:transform .3s cubic-bezier(.32,.72,0,1);
+}
+.sheet.open { transform:translateY(0); }
+.sheet-handle { width:36px; height:4px; background:var(--sep); border-radius:4px; margin:4px auto 14px; }
+.sheet-item {
+  display:flex; align-items:center; gap:12px; padding:14px 12px; border-radius:12px;
+  text-decoration:none; color:var(--text); font-weight:600; font-size:.95rem;
+}
+.sheet-item span.arrow { margin-right:auto; color:var(--muted); font-weight:400; }
+.sheet-footer {
+  margin-top:8px; padding:12px; font-size:.8rem; color:var(--muted); line-height:1.7;
+  border-top:1px solid var(--sep); white-space:pre-wrap;
+}
+.shop-credit {
+  text-align:center; font-size:.72rem; color:var(--muted); margin-top:28px; padding:12px 8px 4px;
+  opacity:.85; line-height:1.6;
+}
+.user-stepper {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:var(--fill); border-radius:var(--radius-sm); padding:8px 10px;
+}
+.step-btn {
+  width:40px; height:40px; border-radius:12px; border:none; background:var(--card);
+  color:var(--text); font-size:1.3rem; font-weight:700; cursor:pointer; line-height:1;
+  box-shadow:var(--card-shadow);
+}
+.step-btn:disabled { opacity:.35; cursor:default; }
+.user-val { flex:1; text-align:center; font-weight:700; font-size:1rem; }
+
+
+
+.rules-bg { position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none; }
+.rules-bg.open { display:block; }
+.rules-modal {
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:71;width:min(92vw,400px);max-height:78vh;
+  background:var(--sheet);border-radius:18px;border:1px solid var(--border);
+  box-shadow:var(--shadow);display:none;flex-direction:column;overflow:hidden;
+}
+.rules-modal.open { display:flex; }
+.rules-modal .rules-hd {
+  padding:14px 16px;font-weight:700;font-size:.95rem;
+  border-bottom:1px solid var(--border);
+}
+.rules-modal .rules-body {
+  padding:14px 16px;overflow-y:auto;font-size:.84rem;line-height:1.85;color:var(--text);
+  white-space:pre-wrap;font-weight:400;
+}
+.rules-modal .rules-ft { padding:12px 16px;border-top:1px solid var(--border); }
+
+/* پنل مدیریت افزوده‌شده؛ از متغیرها و کارت‌های قالب اصلی استفاده می‌کند */
+.admin-screen{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding:18px 16px 40px}
+.admin-screen.open{display:block}.admin-wrap{max-width:420px;margin:0 auto}.admin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.admin-title{font-size:1.12rem;font-weight:800}.admin-card{background:var(--card);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--card-shadow)}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.admin-stat{background:var(--fill);border-radius:12px;padding:11px 7px;text-align:center}.admin-stat b{display:block;font-size:1.15rem;color:var(--accent)}.admin-stat span{font-size:.7rem;color:var(--muted)}
+.admin-row{display:flex;gap:8px;align-items:center;margin:8px 0}.admin-row>*{min-width:0;flex:1}.admin-input,.admin-select{width:100%;padding:11px 12px;border:0;border-radius:11px;background:var(--fill);color:var(--text);font:inherit;font-size:.88rem;margin:4px 0 9px}.admin-label{display:block;font-size:.76rem;color:var(--muted);margin-top:7px}.admin-btn{border:0;border-radius:11px;background:var(--accent);color:white;padding:11px 13px;font:inherit;font-weight:700;cursor:pointer}.admin-btn.secondary{background:var(--fill);color:var(--text)}.admin-btn.danger{background:var(--err)}.admin-item{background:var(--fill);border-radius:11px;padding:10px;margin:8px 0;overflow-wrap:anywhere}.admin-item small{color:var(--muted);display:block}.admin-item code{direction:ltr;display:block;white-space:normal;word-break:break-all;font-size:.72rem;margin:7px 0}.admin-tabs{display:flex;gap:6px;overflow:auto;margin:10px 0}.admin-tabs button{white-space:nowrap;flex:1}.admin-hidden{display:none}.admin-note{font-size:.75rem;color:var(--muted);line-height:1.7}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">
+                  <img src="https://gameor.ir/wp-content/uploads/2025/01/Logo-e1755901838158.png" alt="">
+              </div>
+      <div style="min-width:0">
+        <h1>شمال وی آی پی</h1>
+        <p>تحویل فوری و اتوماتیک</p>
+      </div>
+    </div>
+    <div class="top-actions">
+            <button type="button" class="fab-menu" id="fabMenu" aria-label="منو">☰</button>
+            <button type="button" class="icon-btn" id="themeToggle" title="شب / روز">☀️</button>
+    </div>
+  </div>
+
+  
+  <div class="steps" id="steps">
+    <div class="step-dot on" data-s="1"></div>
+    <div class="step-dot" data-s="2"></div>
+    <div class="step-dot" data-s="3"></div>
+    <div class="step-dot" data-s="4"></div>
+  </div>
+
+  <div class="panel active" id="p1">
+    <button type="button" class="btn-renew-entry" id="btnRenewEntry">
+      <span class="renew-ico">↻</span>
+      <span class="renew-txt">
+        <span class="renew-title">تمدید اشتراک فعلی</span>
+        <span class="renew-sub">افزایش حجم یا زمان همان لینک قبلی</span>
+      </span>
+    </button>
+    <div class="renew-info" id="renewInfo" hidden>
+      <p>برای تمدید اشتراک فعلی‌تان، از همین صفحه پلن مورد نظر را انتخاب و در صفحه بعد، لینک سابسکریپشن‌ را وارد کنید.</p>
+      <button type="button" class="btn btn-ghost" id="btnRenewCancel" style="margin-top:8px">انصراف از تمدید</button>
+    </div>
+    <div class="cat-tabs">
+      <button type="button" class="cat-tab on" data-cat="monthly">یک‌ماهه</button>
+      <button type="button" class="cat-tab" data-cat="no_expiry">بدون انقضا</button>
+    </div>
+    <p class="cat-hint" id="catHint">کانفیگ‌های این دسته‌بندی <strong>یک‌ماهه</strong> هستند.</p>
+    <div class="packages" id="pkgMonthly">
+                  <div class="pkg pinned" data-id="1M-200GB" data-title="یک ماهه ۲۰۰ گیگ" data-price="۵۹۹٬۰۰۰ تومان" data-price-num="1180000" data-sale-num="599000" data-days="30" data-category="monthly" data-gb="200" data-free="0">
+                <div class="pin-bar">
+          <span class="pin-ribbon">⭐ پیشنهادی</span>
+          <span class="pkg-badge">تکرار نشدنی!</span>        </div>
+                <div class="pkg-title">یک ماهه ۲۰۰ گیگ</div>
+        <div class="pkg-desc">فقط گیگی ۳ هزار تومان</div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۵۹۹٬۰۰۰ تومان <span class="price-old">۱٬۱۸۰٬۰۰۰ تومان</span></div>
+          <div class="pkg-ppg">هر گیگ ۲٬۹۹۵ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="1M-10GB" data-title="یک ماهه ۱۰ گیگ" data-price="۷۰٬۰۰۰ تومان" data-price-num="70000" data-sale-num="70000" data-days="30" data-category="monthly" data-gb="10" data-free="0">
+                <div class="pkg-title">یک ماهه ۱۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۷۰٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۷٬۰۰۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="1M-20GB" data-title="یک ماهه ۲۰ گیگ" data-price="۱۳۵٬۰۰۰ تومان" data-price-num="135000" data-sale-num="135000" data-days="30" data-category="monthly" data-gb="20" data-free="0">
+                <span class="pkg-badge">اقتصادی</span>
+                <div class="pkg-title">یک ماهه ۲۰ گیگ</div>
+        <div class="pkg-desc">رتبه #۱ پرفروش‌ترین پلن</div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۱۳۵٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۶٬۷۵۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="1M-30GB" data-title="یک ماهه ۳۰ گیگ" data-price="۱۹۵٬۰۰۰ تومان" data-price-num="195000" data-sale-num="195000" data-days="30" data-category="monthly" data-gb="30" data-free="0">
+                <span class="pkg-badge">به‌صرفه</span>
+                <div class="pkg-title">یک ماهه ۳۰ گیگ</div>
+        <div class="pkg-desc">رتبه #۲ پرفروش‌ترین پلن</div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۱۹۵٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۶٬۵۰۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="1M-50GB" data-title="یک ماهه ۵۰ گیگ" data-price="۳۱۵٬۰۰۰ تومان" data-price-num="315000" data-sale-num="315000" data-days="30" data-category="monthly" data-gb="50" data-free="0">
+                <span class="pkg-badge">بصرفه‌ترین</span>
+                <div class="pkg-title">یک ماهه ۵۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۳۱۵٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۶٬۳۰۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="1M-100GB" data-title="یک ماهه ۱۰۰ گیگ" data-price="۶۱۰٬۰۰۰ تومان" data-price-num="610000" data-sale-num="610000" data-days="30" data-category="monthly" data-gb="100" data-free="0">
+                <div class="pkg-title">یک ماهه ۱۰۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۶۱۰٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۶٬۱۰۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="1M-UNLIMITED" data-title="یک ماهه حجم نامحدود" data-price="۵۵۰٬۰۰۰ تومان" data-price-num="550000" data-sale-num="550000" data-days="30" data-category="monthly" data-gb="0" data-free="0">
+                <span class="pkg-badge">بهترین انتخاب</span>
+                <div class="pkg-title">یک ماهه حجم نامحدود</div>
+        <div class="pkg-desc">بدون محدودیت حجم</div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۵۵۰٬۰۰۰ تومان</div>
+                  </div>
+      </div>
+          </div>
+    <div class="packages" id="pkgNoExp" style="display:none">
+                  <div class="pkg pinned" data-id="PERM-100GB" data-title="بدون انقضا ۱۰۰ گیگ" data-price="۵۸۵٬۰۰۰ تومان" data-price-num="710000" data-sale-num="585000" data-days="0" data-category="no_expiry" data-gb="100" data-free="0">
+                <div class="pin-bar">
+          <span class="pin-ribbon">⭐ پیشنهادی</span>
+          <span class="pkg-badge">بهترین انتخاب</span>        </div>
+                <div class="pkg-title">بدون انقضا ۱۰۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۵۸۵٬۰۰۰ تومان <span class="price-old">۷۱۰٬۰۰۰ تومان</span></div>
+          <div class="pkg-ppg">هر گیگ ۵٬۸۵۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="PERM-10GB" data-title="بدون انقضا ۱۰ گیگ" data-price="۸۰٬۰۰۰ تومان" data-price-num="80000" data-sale-num="80000" data-days="0" data-category="no_expiry" data-gb="10" data-free="0">
+                <div class="pkg-title">بدون انقضا ۱۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۸۰٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۸٬۰۰۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="PERM-20GB" data-title="بدون انقضا ۲۰ گیگ" data-price="۱۵۵٬۰۰۰ تومان" data-price-num="155000" data-sale-num="155000" data-days="0" data-category="no_expiry" data-gb="20" data-free="0">
+                <div class="pkg-title">بدون انقضا ۲۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۱۵۵٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۷٬۷۵۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="PERM-30GB" data-title="بدون انقضا ۳۰ گیگ" data-price="۲۵۵٬۰۰۰ تومان" data-price-num="255000" data-sale-num="255000" data-days="0" data-category="no_expiry" data-gb="30" data-free="0">
+                <span class="pkg-badge">پرفروش</span>
+                <div class="pkg-title">بدون انقضا ۳۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۲۵۵٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۸٬۵۰۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="PERM-50GB" data-title="بدون انقضا ۵۰ گیگ" data-price="۳۶۵٬۰۰۰ تومان" data-price-num="365000" data-sale-num="365000" data-days="0" data-category="no_expiry" data-gb="50" data-free="0">
+                <div class="pkg-title">بدون انقضا ۵۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۳۶۵٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۷٬۳۰۰ تومان</div>        </div>
+      </div>
+            <div class="pkg" data-id="PERM-200GB" data-title="بدون انقضا ۲۰۰ گیگ" data-price="۱٬۳۸۰٬۰۰۰ تومان" data-price-num="1380000" data-sale-num="1380000" data-days="0" data-category="no_expiry" data-gb="200" data-free="0">
+                <div class="pkg-title">بدون انقضا ۲۰۰ گیگ</div>
+        <div class="pkg-desc"></div>
+        <div class="pkg-meta">
+          <div class="pkg-price">۱٬۳۸۰٬۰۰۰ تومان</div>
+          <div class="pkg-ppg">هر گیگ ۶٬۹۰۰ تومان</div>        </div>
+      </div>
+          </div>
+    <button class="btn btn-primary" id="toName" disabled style="margin-top:14px;display:none">ادامه</button>
+  </div>
+  <div class="sticky-continue" id="stickyContinue">
+    <button type="button" class="btn btn-primary" id="stickyToName" disabled>ادامه</button>
+  </div>
+
+  <div class="panel" id="p2">
+    <div class="summary">پلن: <strong id="sumPlan">—</strong> · <strong id="sumPrice">—</strong></div>
+    <div class="field">
+      <label id="configLabel">نام کانفیگ (انگلیسی)</label>
+      <input type="text" id="configName" placeholder="مثلاً ali" dir="ltr" style="text-align:left" autocomplete="off">
+      <p class="hint" id="nameHint">می‌تواند نام خودتان باشد. فقط حروف انگلیسی؛ با عدد یا علامت شروع نشود.</p>
+      <div class="sub-preview" id="subPreview" hidden></div>
+    </div>
+    <div class="field" id="usersField">
+      <label id="usersFieldLabel">تعداد کاربر</label>
+      <div class="user-stepper" id="userStepper">
+        <button type="button" class="step-btn" id="userMinus" aria-label="کم">−</button>
+        <div class="user-val" id="userLabel">۱ کاربره</div>
+        <button type="button" class="step-btn" id="userPlus" aria-label="بیشتر">+</button>
+      </div>
+      <p class="hint" id="userExtraHint" style="display:none"></p>
+      <p class="hint" id="unlimitedUserMsg" style="display:none;margin-top:8px;line-height:1.65;padding:10px 12px;border-radius:10px;background:color-mix(in srgb, #f59e0b 14%, transparent);color:#b45309;border:1px solid color-mix(in srgb, #f59e0b 35%, transparent)">برای جلوگیری از سواستفاده‌ی برخی افراد از طریق فروش مجدد این کانفیگ به دیگران، این پلن فقط تک کاربره ارائه میگردد.</p>
+    </div>
+    <button class="btn btn-primary" id="toPay" disabled>ادامه فرایند پرداخت</button>
+    <button class="btn btn-ghost" type="button" data-back="1">بازگشت</button>
+  </div>
+
+  <div class="panel" id="p3">
+    <div class="summary">پلن: <strong id="sumPlan2">—</strong> · کانفیگ: <strong id="sumName" dir="ltr">—</strong></div>
+    <div class="card-box">
+      <div style="font-size:.8rem;color:var(--muted)">مبلغ قابل پرداخت</div>
+      <div class="pay-amount" id="payAmount">—</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:12px">شماره کارت</div>
+      <div class="card-num" id="cardNum">6219861989002315</div>
+      <button type="button" class="btn-copy-card" id="copyCard">کپی شماره کارت</button>
+      <div style="margin-top:12px;font-size:.88rem">به نام <strong>ذبیح اله کفشگر فیروز</strong></div>      <p class="pay-note">برای تایید سفارش باید <strong>مبلغ دقیق</strong> را پرداخت کنید.<br>پس از آپلود رسید واریزی، کانفیگ به‌صورت خودکار در صفحه بعد نمایش داده می‌شود.</p>
+    </div>
+    <div class="field">
+      <label>آیدی تلگرام یا بله</label>
+      <div class="contact-type">
+        <button type="button" class="ct-btn on" data-ct="telegram" aria-label="تلگرام">
+          <img src="assets/telegram.webp" alt="" width="20" height="20">
+          تلگرام
+        </button>
+        <button type="button" class="ct-btn" data-ct="bale" aria-label="بله">
+          <img src="assets/bale.png" alt="" width="20" height="20">
+          بله
+        </button>
+      </div>
+      <input type="text" id="contact" placeholder="@username" dir="ltr" style="text-align:left">
+    </div>
+    <div class="field">
+      <label>۴ رقم آخر شماره کارت واریزکننده</label>
+      <input type="text" id="cardLast4" inputmode="numeric" maxlength="4" placeholder="••••" dir="ltr" style="text-align:left;letter-spacing:.3em">
+    </div>
+    <div class="field">
+      <label>عکس رسید پرداخت</label>
+      <div class="upload-zone" id="uploadZone">
+        <div id="uploadText">📷 انتخاب تصویر رسید</div>
+        <input type="file" id="receipt" accept="image/*">
+      </div>
+    </div>
+    <button class="btn btn-primary" id="submitOrder" disabled>ثبت سفارش و ارسال رسید</button>
+    <button class="btn btn-ghost" type="button" data-back="2">بازگشت</button>
+  </div>
+
+  <div class="panel" id="p4">
+    <div class="wait-box" id="waitBox">
+      <div class="spinner"></div>
+      <div style="font-weight:700;margin-bottom:8px">در انتظار تایید سفارش</div>
+      <div id="waitMeta" style="font-size:.9rem;color:var(--muted);margin-bottom:10px;line-height:1.7"></div>
+      <p style="color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:12px">معمولاً بین <strong>۱ تا ۳ دقیقه</strong> طول می‌کشد.<br>پس از تایید، کانفیگ خودکار نمایش داده می‌شود.</p>
+      <p style="color:var(--muted);font-size:.82rem;line-height:1.7;margin-top:12px">
+        اگر سفارش تحویل داده نشد، از طریق منوی پایین روی گزینه <strong>پشتیبانی تلگرام</strong> بزنید.
+      </p>
+    </div>
+    <div id="finalResult" style="display:none"></div>
+  </div>
+    <p class="shop-credit">ساخته شده با ❤️ توسط پی اس فور شمال — نسخه ۱.۸۸</p>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-handle"></div>
+    <a class="sheet-item" href="https://t.me/mahdi_astro" target="_blank" rel="noopener">پشتیبانی تلگرام<span class="arrow">‹</span></a>
+    <a class="sheet-item" href="https://www.instagram.com/ps4shomal/?hl=en" target="_blank" rel="noopener">پیج اینستاگرام<span class="arrow">‹</span></a>
+    <button type="button" class="sheet-item sheet-servers" data-servers="[{&quot;name&quot;:&quot;آلمان 🇩🇪&quot;,&quot;host&quot;:&quot;&quot;,&quot;port&quot;:443,&quot;status&quot;:&quot;excellent&quot;},{&quot;name&quot;:&quot;لهستان 🇵🇱&quot;,&quot;host&quot;:&quot;&quot;,&quot;port&quot;:443,&quot;status&quot;:&quot;excellent&quot;},{&quot;name&quot;:&quot;ترکیه 🇹🇷&quot;,&quot;host&quot;:&quot;&quot;,&quot;port&quot;:443,&quot;status&quot;:&quot;issue&quot;},{&quot;name&quot;:&quot;اوکراین 🇺🇦&quot;,&quot;host&quot;:&quot;&quot;,&quot;port&quot;:443,&quot;status&quot;:&quot;issue&quot;}]" style="width:100%;border:none;background:transparent;cursor:pointer;font-family:inherit;text-align:right">وضعیت سرور ها<span class="arrow">‹</span></button>
+    <button type="button" class="sheet-item" id="openAdmin" style="width:100%;border:none;background:transparent;cursor:pointer;font-family:inherit;text-align:right">⚙️ پنل مدیریت <span class="arrow">‹</span></button>
+    <button type="button" class="sheet-item btn-partner-menu" id="btnPartnerMenu" data-title-login="ورود همکاران" style="width:100%;border:none;background:transparent;cursor:pointer;font-family:inherit;text-align:right"><span class="partner-menu-label">ورود همکاران</span><span class="arrow">‹</span></button>
+    <button type="button" class="sheet-item sheet-rules" style="width:100%;border:none;background:transparent;cursor:pointer;font-family:inherit;text-align:right">قوانین و مقررات<span class="arrow">‹</span></button>
+      <div class="sheet-footer">راهنما: پلن موردنظر را انتخاب کرده و از پایین صفحه گزینه ادامه را بزنید و تمام مراحل را طی کنید.</div>
+  </div>
+
+<div class="sheet-bg" id="partnerBg" style="display:none;z-index:60"></div>
+<div class="sheet" id="partnerModal" style="z-index:61">
+  <div class="sheet-handle"></div>
+  <div style="font-weight:700;margin-bottom:10px">ورود همکاران</div>
+  <div class="field">
+    <label>رمز ورود</label>
+    <input type="password" id="partnerPass" placeholder="رمز همکاران" autocomplete="current-password">
+  </div>
+  <button type="button" class="btn btn-primary" id="partnerSubmit">ورود</button>
+  <button type="button" class="btn btn-ghost" id="partnerCancel">بستن</button>
+</div>
+
+<div class="sheet-bg" id="adminLoginBg" style="z-index:110"></div>
+<div class="sheet" id="adminLogin" style="z-index:111">
+ <div class="sheet-handle"></div><div style="font-weight:800;margin-bottom:12px">🔐 ورود مدیر</div>
+ <div class="field"><label>رمز پنل مدیریت</label><input type="password" id="adminPassword" inputmode="numeric" placeholder="رمز ورود"></div>
+ <button class="btn btn-primary" id="adminLoginBtn">ورود به پنل</button><button class="btn btn-ghost" id="adminLoginClose">بستن</button>
+</div>
+<section class="admin-screen" id="adminScreen"><div class="admin-wrap">
+ <div class="admin-head"><div><div class="admin-title">⚙️ مدیریت شمال VIP</div><div class="hint">مدیریت محلی سایت</div></div><button class="icon-btn" id="adminExit" aria-label="بستن">✕</button></div>
+ <div class="admin-grid admin-card"><div class="admin-stat"><b id="statConfigs">۰</b><span>کانفیگ‌ها</span></div><div class="admin-stat"><b id="statUsers">۰</b><span>کاربران</span></div><div class="admin-stat"><b id="statBalance">۰</b><span>موجودی کل</span></div></div>
+ <div class="admin-tabs"><button class="admin-btn" data-atab="orders">سفارش‌ها</button><button class="admin-btn secondary" data-atab="configs">کانفیگ‌ها</button><button class="admin-btn secondary" data-atab="users">کاربران</button><button class="admin-btn secondary" data-atab="server">سرور</button><button class="admin-btn secondary" data-atab="backup">پشتیبان</button></div>
+ <div id="adminOrders" class="admin-hidden"><div class="admin-card"><b>🧾 سفارش‌ها و رسیدهای پرداخت</b><p class="admin-note">رسیدهای ثبت‌شده روی همین مرورگر ذخیره می‌شوند.</p><div id="orderList"></div></div></div>
+ <div id="adminConfigs">
+  <div class="admin-card"><b>➕ ساخت کانفیگ VLESS</b>
+   <label class="admin-label">نام کاربر / کانفیگ</label><input class="admin-input" id="acName" placeholder="مثلاً ali" dir="ltr">
+   <label class="admin-label">آدرس سرور (IP یا دامنه)</label><input class="admin-input" id="acHost" placeholder="server.example.com" dir="ltr">
+   <div class="admin-row"><div><label class="admin-label">پورت</label><input class="admin-input" id="acPort" value="443" type="number"></div><div><label class="admin-label">شبکه</label><select class="admin-select" id="acNet"><option value="tcp">TCP</option><option value="ws">WebSocket</option><option value="grpc">gRPC</option></select></div></div>
+   <div class="admin-row"><div><label class="admin-label">امنیت</label><select class="admin-select" id="acSec"><option value="tls">TLS</option><option value="none">None</option><option value="reality">Reality</option></select></div><div><label class="admin-label">حجم (GB)</label><input class="admin-input" id="acGb" type="number" value="30"></div></div>
+   <label class="admin-label">SNI / دامنه TLS</label><input class="admin-input" id="acSni" placeholder="example.com" dir="ltr">
+   <label class="admin-label">Public Key (برای Reality)</label><input class="admin-input" id="acPk" placeholder="کلید عمومی Reality" dir="ltr">
+   <label class="admin-label">Short ID (برای Reality)</label><input class="admin-input" id="acSid" placeholder="short id" dir="ltr">
+   <button class="admin-btn" style="width:100%" id="createConfig">ساخت و ذخیره کانفیگ</button>
+   <p class="admin-note">این بخش لینک VLESS می‌سازد و در همین مرورگر ذخیره می‌کند. برای اتصال واقعی، UUID و تنظیمات باید روی Xray سرور نیز ساخته/اعمال شوند.</p>
+  </div><div class="admin-card"><b>فهرست کانفیگ‌ها</b><div id="configList"></div></div>
+ </div>
+ <div id="adminUsers" class="admin-hidden"><div class="admin-card"><b>👤 مدیریت موجودی کاربران</b>
+  <label class="admin-label">شناسه یا نام کاربر</label><input class="admin-input" id="uName" placeholder="مثلاً @username">
+  <label class="admin-label">مبلغ (تومان)</label><input class="admin-input" id="uAmount" type="number" min="0" placeholder="100000">
+  <div class="admin-row"><button class="admin-btn" id="uAdd">افزایش موجودی</button><button class="admin-btn secondary" id="uSet">تنظیم موجودی</button></div>
+  <div id="userList"></div>
+ </div></div>
+ <div id="adminServer" class="admin-hidden"><div class="admin-card"><b>🌐 تنظیمات پیش‌فرض سرور</b>
+  <label class="admin-label">آدرس سرور</label><input class="admin-input" id="svHost" placeholder="IP یا دامنه" dir="ltr">
+  <label class="admin-label">پورت</label><input class="admin-input" id="svPort" type="number" value="443">
+  <label class="admin-label">SNI پیش‌فرض</label><input class="admin-input" id="svSni" dir="ltr">
+  <button class="admin-btn" id="saveServer" style="width:100%">ذخیره تنظیمات</button>
+ </div></div>
+ <div id="adminBackup" class="admin-hidden"><div class="admin-card"><b>💾 پشتیبان‌گیری و بازیابی</b><p class="admin-note">اطلاعات فقط در حافظه همین مرورگر ذخیره می‌شود.</p><button class="admin-btn" id="exportData" style="width:100%;margin:8px 0">دانلود فایل پشتیبان JSON</button><label class="admin-btn secondary" style="display:block;text-align:center">بازیابی فایل پشتیبان<input id="importData" type="file" accept="application/json" hidden></label><button class="admin-btn danger" id="clearData" style="width:100%;margin-top:12px">پاک کردن اطلاعات محلی</button></div></div>
+ <p class="admin-note" style="text-align:center">نسخه آفلاین · اطلاعات روی همین دستگاه باقی می‌ماند</p>
+</div></section>
+
+<div class="toast" id="toast"></div>
+<div class="rules-bg" id="rulesBg"></div>
+<div class="rules-modal" id="rulesModal" role="dialog" aria-modal="true">
+  <div class="rules-hd" id="rulesModalTitle">قوانین</div>
+  <div class="rules-body" id="rulesBody"></div>
+  <div class="rules-ft"><button type="button" class="btn btn-primary btn-block" id="rulesClose">بستن</button></div>
+</div>
+
+<script>
+const THEME_KEY='xuishop_theme_mode';
+const root=document.documentElement, toggle=document.getElementById('themeToggle'), metaTheme=document.getElementById('metaTheme');
+function applyMode(m){root.setAttribute('data-theme',m);if(toggle)toggle.textContent=m==='dark'?'☀️':'🌙';if(metaTheme)metaTheme.setAttribute('content',m==='dark'?'#000000':'#f2f2f7');localStorage.setItem(THEME_KEY,m);}
+applyMode(localStorage.getItem(THEME_KEY)||'light');
+if(toggle)toggle.onclick=()=>applyMode(root.getAttribute('data-theme')==='dark'?'light':'dark');
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function copyText(s){navigator.clipboard.writeText(s).then(()=>toast('کپی شد')).catch(()=>{const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('کپی شد');});}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+let selected=null,selectedTitle='',selectedPrice='',selectedPriceNum=0,selectedListPrice=0,selectedFree=false,selectedDays=0,selectedNoVolume=false,userCount=1,orderToken=null,localOrderId=null,pollTimer=null,contactType='telegram',isRenewal=false;
+
+const TRACK_ORDER = null;
+
+const EXTRA_USER=30000;
+const PARTNER_ENABLED=true;
+let isPartner=false;
+const PARTNER_PCT=10;
+/** تخفیف همکار روی مبلغ */
+function partnerPrice(n){
+  n=Math.round(+n||0);
+  if(!isPartner || PARTNER_PCT<=0 || n<=0) return n;
+  return Math.floor(n * (100 - PARTNER_PCT) / 100);
+}
+/** قیمت فروش پلن بعد از تخفیف پلن (قبل از همکار) */
+function planSaleFromPkg(pkg){
+  const list=parseInt(pkg.dataset.priceNum||'0',10)||0;
+  const sale=parseInt(pkg.dataset.saleNum||'0',10)||0;
+  if(sale>0){
+    if(list<=0) return sale;
+    return Math.min(sale, list);
+  }
+  return list;
+}
+/** لیست قیمت پلن (قیمت اصلی) */
+function planListFromPkg(pkg){
+  return parseInt(pkg.dataset.priceNum||'0',10)||0;
+}
+/** باکس پلن: نمایش قیمت فروش + خط روی اصلی اگر تخفیف پلن یا همکار */
+function priceHtmlPkgFrom(list, sale){
+  list=Math.round(+list||0); sale=Math.round(+sale||0);
+  if(list<=0) return 'رایگان';
+  const final=partnerPrice(sale>0?sale:list);
+  const showOld = final < list;
+  if(!showOld) return faMoney(final);
+  return faMoney(final)+' <span class="price-old">'+faMoney(list)+'</span>';
+}
+/** مراحل بعد: فقط قیمت نهایی */
+function priceHtmlPlain(listOrSale){
+  // selectedPriceNum already = sale price after plan discount
+  const n=Math.round(+listOrSale||0);
+  if(n<=0) return 'رایگان';
+  return faMoney(partnerPrice(n));
+}
+function ppgText(salePrice, gb){
+  gb=parseFloat(gb)||0; salePrice=Math.round(+salePrice||0);
+  if(gb<=0 || salePrice<=0) return '';
+  const p=partnerPrice(salePrice);
+  const per=Math.round(p/gb);
+  return 'هر گیگ '+faMoney(per);
+}
+function refreshAllPackagePrices(){
+  document.querySelectorAll('.pkg').forEach(pkg=>{
+    const list=planListFromPkg(pkg);
+    const sale=planSaleFromPkg(pkg);
+    const free=pkg.dataset.free==='1' || list<=0;
+    const gb=parseFloat(pkg.dataset.gb||'0')||0;
+    const el=pkg.querySelector('.pkg-price');
+    const ppg=pkg.querySelector('.pkg-ppg');
+    if(el){
+      if(free) el.innerHTML='رایگان';
+      else el.innerHTML=priceHtmlPkgFrom(list, sale);
+    }
+    if(ppg){
+      if(free || sale<=0 || gb<=0) ppg.style.display='none';
+      else { ppg.style.display=''; ppg.textContent=ppgText(sale, gb); }
+    }
+  });
+  updatePartnerMenuLabel();
+  if(typeof refreshUserUI==='function') refreshUserUI();
+}
+function updatePartnerMenuLabel(){
+  document.querySelectorAll('.btn-partner-menu').forEach(btn=>{
+    const lab=btn.querySelector('.partner-menu-label');
+    if(!lab) return;
+    if(isPartner) lab.textContent='خروج همکار';
+    else lab.textContent=btn.dataset.titleLogin||'ورود همکاران';
+  });
+}
+
+function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
+function faMoney(n){const s=Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'٬');return faNum(s)+' تومان';}
+function userLabel(n){return faNum(n)+' کاربره';}
+function totalPrice(){const raw=selectedPriceNum + Math.max(0,userCount-1)*EXTRA_USER;return partnerPrice(raw);}
+function totalPriceRaw(){return selectedPriceNum + Math.max(0,userCount-1)*EXTRA_USER;}
+function refreshUserUI(){
+  const lab=document.getElementById('userLabel'), hint=document.getElementById('userExtraHint');
+  const minus=document.getElementById('userMinus'), plus=document.getElementById('userPlus');
+  const uf=document.getElementById('usersField');
+  const stepper=document.getElementById('userStepper');
+  const unlimMsg=document.getElementById('unlimitedUserMsg');
+  const fieldLab=document.getElementById('usersFieldLabel');
+  const lockUsers = selectedFree || (selectedNoVolume && !isRenewal);
+  if(lockUsers){ userCount=1; }
+  if(selectedFree){
+    if(uf) uf.style.display='none';
+  } else if(selectedNoVolume && !isRenewal){
+    if(uf) uf.style.display='';
+    if(stepper) stepper.style.display='none';
+    if(fieldLab) fieldLab.style.display='none';
+    if(unlimMsg) unlimMsg.style.display='block';
+  } else {
+    if(uf && !isRenewal) uf.style.display='';
+    if(stepper) stepper.style.display='';
+    if(fieldLab) fieldLab.style.display='';
+    if(unlimMsg) unlimMsg.style.display='none';
+  }
+  if(lab) lab.textContent=userLabel(userCount);
+  if(minus) minus.disabled = userCount<=1 || lockUsers;
+  if(plus) plus.disabled = userCount>=5 || lockUsers;
+  const extra=Math.max(0,userCount-1)*EXTRA_USER;
+  if(hint){
+    if(!lockUsers && extra>0){ hint.style.display='block'; hint.textContent='+' + faMoney(partnerPrice(extra)) + ' بابت کاربر اضافه'; }
+    else { hint.style.display='none'; hint.textContent=''; }
+  }
+  const sp=document.getElementById('sumPrice');
+  if(sp && !selectedFree) sp.textContent=priceHtmlPlain(totalPriceRaw());
+  else if(sp && selectedFree) sp.textContent='رایگان';
+  const pa=document.getElementById('payAmount');
+  if(pa && document.getElementById('p3')?.classList.contains('active')) pa.textContent=selectedFree?'رایگان':priceHtmlPlain(totalPriceRaw());
+}
+
+document.getElementById('userMinus')?.addEventListener('click',()=>{ if(userCount>1){ userCount--; refreshUserUI(); }});
+document.getElementById('userPlus')?.addEventListener('click',()=>{ if(userCount<5){ userCount++; refreshUserUI(); }});
+let navStep=1;
+function goStep(n, pushHist){
+  n=Math.max(1, Math.min(4, +n||1));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('p'+n); if(el) el.classList.add('active');
+  document.querySelectorAll('.step-dot').forEach(d=>d.classList.toggle('on', +d.dataset.s<=n));
+  if(typeof updateSticky==='function') updateSticky();
+  if(pushHist!==false && n>navStep){
+    try{ history.pushState({xuStep:n}, '', ''); }catch(e){}
+  } else if(pushHist!==false && n<navStep){
+    try{ history.replaceState({xuStep:n}, '', ''); }catch(e){}
+  } else if(pushHist===false){
+    try{ history.replaceState({xuStep:n}, '', ''); }catch(e){}
+  }
+  navStep=n;
+}
+function isOverlayOpen(){
+  const sheet=document.getElementById('sheet');
+  const pBg=document.getElementById('partnerBg');
+  const pMd=document.getElementById('partnerModal');
+  if(sheet && sheet.classList.contains('open')) return 'sheet';
+  if(pMd && pMd.classList.contains('open')) return 'partner';
+  if(document.getElementById('srvOverlay')) return 'srv';
+  return null;
+}
+function closeTopOverlay(){
+  const k=isOverlayOpen();
+  if(k==='sheet'){ document.getElementById('sheet')?.classList.remove('open'); document.getElementById('sheetBg')?.classList.remove('open'); return true; }
+  if(k==='partner'){ closePartnerModal(); return true; }
+  if(k==='srv'){ document.getElementById('srvOverlay')?.remove(); return true; }
+  return false;
+}
+window.addEventListener('popstate', (e)=>{
+  if(closeTopOverlay()){
+    try{ history.pushState({xuStep:navStep}, '', ''); }catch(err){}
+    return;
+  }
+  const st=(e.state && e.state.xuStep) ? +e.state.xuStep : 1;
+  goStep(st, false);
+});
+try{ history.replaceState({xuStep:1}, '', ''); }catch(e){}
+
+const stickyBar=document.getElementById('stickyContinue');
+const stickyBtn=document.getElementById('stickyToName');
+function updateSticky(){
+  const onStep1=document.getElementById('p1')?.classList.contains('active');
+  if(stickyBar){
+    if(onStep1 && selected){ stickyBar.classList.add('show'); if(stickyBtn) stickyBtn.disabled=false; }
+    else { stickyBar.classList.remove('show'); stickyBar.classList.remove('hide-scroll'); if(stickyBtn) stickyBtn.disabled=true; }
+  }
+}
+let lastScrollY=window.scrollY||0;
+window.addEventListener('scroll',()=>{
+  if(!stickyBar||!stickyBar.classList.contains('show')) return;
+  const y=window.scrollY||0;
+  if(y>lastScrollY+8) stickyBar.classList.add('hide-scroll');
+  else if(y<lastScrollY-8) stickyBar.classList.remove('hide-scroll');
+  lastScrollY=y;
+},{passive:true});
+document.querySelectorAll('.cat-tab').forEach(tab=>{tab.onclick=()=>{document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('on'));tab.classList.add('on');const cat=tab.dataset.cat;document.getElementById('pkgMonthly').style.display=cat==='monthly'?'grid':'none';document.getElementById('pkgNoExp').style.display=cat==='no_expiry'?'grid':'none';document.getElementById('catHint').innerHTML=cat==='monthly'?'کانفیگ‌های این دسته‌بندی <strong>یک‌ماهه</strong> هستند.':'کانفیگ‌های این دسته‌بندی <strong>بدون تاریخ انقضا</strong> هستند.';document.querySelectorAll('.pkg').forEach(p=>p.classList.remove('selected'));selected=null;const tn=document.getElementById('toName');if(tn)tn.disabled=true;updateSticky();};});
+document.querySelectorAll('.pkg').forEach(pkg=>{pkg.onclick=()=>{document.querySelectorAll('.pkg').forEach(p=>p.classList.remove('selected'));pkg.classList.add('selected');selected=pkg.dataset.id;selectedTitle=pkg.dataset.title;selectedPrice=pkg.dataset.price;selectedPriceNum=planSaleFromPkg(pkg);selectedListPrice=planListFromPkg(pkg);selectedFree=pkg.dataset.free==='1'||selectedPriceNum<=0;selectedDays=parseInt(pkg.dataset.days||'0',10)||0;selectedNoVolume=(parseInt(pkg.dataset.gb||'0',10)||0)<=0;userCount=1;const tn=document.getElementById('toName');if(tn)tn.disabled=false;updateSticky();};});
+function goToName(){if(!selected)return;if(isRenewal&&selectedFree){toast('برای تمدید پلن رایگان انتخاب نکنید');return;}document.getElementById('sumPlan').textContent=selectedTitle;userCount=1;refreshUserUI();if(isRenewal){applyRenewUI();}else{const uf=document.getElementById('usersField');if(uf){uf.classList.remove('hidden-renew');uf.style.display='';}}const tp=document.getElementById('toPay');if(tp)tp.textContent=(selectedFree&&!isRenewal)?'دریافت سرور رایگان':'ادامه فرایند پرداخت';goStep(2);updateSticky();validateNameStep();}
+const toName=document.getElementById('toName');
+if(toName)toName.onclick=goToName;
+if(stickyBtn)stickyBtn.onclick=goToName;
+const configName=document.getElementById('configName'),toPay=document.getElementById('toPay');
+function validateNameStep(){
+  const v=(configName?.value||'').trim();
+  let ok=false;
+  if(isRenewal){
+    ok = !!window._renewSubOk;
+  }else{
+    ok=/^[a-z][a-z0-9]{2,19}$/.test(v);
+  }
+  if(toPay){
+    toPay.disabled=!ok;
+    if(selectedFree && !isRenewal) toPay.textContent='دریافت سرور رایگان';
+    else toPay.textContent='ادامه فرایند پرداخت';
+  }
+  return ok;
+}
+function applyRenewUI(){
+  const lab=document.getElementById('configLabel');
+  const hint=document.getElementById('nameHint');
+  const uf=document.getElementById('usersField');
+  const entry=document.getElementById('btnRenewEntry');
+  const info=document.getElementById('renewInfo');
+  const prev=document.getElementById('subPreview');
+  window._renewSubOk=false;
+  if(isRenewal){
+    if(lab) lab.textContent='لینک سابسکریپشن';
+    if(configName){ configName.placeholder='https://...'; configName.value=''; configName.removeAttribute('maxlength'); }
+    if(hint) hint.textContent='همان لینکی که در V2box یا Happ وارد کرده‌اید (با https)';
+    if(uf){ uf.classList.add('hidden-renew'); uf.style.display='none'; }
+    userCount=1; if(typeof refreshUserUI==='function') refreshUserUI();
+    if(entry) entry.classList.add('on');
+    if(info) info.hidden=false;
+    if(prev){ prev.hidden=true; prev.innerHTML=''; prev.classList.remove('err'); }
+    selectedFree=false;
+  }else{
+    if(lab) lab.textContent='نام کانفیگ (انگلیسی)';
+    if(configName){ configName.placeholder='مثلاً ali'; configName.value=''; }
+    if(hint) hint.textContent='می‌تواند نام خودتان باشد. فقط حروف انگلیسی؛ با عدد یا علامت شروع نشود.';
+    if(uf){ uf.classList.remove('hidden-renew'); uf.style.display=''; }
+    if(entry) entry.classList.remove('on');
+    if(info) info.hidden=true;
+    if(prev){ prev.hidden=true; prev.innerHTML=''; }
+  }
+  validateNameStep();
+}
+let lookupTimer=null;
+async function lookupSubLink(){
+  const prev=document.getElementById('subPreview');
+  const v=(configName?.value||'').trim();
+  window._renewSubOk=false;
+  if(!isRenewal){ validateNameStep(); return; }
+  if(!/^https?:\/\//i.test(v) || v.length<12){
+    if(prev){ prev.hidden=true; prev.innerHTML=''; }
+    validateNameStep();
+    return;
+  }
+  if(prev){ prev.hidden=false; prev.classList.remove('err'); prev.innerHTML='در حال دریافت اطلاعات اشتراک…'; }
+  try{
+    const fd=new FormData();
+    fd.append('action','lookup_sub');
+    fd.append('sub_link',v);
+    const res=await fetch(location.pathname||'index.php',{method:'POST',body:fd});
+    const data=await res.json();
+    if(!data.success){
+      window._renewSubOk=false;
+      if(prev){ prev.hidden=false; prev.classList.add('err'); prev.textContent=data.msg||'اشتراک پیدا نشد'; }
+      validateNameStep();
+      return;
+    }
+    window._renewSubOk=true;
+    window._subWasUnlimited = (data.remain_days===null || data.remain_days===undefined) && (data.expiry_label==='بدون انقضا' || !data.remain_days);
+    const tot=faNum(String(data.total_gb??0));
+    const rem=faNum(String(data.remain_gb??0));
+    const used=faNum(String(data.used_gb??0));
+    const exp=data.expiry_label||'—';
+    let warn='';
+    // selectedDays از پلن انتخابی
+    const planDays = (typeof selectedDays==='number') ? selectedDays : 0;
+    if(window._subWasUnlimited && planDays>0){
+      warn=`<div style="margin-top:10px;padding:10px;border-radius:10px;background:color-mix(in srgb, #f59e0b 14%, transparent);color:#b45309;font-size:.8rem;line-height:1.65;font-weight:400">چون پلن یک‌ماهه انتخاب کردید، کانفیگ شما از حالت بدون انقضا به حالت یک‌ماهه (۳۰ روز) تغییر می‌کند.</div>`;
+    }
+    if(prev){
+      prev.hidden=false; prev.classList.remove('err');
+      prev.innerHTML=`<div class="row"><span>حجم کل</span><span class="val">${tot} گیگ</span></div>
+        <div class="row"><span>مصرف‌شده</span><span class="val">${used} گیگ</span></div>
+        <div class="row"><span>باقی‌مانده</span><span class="val">${rem} گیگ</span></div>
+        <div class="row"><span>زمان</span><span class="val">${esc(exp)}</span></div>${warn}`;
+    }
+    validateNameStep();
+  }catch(e){
+    window._renewSubOk=false;
+    if(prev){ prev.hidden=false; prev.classList.add('err'); prev.textContent=e.message||'خطا'; }
+    validateNameStep();
+  }
+}
+document.getElementById('btnRenewEntry')?.addEventListener('click',()=>{
+  isRenewal=true; applyRenewUI();
+});
+document.getElementById('btnRenewCancel')?.addEventListener('click',()=>{
+  isRenewal=false; applyRenewUI();
+});
+if(configName){
+  configName.addEventListener('input',()=>{
+    if(!isRenewal){
+      let v=configName.value.toLowerCase().replace(/[^a-z0-9]/g,'');
+      v=v.replace(/^[0-9]+/,'');
+      configName.value=v;
+      validateNameStep();
+    }else{
+      window._renewSubOk=false;
+      validateNameStep();
+      clearTimeout(lookupTimer);
+      lookupTimer=setTimeout(lookupSubLink, 600);
+    }
+  });
+  configName.addEventListener('blur',()=>{ if(isRenewal) lookupSubLink(); });
+}
+if(toPay)toPay.onclick=async()=>{
+  if(!validateNameStep()){toast(isRenewal?'لینک ساب معتبر وارد کنید':'نام کانفیگ نامعتبر');return;}
+  if(selectedFree && !isRenewal){
+    toPay.disabled=true;toPay.textContent='در حال ساخت...';goStep(4);
+    document.getElementById('waitBox').querySelector('div[style*=font-weight]')?.remove;
+    try{
+      const fd=new FormData();fd.append('action','claim_free');fd.append('plan_id',selected);fd.append('config_name',configName.value.trim());fd.append('users','1');
+      const res=await fetch(location.pathname||'index.php',{method:'POST',body:fd});const data=await res.json();
+      if(!data.success){showReject(data.msg||'خطا');return;}showSuccess(data);
+    }catch(e){showReject(e.message);}
+    return;
+  }
+  document.getElementById('sumPlan2').textContent=selectedTitle;
+  document.getElementById('sumName').textContent=isRenewal?'تمدید اشتراک':configName.value;
+  document.getElementById('payAmount').textContent=priceHtmlPlain(totalPriceRaw());
+  goStep(3);
+};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>goStep(+b.dataset.back, false));
+document.querySelectorAll('.ct-btn').forEach(b=>{b.onclick=()=>{document.querySelectorAll('.ct-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');contactType=b.dataset.ct;};});
+const copyCard=document.getElementById('copyCard');if(copyCard)copyCard.onclick=()=>copyText(document.getElementById('cardNum').textContent.trim());
+const zone=document.getElementById('uploadZone'),receipt=document.getElementById('receipt'),uploadText=document.getElementById('uploadText'),submitBtn=document.getElementById('submitOrder'),contact=document.getElementById('contact'),cardLast4=document.getElementById('cardLast4');
+function checkReady(){if(!submitBtn)return;const c4=(cardLast4?.value||'').replace(/\D/g,'');submitBtn.disabled=!(receipt?.files?.[0]&&contact?.value.trim().length>=3&&c4.length===4);}
+if(cardLast4)cardLast4.addEventListener('input',()=>{cardLast4.value=cardLast4.value.replace(/\D/g,'').slice(0,4);checkReady();});
+if(zone&&receipt){zone.onclick=()=>receipt.click();receipt.onchange=()=>{if(receipt.files[0]){zone.classList.add('has');uploadText.textContent='✓ '+receipt.files[0].name;}checkReady();};}
+if(contact)contact.oninput=checkReady;
+async function receiptToDataURL(file){
+ if(!file || !file.type.startsWith('image/')) throw new Error('لطفاً تصویر رسید انتخاب کن');
+ if(file.size>12*1024*1024) throw new Error('حجم تصویر باید کمتر از ۱۲ مگابایت باشد');
+ const src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+ const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src});
+ const scale=Math.min(1,1500/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78);
+}
+if(submitBtn){submitBtn.onclick=async()=>{submitBtn.disabled=true;submitBtn.textContent='در حال ثبت رسید...';try{
+ const image=await receiptToDataURL(receipt.files[0]);
+ const key='shomal_vip_local_admin_v1';let db;try{db=JSON.parse(localStorage.getItem(key))||{configs:[],users:[],orders:[],server:{host:'',port:443,sni:''}}}catch(_){db={configs:[],users:[],orders:[],server:{host:'',port:443,sni:''}}}
+ db.orders=Array.isArray(db.orders)?db.orders:[];
+ const order={id:'ORD-'+Date.now().toString(36).toUpperCase(),plan:selectedTitle,planId:selected,configName:configName.value.trim(),users:isRenewal?1:userCount,contactType,contact:contact.value.trim(),cardLast4:cardLast4.value.replace(/\D/g,''),amount:totalPriceRaw(),receipt:image,fileName:receipt.files[0].name,status:'pending',created:new Date().toISOString(),renewal:!!isRenewal};
+ db.orders.unshift(order);localStorage.setItem(key,JSON.stringify(db));localOrderId=order.id;
+ document.getElementById('waitMeta').textContent='کد سفارش: '+order.id+' · مبلغ: '+Number(order.amount||0).toLocaleString('fa-IR')+' تومان';goStep(4);startPoll();toast('رسید ثبت شد و به بخش سفارش‌های پنل مدیریت اضافه شد');
+ }catch(e){toast(e.message||'ثبت رسید انجام نشد');}finally{submitBtn.disabled=false;submitBtn.textContent='ثبت سفارش و ارسال رسید';}};}
+function startPoll(){if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(checkStatus,4000);checkStatus();}
+async function checkStatus(){if(localOrderId){try{const db=JSON.parse(localStorage.getItem('shomal_vip_local_admin_v1')||'{}');const o=(db.orders||[]).find(x=>x.id===localOrderId);if(o&&o.status==='approved'&&o.configUri){clearInterval(pollTimer);showSuccess({plan:o.plan,email:o.configName,days:o.days||0,users:o.users||1,subLink:o.configUri});localOrderId=null;return;}if(o&&o.status==='rejected'){clearInterval(pollTimer);showReject(o.reason||'سفارش توسط مدیریت رد شد');localOrderId=null;return;}}catch(e){}return;}if(!orderToken)return;try{const res=await fetch((location.pathname||'index.php')+'?action=order_status&token='+encodeURIComponent(orderToken));const data=await res.json();if(!data.success)return;if(data.status==='approved'){clearInterval(pollTimer);showSuccess(data);}else if(data.status==='rejected'){clearInterval(pollTimer);showReject(data.reason||'رد شد');}}catch(e){}}
+function showSuccess(data){
+  document.getElementById('waitBox').style.display='none';
+  const box=document.getElementById('finalResult'); box.style.display='block';
+  const isRen=!!(data.is_renewal);
+  let html='<div class="result-card">';
+  if(isRen){
+    const addG=parseFloat(data.renewed_gb||data.gb||0)||0;
+    const after=data.remain_after_gb!=null?parseFloat(data.remain_after_gb):null;
+    const before=data.remain_before_gb!=null?parseFloat(data.remain_before_gb):null;
+    const rDays=parseInt(data.renewed_days!=null?data.renewed_days:data.days,10)||0;
+    const dayTxt=rDays>0?(faNum(rDays)+' روز'):'بدون انقضا';
+    let volLine='';
+    if(after!=null && before!=null){
+      volLine=`<div style="font-size:.95rem;margin:8px 0;line-height:1.7">حجم باقی‌مانده: <span style="color:var(--muted)">${faNum(String(before))}</span> <span style="color:var(--ok);font-weight:700">+ ${faNum(String(addG))} = ${faNum(String(after))} گیگ</span></div>`;
+    }else{
+      volLine=`<div style="font-size:.95rem;margin:8px 0;line-height:1.7">حجم اضافه‌شده: <span style="color:var(--ok);font-weight:700">+ ${faNum(String(addG))} گیگ</span></div>`;
+    }
+    html+=`<div style="font-weight:700;color:var(--ok);margin-bottom:8px">✓ تمدید انجام شد</div>
+      ${volLine}
+      <div style="font-size:.9rem;color:var(--muted);line-height:1.7">زمان باقی‌مانده: <strong style="color:var(--text)">${dayTxt}</strong></div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:8px">همان لینک قبلی‌تان فعال است؛ نیازی به تغییر در اپ نیست.</div>`;
+    if(data.subLink){html+=`<div style="margin-top:12px;font-weight:600;font-size:.88rem">لینک سابسکریپشن</div><div class="link-box">${esc(data.subLink)}<button type="button" id="copySub">کپی لینک</button></div>`;}
+  }else{
+    const days=parseInt(data.days,10)||0;
+    const users=parseInt(data.users,10)||1;
+    const dayTxt=days>0?(faNum(days)+' روز'):'بدون انقضا';
+    const userTxt=faNum(users)+' کاربر';
+    html+=`<div style="font-weight:700;color:var(--ok);margin-bottom:8px">✓ کانفیگ آماده است</div>
+    <div style="font-size:.9rem;color:var(--muted);margin-bottom:6px;line-height:1.7">${esc(data.plan||'')} · ${dayTxt} · ${userTxt}</div>
+    <div style="font-size:.9rem;color:var(--muted)">نام: <span dir="ltr">${esc(data.email||'')}</span></div>`;
+    if(data.subLink){html+=`<div style="margin-top:12px;font-weight:600;font-size:.88rem">لینک سابسکریپشن</div><div class="link-box">${esc(data.subLink)}<button type="button" id="copySub">کپی لینک</button></div><div class="app-links">لینک را کپی کنید و در <strong>V2box</strong> یا <strong>Happ</strong> وارد کنید.<br><a href="https://play.google.com/store/apps/details?id=dev.hexasoftware.v2box" target="_blank" rel="noopener">V2box در گوگل‌پلی</a>&nbsp;·&nbsp;<a href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank" rel="noopener">Happ در گوگل‌پلی</a></div>`;}
+  }
+  html+=`<button type="button" class="btn btn-home" id="goHome">بازگشت به خانه</button></div>`;
+  box.innerHTML=html;
+  const cs=document.getElementById('copySub'); if(cs)cs.onclick=()=>copyText(data.subLink);
+  document.getElementById('goHome').onclick=()=>{location.href=location.pathname||'index.php';};
+}
+function openServerStatus(btn){
+  let servers=[]; try{servers=JSON.parse(btn.dataset.servers||'[]');}catch(e){servers=[];}
+  document.getElementById('sheet')?.classList.remove('open');
+  document.getElementById('sheetBg')?.classList.remove('open');
+  let overlay=document.getElementById('srvOverlay');
+  if(overlay) overlay.remove();
+  overlay=document.createElement('div'); overlay.id='srvOverlay';
+  overlay.style.cssText='position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center';
+  overlay.innerHTML=`<div style="width:100%;max-width:420px;background:var(--sheet);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto">
+    <div style="width:36px;height:4px;background:var(--sep);border-radius:4px;margin:0 auto 12px"></div>
+    <div style="font-weight:700;margin-bottom:8px">وضعیت سرورها</div>
+    <p id="srvLoading" style="font-size:.85rem;color:var(--muted);margin-bottom:12px">در حال بررسی سرورها…</p>
+    <div id="srvList"></div>
+    <button type="button" class="btn btn-ghost" id="srvClose" style="margin-top:10px">بستن</button>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
+  document.getElementById('srvClose').onclick=()=>overlay.remove();
+  const list=document.getElementById('srvList');
+  if(!servers.length){
+    document.getElementById('srvLoading').textContent='سروری تعریف نشده';
+    return;
+  }
+  list.innerHTML=servers.map((s,i)=>`<div class="srv-row" data-i="${i}"><div class="srv-name">${esc(s.name||s.host||'سرور')}</div><div class="srv-status wait">…</div></div>`).join('');
+  const statusMap={excellent:{cls:'ok',txt:'عالی'},good:{cls:'good',txt:'خوب'},issue:{cls:'bad',txt:'اختلال'}};
+  let i=0;
+  const tick=()=>{
+    if(i>=servers.length){
+      const ld=document.getElementById('srvLoading');
+      if(ld) ld.textContent='بررسی کامل شد';
+      return;
+    }
+    const st=(servers[i].status||'excellent');
+    const meta=statusMap[st]||statusMap.excellent;
+    const row=list.querySelector(`[data-i="${i}"] .srv-status`);
+    if(row){ row.className='srv-status '+meta.cls; row.textContent=meta.txt; }
+    i++;
+    setTimeout(tick, 350 + Math.random()*250);
+  };
+  setTimeout(tick, 600);
+}
+document.querySelectorAll('.sheet-servers').forEach(btn=>{btn.onclick=()=>openServerStatus(btn);});
+
+const RULES_TEXT = "قوانین و شرایط استفاده\r\n\r\n۱. واریز وجه\r\nمبلغ باید دقیقاً برابر مبلغ سفارش و فقط به همان شماره کارتی که در صفحه پرداخت نمایش داده می‌شود واریز شود. واریز مبلغ کمتر یا بیشتر، یا واریز به شماره کارت اشتباه، باعث تأخیر در تأیید سفارش می‌شود و در مواردی ممکن است پیگیری وجه دشوار یا غیرممکن باشد و مسئولیت آن بر عهده خریدار است.\r\n\r\n۲. استفاده از کانفیگ\r\nکانفیگ شما فقط برای استفاده خودتان است و نباید در اختیار دیگران قرار گیرد. هیچ‌کس غیر از خود شما از کانفیگ‌تان استفاده نمی‌کند؛ بنابراین هرگونه ادعا درباره مصرف زیاد، عدم مصرف، یا هر شکایت مرتبط با میزان مصرف، غیرقابل پذیرش است.\r\n\r\n۳. اختلال و قطعی سرور\r\nسرورها ممکن است به‌صورت عرفی تا حدود ۵٪ از شبانه‌روز دچار قطعی یا اختلال موقت شوند؛ این موضوع طبیعی است و بخشی از ماهیت سرویس‌های آنلاین محسوب می‌شود.\r\n\r\n۴. شرایط خاص (نت ملی \/ قطع اینترنت)\r\nدر دوران قطعی گسترده اینترنت یا محدودیت‌های خاص، سرورها ممکن است موقتاً از کار بیفتند و پس از مدتی دوباره در دسترس قرار گیرند؛ با این حال هیچ تضمینی در این باره وجود ندارد.\r\nهمچنین در چنین شرایطی، حجم قابل استفاده کانفیگ ممکن است به حدود یک‌دهم و در مواردی تا حدود یک‌پانزدهم کاهش یابد.\r\n\r\n۵. فضای مجازی و مسدود شدن حساب‌ها\r\nهرگونه ادعا مبنی بر مسدود شدن یا از دست رفتن صفحات و حساب‌های فضای مجازی (مانند پیج اینستاگرام) به‌دلیل استفاده از کانفیگ‌های شمال وی‌آی‌پی، غیرقابل توضیح و از اساس نادرست است و هیچ ارتباطی با این سرویس ندارد.\r\n\r\n۶. معاملات آنلاین\r\nشمال وی‌آی‌پی هیچ‌گونه مسئولیتی در قبال ضرر و زیان ناشی از معاملات بازارهای آنلاین (از جمله فارکس، رمزارز و موارد مشابه) به‌دلیل مشکلات احتمالی سرورها ندارد.\r\n\r\n۷. پذیرش قوانین\r\nخرید از این سایت به منزله مطالعه و تأیید کامل این قوانین است.";
+function openRulesModal(title){
+  document.getElementById('sheet')?.classList.remove('open');
+  document.getElementById('sheetBg')?.classList.remove('open');
+  const bg=document.getElementById('rulesBg'), md=document.getElementById('rulesModal');
+  const body=document.getElementById('rulesBody');
+  const ttl=document.getElementById('rulesModalTitle');
+  if(ttl) ttl.textContent=title||'قوانین';
+  if(body) body.textContent=RULES_TEXT||'';
+  if(bg) bg.classList.add('open');
+  if(md) md.classList.add('open');
+}
+function closeRulesModal(){
+  document.getElementById('rulesBg')?.classList.remove('open');
+  document.getElementById('rulesModal')?.classList.remove('open');
+}
+document.getElementById('rulesClose')?.addEventListener('click', closeRulesModal);
+document.getElementById('rulesBg')?.addEventListener('click', closeRulesModal);
+document.querySelectorAll('.sheet-rules').forEach(btn=>{
+  btn.addEventListener('click',()=>openRulesModal((btn.textContent||'').replace('‹','').trim()||'قوانین'));
+});
+
+
+function openPartnerModal(){
+  document.getElementById('sheet')?.classList.remove('open');
+  document.getElementById('sheetBg')?.classList.remove('open');
+  const bg=document.getElementById('partnerBg'), md=document.getElementById('partnerModal');
+  if(bg){ bg.style.display='block'; bg.classList.add('open'); }
+  if(md) md.classList.add('open');
+  try{ history.pushState({xuStep:navStep,xuOverlay:'partner'},'', ''); }catch(e){}
+  document.getElementById('partnerPass')?.focus();
+}
+function closePartnerModal(){
+  const bg=document.getElementById('partnerBg'), md=document.getElementById('partnerModal');
+  if(bg){ bg.classList.remove('open'); bg.style.display='none'; }
+  if(md) md.classList.remove('open');
+}
+document.getElementById('btnPartnerMenu')?.addEventListener('click', async ()=>{
+  if(isPartner){
+    try{
+      const fd=new FormData(); fd.append('action','partner_logout');
+      await fetch(location.pathname||'index.php',{method:'POST',body:fd});
+    }catch(e){}
+    isPartner=false;
+    refreshAllPackagePrices();
+    toast('از حساب همکار خارج شدید');
+    document.getElementById('sheet')?.classList.remove('open');
+    document.getElementById('sheetBg')?.classList.remove('open');
+    return;
+  }
+  openPartnerModal();
+});
+document.getElementById('partnerCancel')?.addEventListener('click', closePartnerModal);
+document.getElementById('partnerBg')?.addEventListener('click', closePartnerModal);
+document.getElementById('partnerSubmit')?.addEventListener('click', async ()=>{
+  const pass=(document.getElementById('partnerPass')?.value||'');
+  if(!pass){ toast('رمز را وارد کنید'); return; }
+  try{
+    const fd=new FormData();
+    fd.append('action','partner_login');
+    fd.append('password', pass);
+    const res=await fetch(location.pathname||'index.php',{method:'POST',body:fd});
+    const data=await res.json();
+    if(!data.success){ toast(data.msg||'خطا'); return; }
+    isPartner=true;
+    closePartnerModal();
+    refreshAllPackagePrices();
+    const el=document.getElementById('toast');
+    if(el){ el.textContent=data.msg||'به عنوان همکار وارد شدید'; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),3000); }
+  }catch(e){ toast(e.message||'خطا'); }
+});
+if(isPartner){ refreshAllPackagePrices(); }
+updatePartnerMenuLabel();
+
+
+function setWaitMeta(plan,days,users,isRen){
+  const el=document.getElementById('waitMeta');
+  if(!el)return;
+  const d=parseInt(days,10)||0;
+  const u=parseInt(users,10)||1;
+  const dayTxt=d>0?(faNum(d)+' روز'):'بدون انقضا';
+  const userTxt=isRen?'تمدید':(faNum(u)+' کاربر');
+  el.textContent=(plan||'')+' · '+dayTxt+(isRen?'':' · '+userTxt);
+}
+function enterTrackMode(tok, meta){
+  orderToken=tok;
+  goStep(4, false);
+  document.getElementById('steps')&&(document.getElementById('steps').style.display='none');
+  document.getElementById('stickyContinue')&&(document.getElementById('stickyContinue').style.display='none');
+  if(meta) setWaitMeta(meta.plan, meta.days, meta.users, meta.is_renewal);
+  const wb=document.getElementById('waitBox'); if(wb) wb.style.display='block';
+  document.getElementById('finalResult').style.display='none';
+  startPoll();
+}
+if(TRACK_ORDER && TRACK_ORDER.token){
+  if(TRACK_ORDER.status==='approved' && TRACK_ORDER.subLink){
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('p4')?.classList.add('active');
+    document.getElementById('steps')&&(document.getElementById('steps').style.display='none');
+    showSuccess(TRACK_ORDER);
+  } else if(TRACK_ORDER.status==='rejected'){
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('p4')?.classList.add('active');
+    document.getElementById('steps')&&(document.getElementById('steps').style.display='none');
+    showReject(TRACK_ORDER.reason||'رد شد');
+  } else {
+    enterTrackMode(TRACK_ORDER.token, TRACK_ORDER);
+  }
+}
+
+function showReject(reason){document.getElementById('waitBox').style.display='none';const box=document.getElementById('finalResult');box.style.display='block';box.innerHTML=`<div class="result-card"><div style="font-weight:700;color:var(--err);margin-bottom:8px">✗ انجام نشد</div><p style="color:var(--muted);font-size:.9rem">${esc(reason)}</p><button type="button" class="btn btn-home" id="goHome2">بازگشت به خانه</button></div>`;document.getElementById('goHome2').onclick=()=>{location.href=location.pathname||'index.php';};}
+const fab=document.getElementById('fabMenu'),sheet=document.getElementById('sheet'),sheetBg=document.getElementById('sheetBg');
+if(fab&&sheet){fab.onclick=()=>{sheet.classList.add('open');sheetBg.classList.add('open');try{history.pushState({xuStep:navStep,xuOverlay:'sheet'},'', '');}catch(e){}};sheetBg.onclick=()=>{sheet.classList.remove('open');sheetBg.classList.remove('open');};}
+
+// مدیریت آفلاین محلی؛ رمز پیش‌فرض طبق درخواست کاربر 1234 است.
+(()=>{
+ const KEY='shomal_vip_local_admin_v1', PASS='1234';
+ const $=id=>document.getElementById(id);
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{configs:[],users:[],orders:[],server:{host:'',port:443,sni:''}}}catch(e){return {configs:[],users:[],orders:[],server:{host:'',port:443,sni:''}}}};
+ const save=d=>localStorage.setItem(KEY,JSON.stringify(d)); let db=read();
+ const fa=n=>Number(n||0).toLocaleString('fa-IR');
+ const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{let r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+ function openLogin(){ $('sheet').classList.remove('open');$('sheetBg').classList.remove('open');$('adminLoginBg').classList.add('open');$('adminLogin').classList.add('open');$('adminPassword').value='';setTimeout(()=>$('adminPassword').focus(),100); }
+ function closeLogin(){ $('adminLoginBg').classList.remove('open');$('adminLogin').classList.remove('open'); }
+ function openPanel(){closeLogin();$('adminScreen').classList.add('open');render();}
+ $('openAdmin').addEventListener('click',openLogin);$('adminLoginClose').onclick=closeLogin;$('adminLoginBg').onclick=closeLogin;
+ $('adminLoginBtn').onclick=()=>{if($('adminPassword').value===PASS)openPanel();else toast('رمز ورود اشتباه است');};
+ $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('adminLoginBtn').click()});
+ $('adminExit').onclick=()=>$('adminScreen').classList.remove('open');
+ function render(){db=read();$('statConfigs').textContent=fa(db.configs.length);$('statUsers').textContent=fa(db.users.length);$('statBalance').textContent=fa(db.users.reduce((a,u)=>a+(+u.balance||0),0));
+ $('configList').innerHTML=db.configs.length?db.configs.map((c,i)=>`<div class="admin-item"><b>${esc(c.name)}</b><small>${esc(c.host)}:${c.port} · ${esc(c.network)} · ${fa(c.gb)} GB</small><code>${esc(c.uri)}</code><div class="admin-row"><button class="admin-btn secondary" data-copy="${i}">کپی لینک</button><button class="admin-btn danger" data-del="${i}">حذف</button></div></div>`).join(''):'<p class="hint">هنوز کانفیگی ساخته نشده است.</p>';
+ $('userList').innerHTML=db.users.length?db.users.map((u,i)=>`<div class="admin-item"><b>${esc(u.name)}</b><small>موجودی: ${fa(u.balance)} تومان</small><button class="admin-btn danger" data-userdel="${i}" style="margin-top:7px">حذف کاربر</button></div>`).join(''):'<p class="hint">کاربری ثبت نشده است.</p>';
+ $('orderList').innerHTML=(db.orders||[]).length?db.orders.map((o,i)=>`<div class="admin-item"><b>${esc(o.plan||'سفارش')} · ${esc(o.id)}</b><small>نام: ${esc(o.configName||'—')} · تماس: ${esc(o.contact||'—')} · چهار رقم کارت: ${esc(o.cardLast4||'—')}</small><small>مبلغ: ${fa(o.amount)} تومان · وضعیت: ${o.status==='approved'?'تأیید شده':o.status==='rejected'?'رد شده':'در انتظار بررسی'}</small><small>${new Date(o.created).toLocaleString('fa-IR')}</small><img src="${o.receipt}" alt="تصویر رسید پرداخت" style="display:block;width:100%;max-height:340px;object-fit:contain;background:#fff;border-radius:10px;margin:10px 0">${o.status==='approved'&&o.configUri?`<div style="font-weight:700;color:var(--ok)">لینک کانفیگ ساخته شد:</div><code>${esc(o.configUri)}</code><button class="admin-btn secondary" data-order-copy="${i}" style="width:100%">کپی لینک کانفیگ</button>`:''}<div class="admin-row"><button class="admin-btn" data-order-ok="${i}" ${o.status==='approved'?'disabled':''}>تأیید و ساخت کانفیگ</button><button class="admin-btn danger" data-order-no="${i}" ${o.status==='rejected'?'disabled':''}>رد سفارش</button></div><button class="admin-btn secondary" data-order-del="${i}" style="width:100%">حذف سفارش</button></div>`).join(''):'<p class="hint">هنوز سفارشی ثبت نشده است.</p>';
+ $('svHost').value=db.server.host||'';$('svPort').value=db.server.port||443;$('svSni').value=db.server.sni||'';
+ }
+ document.querySelectorAll('[data-atab]').forEach(b=>b.onclick=()=>{['orders','configs','users','server','backup'].forEach(t=>$('admin'+t[0].toUpperCase()+t.slice(1)).classList.toggle('admin-hidden',b.dataset.atab!==t));document.querySelectorAll('[data-atab]').forEach(x=>x.classList.toggle('secondary',x!==b));});
+ $('saveServer').onclick=()=>{db=read();db.server={host:$('svHost').value.trim(),port:+$('svPort').value||443,sni:$('svSni').value.trim()};save(db);toast('تنظیمات ذخیره شد');};
+ $('createConfig').onclick=()=>{const name=$('acName').value.trim()||'user',host=$('acHost').value.trim()||read().server.host,port=+$('acPort').value||443,network=$('acNet').value,security=$('acSec').value,gb=+$('acGb').value||0,sni=$('acSni').value.trim()||read().server.sni,pk=$('acPk').value.trim(),sid=$('acSid').value.trim();if(!host){toast('آدرس سرور را وارد کن');return}if(security==='reality'&&(!pk||!sid)){toast('برای Reality کلید عمومی و Short ID لازم است');return}const id=uuid();let q=new URLSearchParams();q.set('type',network);q.set('encryption','none');q.set('security',security);if(security==='tls'&&sni)q.set('sni',sni);if(security==='reality'){q.set('sni',sni);q.set('pbk',pk);q.set('sid',sid);q.set('fp','chrome')}if(network==='ws')q.set('path','/');if(network==='grpc')q.set('serviceName','grpc');const uri=`vless://${id}@${host}:${port}?${q.toString()}#${encodeURIComponent(name)}`;db=read();db.configs.unshift({id,name,host,port,network,security,gb,sni,uri,created:new Date().toISOString()});save(db);$('acName').value='';render();toast('کانفیگ ساخته و ذخیره شد');};
+ $('uAdd').onclick=()=>changeUser(false);$('uSet').onclick=()=>changeUser(true);
+ function changeUser(set){const name=$('uName').value.trim(),amount=+$('uAmount').value;if(!name||!Number.isFinite(amount)||amount<0){toast('نام و مبلغ معتبر وارد کن');return}db=read();let u=db.users.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!u){u={name,balance:0};db.users.push(u)}u.balance=set?amount:(+u.balance||0)+amount;save(db);render();toast('موجودی ذخیره شد');}
+ $('orderList').addEventListener('click',e=>{const ok=e.target.closest('[data-order-ok]'),no=e.target.closest('[data-order-no]'),del=e.target.closest('[data-order-del]'),cp=e.target.closest('[data-order-copy]');db=read();if(cp){const o=db.orders[+cp.dataset.orderCopy];if(o&&o.configUri)copyText(o.configUri);return;}if(ok){const o=db.orders[+ok.dataset.orderOk];if(!o)return;if(o.status==='approved'){toast('این سفارش قبلاً تأیید شده است');return;}const host=$('acHost').value.trim()||db.server.host||$('svHost').value.trim();const port=+$('acPort').value||+$('svPort').value||443;const network=$('acNet').value;const security=$('acSec').value;const sni=$('acSni').value.trim()||db.server.sni||$('svSni').value.trim();const pk=$('acPk').value.trim(),sid=$('acSid').value.trim();if(!host){toast('قبل از تأیید، IP یا دامنه سرور را در بخش ساخت کانفیگ وارد کن');return;}if(security==='reality'&&(!pk||!sid)){toast('برای Reality باید Public Key و Short ID را وارد کنی');return;}const name=o.configName||'user';const id=uuid();const q=new URLSearchParams();q.set('type',network);q.set('encryption','none');q.set('security',security);if(security==='tls'&&sni)q.set('sni',sni);if(security==='reality'){q.set('sni',sni);q.set('pbk',pk);q.set('sid',sid);q.set('fp','chrome');}if(network==='ws')q.set('path','/');if(network==='grpc')q.set('serviceName','grpc');const uri=`vless://${id}@${host}:${port}?${q.toString()}#${encodeURIComponent(name)}`;const planDigits=(o.plan||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));const gbMatch=planDigits.match(/(\d+(?:\.\d+)?)\s*(?:گیگ|GB)/i);const gb=gbMatch?parseFloat(gbMatch[1]):(+$('acGb').value||0);const cfg={id,name,host,port,network,security,gb,sni,uri,orderId:o.id,created:new Date().toISOString()};db.configs.unshift(cfg);o.status='approved';o.configId=id;o.configUri=uri;o.days=(o.plan||'').includes('یک‌ماهه')||(/ماه/.test(o.plan||''))?30:0;o.approvedAt=new Date().toISOString();save(db);render();toast('سفارش تأیید شد و لینک کانفیگ ساخته شد');}if(no){const o=db.orders[+no.dataset.orderNo];if(o){o.status='rejected';o.reason='سفارش توسط مدیریت رد شد';o.rejectedAt=new Date().toISOString();save(db);render();toast('سفارش رد شد');}}if(del){if(confirm('این سفارش و تصویر رسید حذف شود؟')){db.orders.splice(+del.dataset.orderDel,1);save(db);render();toast('سفارش حذف شد')}}});
+ $('configList').addEventListener('click',e=>{const c=e.target.closest('[data-copy]');const d=e.target.closest('[data-del]');if(c){const x=read().configs[+c.dataset.copy];copyText(x.uri)}if(d){db=read();db.configs.splice(+d.dataset.del,1);save(db);render();toast('حذف شد')}});
+ $('userList').addEventListener('click',e=>{const d=e.target.closest('[data-userdel]');if(d){db=read();db.users.splice(+d.dataset.userdel,1);save(db);render()}});
+ $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(read(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shomal-vip-backup.json';a.click();URL.revokeObjectURL(a.href)};
+ $('importData').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.configs)||!Array.isArray(x.users))throw 0;save(x);render();toast('پشتیبان بازیابی شد')}catch(_){toast('فایل پشتیبان معتبر نیست')}e.target.value=''};
+ $('clearData').onclick=()=>{if(confirm('تمام کانفیگ‌ها و کاربران محلی پاک شوند؟')){localStorage.removeItem(KEY);db=read();render();toast('اطلاعات پاک شد')}};
+})();
+
+</script>
+</body>
+</html>
