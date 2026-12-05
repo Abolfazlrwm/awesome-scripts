@@ -3,10 +3,10 @@
 # 🤖 Awesome Scripts
 
 <p align="center"><img src="assets/banner.svg" alt="awesome-scripts banner" width="100%"></p>
-**201 complete, ready-to-run projects — Telegram bots, web tools & desktop utilities — each in its own folder with a step-by-step setup guide.**
+**208 complete, ready-to-run projects — Telegram bots, web tools & desktop utilities — each in its own folder with a step-by-step setup guide.**
 
 <p align="center"><img src="assets/gallery.png" alt="project gallery" width="88%"></p>
-![Projects](https://img.shields.io/badge/projects-201-blue)
+![Projects](https://img.shields.io/badge/projects-208-blue)
 ![License](https://img.shields.io/github/license/Abolfazlrwm/awesome-scripts)
 [![Lint](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml)
 [![Validate](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml)
@@ -21,7 +21,7 @@
 </div>
 
 > [!NOTE]
-> **Scope: community utility collection.** 201 small, practical scripts, bots
+> **Scope: community utility collection.** 208 small, practical scripts, bots
 > and tools — breadth, not depth. This is not where I demonstrate engineering
 > depth; the flagship projects are pinned on [my profile](https://github.com/Abolfazlrwm).
 
@@ -36,7 +36,7 @@
 **[▶ مشاهده‌ی زنده‌ی همه‌ی پروژه‌ها](https://abolfazlrwm.github.io/awesome-scripts/)** — جست‌وجوی زنده، فیلتر دسته/زبان، علاقه‌مندی‌ها و پیش‌نمایش واقعی داخل مودال؛ انتشار خودکار با **GitHub Actions** در هر push.
 <p align="center"><a href="https://abolfazlrwm.github.io/awesome-scripts/"><img src="assets/site-demo.gif" alt="walkthrough — search, live preview, project matrix" width="85%"></a></p>
 
-**⏱ 40-second walkthrough** — live search → in-modal product preview → the **⚖️ [Project Matrix](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: all 201 projects measured (files · lines of code · size) with advanced filters and side-by-side comparison of up to 4 projects.
+**⏱ 40-second walkthrough** — live search → in-modal product preview → the **⚖️ [Project Matrix](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: all 208 projects measured (files · lines of code · size) with advanced filters and side-by-side comparison of up to 4 projects.
 
 **⏱ ویدیوی چهل‌ثانیه‌ای** — جست‌وجوی زنده → پیش‌نمایش محصول داخل مودال → **⚖️ [ماتریس پروژه‌ها](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: همه‌ی ۲۰۱ پروژه با تعداد فایل، خط کد و حجم + فیلترهای پیشرفته و مقایسه‌ی کنارِ‌هم تا ۴ پروژه.
 
@@ -48,7 +48,7 @@
 
 **🔍 جست‌وجوی کد** — جست‌وجوی grep-مانند در **همه‌ی ۱٬۲۶۰ فایل سورس** (~۴۱۹ هزار خط) تمام پروژه‌ها: هر شناسه، رشته یا کامنت — مثلاً [`aiogram`](https://abolfazlrwm.github.io/awesome-scripts/search.html?q=aiogram) — با لینک مستقیم به فایل و خط دقیق در گیت‌هاب؛ ایندکس از قبل ساخته و فشرده شده (~۵.۳ مگابایت، با Service Worker آفلاین هم می‌ماند).
 
-**📊 Stats & Growth** — [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) measures the whole history straight from git: one data point per release tag (38 projects / 53k lines at v1.0.0 → 201 / 430k today), language share, top-15 biggest projects and the monthly commit pulse. Zero chart libraries — hand-rolled SVG, bilingual, offline.
+**📊 Stats & Growth** — [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) measures the whole history straight from git: one data point per release tag (38 projects / 53k lines at v1.0.0 → 208 / 725k today), language share, top-15 biggest projects and the monthly commit pulse. Zero chart libraries — hand-rolled SVG, bilingual, offline.
 
 **📊 آمار و رشد** — صفحه‌ی [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) کل تاریخچه را مستقیم از گیت اندازه می‌گیرد: یک نقطه به‌ازای هر ریلیز (۳۸ پروژه/۵۳ هزار خط در v1.0.0 → ۲۰۱/۴۲۵ هزار خط امروز)، سهم زبان‌ها، ۱۵ پروژه‌ی بزرگ‌تر و ضربان ماهانه‌ی کامیت‌ها؛ بدون هیچ کتابخانه‌ی نمودار — SVG دست‌ساز، دوزبانه و آفلاین.
 
@@ -124,7 +124,7 @@ Most bots only need a token from [@BotFather](https://t.me/BotFather) and an adm
 
 ## 📦 Catalog
 
-### 🤖 Telegram bots — 142
+### 🤖 Telegram bots — 149
 
 | Project | Lang | What it does |
 | --- | --- | --- |
@@ -271,6 +271,13 @@ Most bots only need a token from [@BotFather](https://t.me/BotFather) and an adm
 | [her-self-builder](./bots/her-self-builder) | Python | Selfbot builder bot — spawns in-process pyrogram selfbots, AES-256-GCM session encryption, diamond economy, admin panel |
 | [stars-game-miniapp](./bots/stars-game-miniapp) | PHP | Telegram Stars game WebApp — 5×5 tic-tac-toe, multiplayer Arena & Crash, dice/rock games, referral commission, admin panel |
 | [siko-reaction-worker](./bots/siko-reaction-worker) | JavaScript | Cloudflare Worker reaction engine — emoji presets & strategies on channel posts via Bot API, embedded help page |
+| [parsi-editor-bot](./bots/parsi-editor-bot) | Python | Image/PDF editor bot on PTB — watermark, resize/crop, 30+ PIL filters, banner maker, PDF convert/merge, SQLite state |
+| [temp-mail-bot](./bots/temp-mail-bot) | Python | Disposable-email bot on pyTeleBot — upstream mail API, inline inbox panel, retry-backed sessions, channel lock |
+| [neon-assistant-selfbot](./bots/neon-assistant-selfbot) | Python | Hybrid Telethon+PTB assistant selfbot — AI replies, translation, TTS, QR, news/prices, PV cleanup, neon inline panel |
+| [darkself-bot](./bots/darkself-bot) | Python | Single-file ~800KB Pyrogram selfbot — anti-delete, g4f AI assistant, yt-dlp downloads, Persian text shaping |
+| [siko-crypto-worker](./bots/siko-crypto-worker) | JavaScript | Cloudflare Worker crypto bot — live coin prices & portfolio on D1, full Persian deploy guide, serverless |
+| [numberland-checker](./bots/numberland-checker) | Python | NumberLand.ir account checker — proxy support, rate-limit recovery, live captures (by professorzal, archived as-is) |
+| [faoxima-panel-bot](./bots/faoxima-panel-bot) | PHP | Mirza-refactored VPN shop bot — Marzban/x-ui/Hiddify/IBSng/WGDashboard panels, web admin, sub links, composer vendor |
 
 ### 🌐 Web tools — 51
 
@@ -423,7 +430,7 @@ Released under the [MIT License](./LICENSE). If this collection saved you time, 
 
 ### 📦 فهرست پروژه‌ها
 
-#### 🤖 ربات‌های تلگرام (142)
+#### 🤖 ربات‌های تلگرام (149)
 
 | پروژه | زبان | توضیح کوتاه |
 | --- | --- | --- |
@@ -570,6 +577,13 @@ Released under the [MIT License](./LICENSE). If this collection saved you time, 
 | [🛠 سازنده‌ی سلف](./bots/her-self-builder) | Python | ربات سازنده‌ی سلف — ساخت سلف‌های pyrogram درون‌پروسه‌ای، رمزنگاری سشن با AES-256-GCM، اقتصاد الماس، پنل ادمین |
 | [🎮 بازی استارز](./bots/stars-game-miniapp) | PHP | مینی‌اپ بازی با استارز تلگرام — دوز ۵×۵، آرنا و انفجار چندنفره، تاس و سنگ، کمیسیون معرفی، پنل ادمین |
 | [⚡ ری‌اکشن Siko](./bots/siko-reaction-worker) | JavaScript | سرویس ری‌اکشن روی Cloudflare Worker — پیش‌ست‌های ایموجی و استراتژی‌ها روی پست‌های کانال با Bot API، صفحه‌ی راهنما |
+| [✂️ ادیتور پارسی](./bots/parsi-editor-bot) | Python | ربات ادیتور تصویر و PDF — واترمارک، resize/crop، بیش از ۳۰ فیلتر PIL، ساخت بنر و تبدیل/ادغام PDF |
+| [📭 ایمیل موقت](./bots/temp-mail-bot) | Python | ربات ایمیل یک‌بارمصرف — API سرویس، صندوق اینلاین، سشن retry-دار و قفل کانال |
+| [🌟 سلف نئون](./bots/neon-assistant-selfbot) | Python | سلف دستیار ترکیبی Telethon+PTB — پاسخ AI، ترجمه، TTS، QR، اخبار/قیمت و پاک‌سازی PV |
+| [🕶 دارک‌سلف](./bots/darkself-bot) | Python | سلف تک‌فایلی ~۸۰۰KB روی Pyrogram — ضدحذف، دستیار g4f، دانلود yt-dlp و متن فارسی |
+| [💰 ورکر کریپتو سیکو](./bots/siko-crypto-worker) | JavaScript | بات ارز دیجیتال روی Cloudflare Worker — قیمت لحظه‌ای و سبد روی D1، راهنمای فارسی |
+| [☎️ چکر نامبرلند](./bots/numberland-checker) | Python | چکر اکانت NumberLand.ir — پشتیبانی پروکسی، ریکاوری rate-limit و کپچر زنده (اثر professorzal) |
+| [🛰 فاکسیما](./bots/faoxima-panel-bot) | PHP | ریفکتور ربات میرزا — فروشگاه VPN چندپنلی (Marzban/x-ui/Hiddify/IBSng/WGDashboard)، پنل وب و لینک اشتراک |
 
 #### 🌐 ابزارهای وب (51)
 
