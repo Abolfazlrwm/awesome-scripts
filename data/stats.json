@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-23T13:03:08+03:30",
+  "generated_at": "2026-12-05T11:03:55+03:30",
   "totals": {
-    "files": 1748,
-    "loc": 389441,
-    "bytes": 49199962
+    "files": 1882,
+    "loc": 430597,
+    "bytes": 53678100
   },
   "projects": {
     "2048-web": {
@@ -49,7 +49,7 @@
     "arzdigital-price-api": {
       "files": 2,
       "loc": 204,
-      "bytes": 9642
+      "bytes": 9676
     },
     "ascii-art-generator-web": {
       "files": 3,
@@ -79,7 +79,7 @@
     "botbiso-wheel-game-bot": {
       "files": 4,
       "loc": 375,
-      "bytes": 22777
+      "bytes": 22466
     },
     "breakout-web": {
       "files": 3,
@@ -114,12 +114,12 @@
     "channel-media-manager-bot": {
       "files": 5,
       "loc": 2449,
-      "bytes": 77815
+      "bytes": 77951
     },
     "channel-mirror-bot": {
       "files": 2,
       "loc": 260,
-      "bytes": 9722
+      "bytes": 9756
     },
     "channel-submission-bot": {
       "files": 4,
@@ -154,7 +154,7 @@
     "clash-clan-bot": {
       "files": 6,
       "loc": 2280,
-      "bytes": 74429
+      "bytes": 74531
     },
     "clipboard-history-manager": {
       "files": 4,
@@ -169,7 +169,7 @@
     "cloudflare-ip-bot": {
       "files": 2,
       "loc": 229,
-      "bytes": 11011
+      "bytes": 11045
     },
     "cloudflare-manager-bot": {
       "files": 2,
@@ -209,7 +209,7 @@
     "currency-rate-php-bot": {
       "files": 15,
       "loc": 5612,
-      "bytes": 587744
+      "bytes": 587697
     },
     "dice-duel-bot": {
       "files": 4,
@@ -269,7 +269,7 @@
     "fake-avatar-fetcher": {
       "files": 2,
       "loc": 56,
-      "bytes": 3779
+      "bytes": 3747
     },
     "faker-profile-bot": {
       "files": 4,
@@ -311,6 +311,11 @@
       "loc": 249,
       "bytes": 206918
     },
+    "gfw-music-bot": {
+      "files": 48,
+      "loc": 4893,
+      "bytes": 270526
+    },
     "giftix-premium-shop-bot": {
       "files": 5,
       "loc": 2836,
@@ -341,10 +346,15 @@
       "loc": 8434,
       "bytes": 526666
     },
+    "her-self-builder": {
+      "files": 3,
+      "loc": 1833,
+      "bytes": 98443
+    },
     "hideme-chat-bot": {
       "files": 2,
       "loc": 1491,
-      "bytes": 76879
+      "bytes": 76849
     },
     "hxd-post-copier": {
       "files": 3,
@@ -424,7 +434,7 @@
     "lottery-account-php-bot": {
       "files": 3,
       "loc": 2427,
-      "bytes": 78476
+      "bytes": 76489
     },
     "lottery-giveaway-bot": {
       "files": 6,
@@ -434,17 +444,17 @@
     "madeline-tabchi-php": {
       "files": 84,
       "loc": 2455,
-      "bytes": 5450257
+      "bytes": 5447575
     },
     "mafia-game-bot": {
       "files": 8,
       "loc": 7732,
-      "bytes": 290311
+      "bytes": 282992
     },
     "makoran-chat-bot": {
       "files": 68,
       "loc": 15859,
-      "bytes": 2307222
+      "bytes": 2296515
     },
     "markdown-editor-web": {
       "files": 3,
@@ -499,22 +509,27 @@
     "nextpay-vpn-seller": {
       "files": 6,
       "loc": 715,
-      "bytes": 32601
+      "bytes": 32771
     },
     "noise-art-web": {
       "files": 3,
       "loc": 250,
       "bytes": 743971
     },
+    "nullx-scanner": {
+      "files": 2,
+      "loc": 1610,
+      "bytes": 122966
+    },
     "parsi-ai-chat-bot": {
       "files": 4,
       "loc": 733,
-      "bytes": 40273
+      "bytes": 40375
     },
     "parsi-support-bot": {
       "files": 2,
       "loc": 432,
-      "bytes": 20655
+      "bytes": 20689
     },
     "password-forge": {
       "files": 3,
@@ -525,6 +540,11 @@
       "files": 8,
       "loc": 816,
       "bytes": 96608
+    },
+    "persian-gpt-ui": {
+      "files": 2,
+      "loc": 200,
+      "bytes": 102219
     },
     "php-bot-maker": {
       "files": 22,
@@ -543,13 +563,13 @@
     },
     "pinterest-downloader-bot": {
       "files": 8,
-      "loc": 1151,
-      "bytes": 58980
+      "loc": 1149,
+      "bytes": 59164
     },
     "pirce-currency-bot": {
       "files": 6,
       "loc": 1024,
-      "bytes": 39459
+      "bytes": 39183
     },
     "pixel-art-studio": {
       "files": 3,
@@ -589,7 +609,7 @@
     "proxy-join-toolkit": {
       "files": 4,
       "loc": 267,
-      "bytes": 13152
+      "bytes": 13220
     },
     "proxy-scraper-bot": {
       "files": 2,
@@ -599,12 +619,12 @@
     "ptb-group-manager-bot": {
       "files": 12,
       "loc": 4503,
-      "bytes": 243567
+      "bytes": 243562
     },
     "public-api-suite": {
       "files": 27,
       "loc": 1199,
-      "bytes": 1519662
+      "bytes": 1519223
     },
     "pyautogui-automation-demo": {
       "files": 4,
@@ -634,7 +654,7 @@
     "quick-search-bot": {
       "files": 2,
       "loc": 75,
-      "bytes": 4266
+      "bytes": 4300
     },
     "quiz-trivia-bot": {
       "files": 5,
@@ -654,7 +674,7 @@
     "remote-admin-bot": {
       "files": 3,
       "loc": 218,
-      "bytes": 13394
+      "bytes": 13161
     },
     "rss-news-bot": {
       "files": 4,
@@ -664,7 +684,7 @@
     "save-media-bot": {
       "files": 2,
       "loc": 545,
-      "bytes": 24542
+      "bytes": 24576
     },
     "self-cli-php-bot": {
       "files": 3,
@@ -679,37 +699,52 @@
     "selfsaz-plugin-selfbot": {
       "files": 113,
       "loc": 20841,
-      "bytes": 2324574
+      "bytes": 2324548
+    },
+    "shomal-vip-landing": {
+      "files": 2,
+      "loc": 1164,
+      "bytes": 90889
+    },
+    "siko-reaction-worker": {
+      "files": 3,
+      "loc": 2227,
+      "bytes": 213737
+    },
+    "siko-userbot": {
+      "files": 61,
+      "loc": 11167,
+      "bytes": 552869
     },
     "slow-bet-bot": {
       "files": 5,
       "loc": 10390,
-      "bytes": 459410
+      "bytes": 459512
     },
     "slow-clan-game-bot": {
-      "files": 25,
-      "loc": 24425,
-      "bytes": 963855
+      "files": 21,
+      "loc": 24417,
+      "bytes": 953581
     },
     "slow-finder-bot": {
       "files": 11,
       "loc": 4939,
-      "bytes": 183374
+      "bytes": 179053
     },
     "slow-like-bot": {
       "files": 3,
       "loc": 538,
-      "bytes": 18672
+      "bytes": 18236
     },
     "slow-seen-bot": {
       "files": 58,
-      "loc": 8421,
-      "bytes": 1544868
+      "loc": 8418,
+      "bytes": 1541894
     },
     "slow-uploader-bot": {
       "files": 4,
       "loc": 2841,
-      "bytes": 96674
+      "bytes": 94188
     },
     "snake-game-web": {
       "files": 3,
@@ -735,6 +770,11 @@
       "files": 2,
       "loc": 696,
       "bytes": 33030
+    },
+    "stars-game-miniapp": {
+      "files": 10,
+      "loc": 17834,
+      "bytes": 3045437
     },
     "starzify-shop-bot": {
       "files": 6,
@@ -799,7 +839,7 @@
     "telethon-pro-selfbot": {
       "files": 4,
       "loc": 975,
-      "bytes": 282872
+      "bytes": 282550
     },
     "telethon-session-manager": {
       "files": 4,
@@ -899,12 +939,12 @@
     "vak-sms-bot": {
       "files": 2,
       "loc": 355,
-      "bytes": 13807
+      "bytes": 13478
     },
     "virtual-number-shop": {
       "files": 72,
-      "loc": 9845,
-      "bytes": 1855343
+      "loc": 9844,
+      "bytes": 1851451
     },
     "voicecall-userbot": {
       "files": 15,
@@ -919,7 +959,12 @@
     "web-services-directory": {
       "files": 5,
       "loc": 1327,
-      "bytes": 210810
+      "bytes": 209354
+    },
+    "what-i-own-bot": {
+      "files": 7,
+      "loc": 242,
+      "bytes": 25416
     },
     "wheel-of-actions": {
       "files": 3,
@@ -959,7 +1004,7 @@
     "xshare2bot": {
       "files": 32,
       "loc": 913,
-      "bytes": 141156
+      "bytes": 146308
     },
     "youtube-downloader-bot": {
       "files": 3,
