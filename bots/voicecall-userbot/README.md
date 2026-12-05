@@ -1,21 +1,4 @@
-# 🎙 VoiceChat Userbot Panel — پنل یوزربات ویس‌چت تلگرام
-
-> 📬 **Telegram:** [@Abolfazl_rwm](https://t.me/Abolfazl_rwm)
-
-A Telethon **userbot + bot panel** that joins Telegram Voice Chats and streams media
-into them: connect by public/private invite links (up to 20 per batch), auto-enter
-any **already-active** Voice Chat, play local audio files, search & play YouTube via
-`yt-dlp`, stream video up to 1080p, per-group persistent playlists, live radio/TV
-links, group subscription management, and a button-based admin panel with banner
-photos and QR login.
-
-یوزربات + پنل رباتی مبتنی بر Telethon برای ورود به ویس‌چت و پخش صدا/ویدئو — اتصال با
-لینک عمومی/خصوصی (تا ۲۰ لینک در هر نوبت)، ورود خودکار به ویس فعال، پخش فایل/یوتیوب/رادیو،
-پلی‌لیست دائمی هر گروه، مدیریت اشتراک و پنل دکمه‌ای با بنر و ورود QR.
-
-![demo](docs/preview.png)
-
----
+# پنل یوزربات Voice Chat تلگرام
 
 این پروژه شامل دو بخش است:
 
@@ -228,10 +211,3 @@ SCAN_INTERVAL=20
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-
-## 🔒 ذکر منبع
-
-> 📬 **Telegram:** [@Abolfazl_rwm](https://t.me/Abolfazl_rwm)
-
-استفاده، ویرایش و بازنشر این سورس **فقط با ذکر منبع** مجاز است — حذف یا تغییر این اعتبار مجاز نیست.
