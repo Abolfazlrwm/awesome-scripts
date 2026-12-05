@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# runtime artifacts
+proxies_live.txt
+numberland_hits.txt
+hits.txt
+combo.txt
+proxies.txt
+
+# editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
