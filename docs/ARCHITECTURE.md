@@ -35,7 +35,7 @@ flowchart TD
     CJS --> SITE
     CJS --> CMP
     CJS --> SCH
-    SRC["bots/ · web/ · desktop/\n1,260+ source files"] --> GCI
+    SRC["bots/ · web/ · desktop/\n2,430+ indexed source files"] --> GCI
     GCI --> IDX
     IDX --> SCH
     TAGS["git tags v*"] --> GSH
@@ -69,7 +69,7 @@ The gallery (`index.html`), matrix (`compare.html`), code search (`search.html`)
 ## CI gates
 
 - **Validate** — catalog freshness, sitemap freshness, secrets/folder quality, pipeline pytest suite (`tools/tests/`, offline and deterministic).
-- **Lint** — syntax-compile every Python / JavaScript / PHP / C# / C / C++ / Java / Lua source in the collection.
+- **Lint** — compile-check Python sources, syntax-check JavaScript with Node.js, and lint PHP sources (excluding vendored dependencies). The current workflow does not syntax-check the collection's C#, C/C++, Java or Lua projects.
 - **Link Check** — probes every live-demo URL weekly; the summary is informational (external demos flake), not a hard gate.
 - **CodeQL** — weekly static analysis of the Python and JavaScript tooling.
 - **Release** — re-runs the validation gates, builds notes from git log + catalog stats, packs `bots/ web/ desktop/ README.md LICENSE` into ZIPs, emits `SHA256SUMS.txt`, publishes the GitHub Release.
