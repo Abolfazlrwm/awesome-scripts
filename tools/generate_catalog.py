@@ -110,6 +110,9 @@ NAME_OVERRIDES = {
     "fake-avatar-fetcher": "Fake Avatar Fetcher",
     "telegram-post-worker": "Telegram Post Worker (CF Worker)",
     "madeline-tabchi-php": "Madeline Tabchi PHP",
+    "darkself-bot": "DarkSelf Bot",
+    "numberland-checker": "NumberLand Checker",
+    "parsi-editor-bot": "Parsi Editor Bot",
 }
 ACRONYMS = {"ai", "3d", "qr", "id", "vip", "rss", "gui", "vpn", "url", "php", "v2ray"}
 
