@@ -3,7 +3,7 @@
 define('BOT_TOKEN', 'توکن ربات اینجا قرار بده');
 define('BOT_USERNAME', 'یوزرنیم بدون@');
 define('WEBAPP_URL', 'ادرس فایل مینی اپ همان game.php');
-define('ADMIN_ID', ایدی عددی ادمین);
+define('ADMIN_ID', 0); // ← شناسه عددی ادمین را اینجا بگذارید
 define('LOG_CHANNEL_ID', 'کانال سفارشات');
 
 define('MIN_BET_POINTS', 1);
