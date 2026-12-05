@@ -2,21 +2,21 @@
   "repo": "Abolfazlrwm/awesome-scripts",
   "repo_url": "https://github.com/Abolfazlrwm/awesome-scripts",
   "site_url": "https://abolfazlrwm.github.io/awesome-scripts/",
-  "generated_at": "2026-11-23T12:59:36+03:30",
-  "count": 192,
+  "generated_at": "2026-12-05T11:03:55+03:30",
+  "count": 201,
   "stats": {
     "categories": {
-      "web-tool": 49,
-      "telegram-bot": 136,
-      "desktop-tool": 7
+      "web-tool": 51,
+      "telegram-bot": 142,
+      "desktop-tool": 8
     },
     "languages": {
-      "HTML/CSS/JS": 39,
-      "Python": 77,
-      "PHP": 58,
+      "HTML/CSS/JS": 41,
+      "Python": 82,
+      "PHP": 59,
       "Lua": 1,
       "C": 1,
-      "JavaScript": 5,
+      "JavaScript": 6,
       "PowerShell": 1,
       "Node.js": 5,
       "HTML/CSS": 2,
@@ -769,6 +769,18 @@
       "preview": "web/game-of-life-web/docs/preview.png"
     },
     {
+      "slug": "gfw-music-bot",
+      "path": "bots/gfw-music-bot",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "Gfw Music Bot",
+      "description_en": "Music bot on Aiogram 3 — search/stream/download via GFw Music API, DB cache, throttling middleware, Docker, own test suite",
+      "demo": null,
+      "name_fa": "موزیک GFw",
+      "description_fa": "ربات موزیک با Aiogram 3 — جستجو، استریم و دانلود از GFw Music API، کش دیتابیس، محدودیت نرخ، داکر و تست اختصاصی",
+      "preview": null
+    },
+    {
       "slug": "giftix-premium-shop-bot",
       "path": "bots/giftix-premium-shop-bot",
       "category": "telegram-bot",
@@ -839,6 +851,18 @@
       "name_fa": "هاپ‌داگ (ربات اقتصادی گروهی)",
       "description_fa": "بازی اقتصادی کامل با سگ، ماهیگیری، کارخانه، شهرداری و رهبری ملی",
       "preview": "bots/happydog-economy-bot/docs/preview.png"
+    },
+    {
+      "slug": "her-self-builder",
+      "path": "bots/her-self-builder",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "Her Self Builder",
+      "description_en": "Selfbot builder bot — spawns in-process pyrogram selfbots, AES-256-GCM session encryption, diamond economy, admin panel",
+      "demo": null,
+      "name_fa": "سازنده‌ی سلف",
+      "description_fa": "ربات سازنده‌ی سلف — ساخت سلف‌های pyrogram درون‌پروسه‌ای، رمزنگاری سشن با AES-256-GCM، اقتصاد الماس، پنل ادمین",
+      "preview": null
     },
     {
       "slug": "hideme-chat-bot",
@@ -1237,6 +1261,18 @@
       "preview": "web/noise-art-web/docs/preview.png"
     },
     {
+      "slug": "nullx-scanner",
+      "path": "desktop/nullx-scanner",
+      "category": "desktop-tool",
+      "language": "Python",
+      "name_en": "Nullx Scanner",
+      "description_en": "NullX v5 recon & vulnerability-detection CLI — ~70 detection checks, scope-enforced, rate-limited, stdlib-only, HTML/CSV reports; authorized targets only",
+      "demo": null,
+      "name_fa": "NullX",
+      "description_fa": "ابزار خط‌فرمانی ریکان و شناسایی آسیب‌پذیری NullX v5 — حدود ۷۰ چک تشخیصی، محدود به اسکوپ، محدودیت نرخ، کتابخانه‌ی استاندارد؛ فقط روی اهداف مجاز",
+      "preview": null
+    },
+    {
       "slug": "parsi-ai-chat-bot",
       "path": "bots/parsi-ai-chat-bot",
       "category": "telegram-bot",
@@ -1283,6 +1319,18 @@
       "name_fa": "چت عمومی کانال",
       "description_fa": "پیام اعضا مستقیم در کانال فوروارد می‌شود؛ سشن چت، جوین اجباری و پنل مالک",
       "preview": "bots/perfect-ai-chat-bot/docs/preview.png"
+    },
+    {
+      "slug": "persian-gpt-ui",
+      "path": "web/persian-gpt-ui",
+      "category": "web-tool",
+      "language": "HTML/CSS/JS",
+      "name_en": "Persian Gpt Ui",
+      "description_en": "Persian ChatGPT-style chat UI — bring-your-own OpenAI-compatible key, conversation history, Markdown, RTL",
+      "demo": "https://abolfazlrwm.github.io/awesome-scripts/web/persian-gpt-ui/",
+      "name_fa": "جی‌پی‌تی فارسی",
+      "description_fa": "رابط چت فارسی به سبک ChatGPT — کلید API سازگار با OpenAI خودتان، تاریخچه‌ی گفتگو، Markdown، RTL",
+      "preview": null
     },
     {
       "slug": "php-bot-maker",
@@ -1657,6 +1705,42 @@
       "preview": null
     },
     {
+      "slug": "shomal-vip-landing",
+      "path": "web/shomal-vip-landing",
+      "category": "web-tool",
+      "language": "HTML/CSS/JS",
+      "name_en": "Shomal VIP Landing",
+      "description_en": "Persian VPN-config shop landing — plans & pricing, discounts, support section, single-file RTL",
+      "demo": "https://abolfazlrwm.github.io/awesome-scripts/web/shomal-vip-landing/",
+      "name_fa": "شمال وی‌آی‌پی",
+      "description_fa": "لندینگ فروش کانفیگ و اشتراک وی‌پی‌ان — پلن‌ها و قیمت، تخفیف، بخش پشتیبانی؛ تک‌فایل و RTL",
+      "preview": null
+    },
+    {
+      "slug": "siko-reaction-worker",
+      "path": "bots/siko-reaction-worker",
+      "category": "telegram-bot",
+      "language": "JavaScript",
+      "name_en": "Siko Reaction Worker",
+      "description_en": "Cloudflare Worker reaction engine — emoji presets & strategies on channel posts via Bot API, embedded help page",
+      "demo": null,
+      "name_fa": "ری‌اکشن Siko",
+      "description_fa": "سرویس ری‌اکشن روی Cloudflare Worker — پیش‌ست‌های ایموجی و استراتژی‌ها روی پست‌های کانال با Bot API، صفحه‌ی راهنما",
+      "preview": null
+    },
+    {
+      "slug": "siko-userbot",
+      "path": "bots/siko-userbot",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "Siko Userbot",
+      "description_en": "Modular kurigram userbot framework — ext/ plugin system (AI assistant, store, panel, secretary, guards), documented env config, MIT",
+      "demo": null,
+      "name_fa": "سلف Siko",
+      "description_fa": "فریم‌ورک ماژولار سلف‌باز kurigram — سیستم پلاگین ext/ (دستیار AI، فروشگاه، پنل، منشی، گارد)، پیکربندی env مستند، مجوز MIT",
+      "preview": null
+    },
+    {
       "slug": "slow-bet-bot",
       "path": "bots/slow-bet-bot",
       "category": "telegram-bot",
@@ -1786,6 +1870,18 @@
       "demo": null,
       "name_fa": "واریز استیکینگ",
       "description_fa": "جریان واریز و شمارش معکوس چالش هفتگی — آدرس کیف‌پول و وضعیت گام‌به‌گام کاربر",
+      "preview": null
+    },
+    {
+      "slug": "stars-game-miniapp",
+      "path": "bots/stars-game-miniapp",
+      "category": "telegram-bot",
+      "language": "PHP",
+      "name_en": "Stars Game Miniapp",
+      "description_en": "Telegram Stars game WebApp — 5×5 tic-tac-toe, multiplayer Arena & Crash, dice/rock games, referral commission, admin panel",
+      "demo": null,
+      "name_fa": "بازی استارز",
+      "description_fa": "مینی‌اپ بازی با استارز تلگرام — دوز ۵×۵، آرنا و انفجار چندنفره، تاس و سنگ، کمیسیون معرفی، پنل ادمین",
       "preview": null
     },
     {
@@ -2230,6 +2326,18 @@
       "demo": null,
       "name_fa": "دایرکتوری وب‌سرویس",
       "description_fa": "سایت مرجع وب‌سرویس‌ها با پنل مدیریت و آمار بازدید",
+      "preview": null
+    },
+    {
+      "slug": "what-i-own-bot",
+      "path": "bots/what-i-own-bot",
+      "category": "telegram-bot",
+      "language": "Python",
+      "name_en": "What I Own Bot",
+      "description_en": "Replica of @WhatIOwnBot — native request-chat buttons list the channels & groups you own or administer; zero database",
+      "demo": null,
+      "name_fa": "مالکیت من",
+      "description_fa": "باز‌سازی @WhatIOwnBot — دکمه‌های request-chat بومی، فهرست کانال و گروه‌هایی که مالک یا ادمین‌شان هستید؛ بدون دیتابیس",
       "preview": null
     },
     {
