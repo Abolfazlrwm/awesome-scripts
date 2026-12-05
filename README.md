@@ -74,7 +74,7 @@ Six of the flagship web tools — every thumbnail is clickable: **▶ opens the 
 
 ## ✨ About
 
-Every project here is a **complete, runnable application** — not a snippet. Projects are grouped by type — [`bots/`](./bots) (136 Telegram bots), [`web/`](./web) (49 browser tools) and [`desktop/`](./desktop) (7 utilities) — open any folder, follow its README, and you have a working bot, tool or site in minutes. The collection spans **12 languages** (Python, JavaScript, Node.js, PHP, C#, Java, C++, PowerShell, Lua, HTML/CSS/JS) and everything is released under MIT.
+Every project here is a **complete, runnable application** — not a snippet. Projects are grouped by type — [`bots/`](./bots) (149 Telegram bots), [`web/`](./web) (51 browser tools) and [`desktop/`](./desktop) (8 utilities) — open any folder, follow its README, and you have a working bot, tool or site in minutes. The collection spans **12 languages** (Python, JavaScript, Node.js, PHP, C#, Java, C++, PowerShell, Lua, HTML/CSS/JS) and everything is released under MIT.
 
 > 🧭 Prefer browsing? Open the **[interactive catalog](https://abolfazlrwm.github.io/awesome-scripts/)** — live search, category/language filters, dark mode and full Persian (RTL) mode. Stable versions are published under [Releases](https://github.com/Abolfazlrwm/awesome-scripts/releases).
 
@@ -82,7 +82,7 @@ Every project here is a **complete, runnable application** — not a snippet. Pr
 
 ```text
 awesome-scripts/
-├── bots/        # 136 Telegram bots (Python · PHP · Node.js · Lua)
+├── bots/        # 149 Telegram bots (Python · PHP · Node.js · Lua)
 ├── web/         # 49 browser tools — offline single-file HTML apps
 ├── desktop/     # 7 desktop utilities
 ├── index.html   # interactive live gallery (GitHub Pages)

@@ -7,7 +7,7 @@ import os , asyncio , random
 from pyrogram.raw import functions , types
 
 api_id = 0
-api_hash='REDACTED_ROTATE_API_HASH' 
+api_hash ='REDACTED_ROTATE_API_HASH' 
 token = 'PUT-YOUR-BOT-TOKEN'
 app = Client('CRL' ,bot_token= token, api_id = api_id , api_hash = api_hash)
 if not os.path.isdir('files') : os.mkdir('files')
