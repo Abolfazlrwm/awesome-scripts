@@ -8,6 +8,22 @@ All notable releases of this repository. Every entry matches a published [GitHub
 
 ---
 
+## [v1.32.0] — 2026-12-05 — 🆕 Seven New Projects — bots ×7 · updates ×2
+
+- **parsi-editor-bot** (Python) — image/PDF editor bot on PTB: watermark, resize/crop, 30+ PIL filters, banner maker, PDF convert/merge, SQLite state, optional OpenCV
+- **temp-mail-bot** (Python) — disposable-email bot on pyTeleBot: upstream mail API, inline inbox panel, retry-backed HTTP sessions, forced channel lock
+- **neon-assistant-selfbot** (Python) — hybrid Telethon (account) + PTB (panel) assistant: AI replies, translation, TTS, QR, news/prices, PV cleanup, neon inline UI; heavy extras are optional imports
+- **darkself-bot** (Python) — single-file ~800KB Pyrogram selfbot: anti-delete, g4f AI assistant, yt-dlp downloads, Persian text shaping, system stats
+- **siko-crypto-worker** (JavaScript) — serverless Cloudflare Worker crypto bot: live coin prices & portfolio on D1, full Persian deploy guide (by @Siko_TMT)
+- **numberland-checker** (Python) — NumberLand.ir account checker: proxy support, rate-limit recovery, live captures (by professorzal — archived as-is with its own LICENSE and authorship notice)
+- **faoxima-panel-bot** (PHP) — Mirza-refactored VPN shop bot: Marzban/Marzneshin/x-ui/Hiddify/IBSng/WGDashboard integrations, auto subscription links, web admin panel, ZarinPal payments; ships composer vendor/ (1,142 files)
+- **Updates** — emoji-forge-bot → v10.0.0 "Emoji Forge AI": importer guard, TGS validation hardening (final-tr, group-color signature, vertex caps), resilient publishing — the repo's own logo rebrand (`abolfazl_logo_shapes.json`) is preserved. voicecall-userbot: bootstrap/launcher/main/media_features/install refresh
+- **Hygiene** — neon-assistant-selfbot shipped two broken empty assignments (`API_ID = `, `ADMIN_ID = `); replaced with documented numeric placeholders before integration — collection stays **208/208 secrets-clean**
+- **Rejected on purpose** — a multi-account synchronized spam/raid tool (leader+worker sessions, unthrottled infinite send loop, attack/kill lists) — harassment tooling, out of scope for this collection
+- **Counters & assets** — every "201" prose counter, meta description and banner moved to **208** (149 bots · 51 web · 8 desktop · 12 languages); banner.svg/og-banner.svg + PNGs re-rendered; code index now spans 2,430 files / 725,882 lines; sw bumped to as-v1.32.0
+
+هفت پروژه‌ی تازه (پنج پایتونی، یک جاوااسکریپت و یک PHP) و دو به‌روزرسانی (Emoji Forge AI نسخه‌ی ۱۰ و تازه‌سازی یوزربات ویس‌چت). یک ابزار اسپم/ریج چنداکانته هم عمداً رد شد؛ مجموعه ۲۰۸/۲۰۸ بدون سکرت ماند و همه‌ی شمارنده‌ها و بنرها به ۲۰۸ به‌روز شدند.
+
 ## [v1.31.0] — 2026-12-05 — 🆕 Nine New Projects — bots ×6 · web ×2 · desktop ×1
 
 - **what-i-own-bot** (Python) — clean from-scratch replica of @WhatIOwnBot: the bot's four request-chat buttons (channel/group × admin/owner) make the user's own client filter their chats; zero database, ships a smoke test
