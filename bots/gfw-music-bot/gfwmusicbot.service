@@ -1,0 +1,24 @@
+[Unit]
+Description=GFw Music Telegram Bot Daemon
+Documentation=https://t.me/GFwMusicBot
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/GFwMusicBot
+ExecStart=/opt/GFwMusicBot/venv/bin/python main.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=gfwmusicbot
+
+# Resource limits & process management
+LimitNOFILE=65536
+KillMode=process
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,47 @@
+# Git
+.git
+.gitignore
+
+# Environment & Sensitive
+.env
+
+# Database & storage
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/temp/*
+!data/temp/.gitkeep
+
+# Python cache & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+env/
+ENV/
+
+# Tests & IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+*.swp
+*.swo

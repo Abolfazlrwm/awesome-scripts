@@ -1,0 +1,16 @@
+services:
+  gfwmusicbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gfw_music_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
