@@ -2,7 +2,7 @@
    App shell precache + stale-while-revalidate for same-origin GETs;
    network-first for navigations with cached-shell fallback (offline OK).
    Bump VERSION on every release that changes shell files. */
-var VERSION = "as-v1.30.0";
+var VERSION = "as-v1.31.0";
 var SHELL = [
   "./", "./compare.html", "./search.html", "./stats.html", "./manifest.json",
   "./data/catalog.js", "./data/stats.js",
