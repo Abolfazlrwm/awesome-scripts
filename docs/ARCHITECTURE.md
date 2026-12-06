@@ -20,7 +20,7 @@ flowchart TD
 
     CJ["data/catalog.json\n(CI + tools)"]
     CJS["data/catalog.js\n(window.AWESOME_CATALOG)"]
-    IDX["data/code-index.json.gz\n(~5.3 MB, prebuilt)"]
+    IDX["data/code-index.json.gz\n(~7.6 MB with texts, reproducible)"]
     HIS["data/stats-history.js"]
 
     SITE["index.html\ninteractive gallery / PWA"]
@@ -35,7 +35,7 @@ flowchart TD
     CJS --> SITE
     CJS --> CMP
     CJS --> SCH
-    SRC["bots/ · web/ · desktop/\n2,430+ indexed source files"] --> GCI
+    SRC["bots/ · web/ · desktop/\n1,626 first-party source files\n(git-shippable only, vendor/ excluded)"] --> GCI
     GCI --> IDX
     IDX --> SCH
     TAGS["git tags v*"] --> GSH
