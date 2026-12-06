@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -206,6 +207,36 @@ def _is_commented_out(source: str, offset: int, block_spans: list[tuple[int, int
     return index >= 0 and block_spans[index][0] <= offset < block_spans[index][1]
 
 
+def _is_file_exact_case(path: Path, stop: Path) -> bool:
+    """``path.is_file()`` with Linux semantics on every OS.
+
+    Windows and macOS resolve ``config.php`` to ``Config.php``; the Linux
+    hosts these bots are deployed on do not. Every path component below
+    ``stop`` must match a directory entry exactly. Paths are normalised with
+    ``os.path.normpath`` — NOT ``Path.resolve()``, which on Windows rewrites
+    components to their on-disk case and would hide the very mismatch we test.
+    """
+    if not path.is_file():
+        return False
+    target = os.path.normpath(os.path.abspath(path))
+    root = os.path.normpath(os.path.abspath(stop))
+    try:
+        relative = os.path.relpath(target, root)
+    except ValueError:
+        return True  # different drive: cannot judge, accept
+    if relative.startswith(os.pardir):
+        return True  # outside the project: cannot judge, accept
+    current = root
+    for part in relative.split(os.sep):
+        try:
+            if part not in os.listdir(current):
+                return False
+        except OSError:
+            return False
+        current = os.path.join(current, part)
+    return True
+
+
 def unresolved_php_includes(folder: Path, php_file: Path) -> list[str]:
     """Literal include targets of ``php_file`` that do not exist in ``folder``.
 
@@ -240,7 +271,7 @@ def unresolved_php_includes(folder: Path, php_file: Path) -> list[str]:
                 if directory == folder or folder not in directory.parents:
                     break
                 directory = directory.parent
-        if not any(candidate.is_file() for candidate in candidates):
+        if not any(_is_file_exact_case(candidate, folder) for candidate in candidates):
             missing.append(target)
     return missing
 
@@ -263,8 +294,8 @@ def check_php_includes(folder: Path) -> list[str]:
                 continue
             rel = path.relative_to(folder).as_posix()
             problems.append(
-                f"{rel} includes '{target}', which is not in the repository "
-                "(committed? ignored by .gitignore? or document it as an external dependency)"
+                f"{rel} includes '{target}', which is not in the repository with that exact name "
+                "(case mismatch? not committed? ignored by .gitignore? or document it as external)"
             )
     return problems
 

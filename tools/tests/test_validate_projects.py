@@ -229,6 +229,18 @@ def test_present_php_includes_pass(tmp_path):
     assert val.check_project(folder) == []
 
 
+def test_php_include_case_mismatch_is_reported_on_every_os(tmp_path):
+    # Regression: pirce-currency-bot/table.php included "config.php" while the
+    # file is "Config.php" — fine on Windows/macOS, fatal on Linux hosting.
+    folder = _php_folder(tmp_path)
+    (folder / "Config.php").write_text("<?php\n", encoding="utf-8")
+    (folder / "table.php").write_text('<?php\ninclude("config.php");\n', encoding="utf-8")
+    (folder / "index.php").write_text('<?php\ninclude("Config.php");\n', encoding="utf-8")
+    problems = val.check_project(folder)
+    assert any("table.php includes 'config.php'" in p for p in problems)
+    assert not any("index.php includes" in p for p in problems)
+
+
 def test_vendored_php_is_not_include_checked(tmp_path):
     folder = _php_folder(tmp_path)
     (folder / "vendor" / "pkg").mkdir(parents=True)
