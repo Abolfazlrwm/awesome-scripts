@@ -5,7 +5,8 @@ Everything you need to work on the repository itself (tooling, site, CI) or to a
 ## Prerequisites
 
 - **Python 3.11+** — the tooling is stdlib-only; `pytest` is the only dev dependency
-- **Node.js 20** (optional) — `node --check sw.js` for service-worker syntax
+- **Node.js 20+** (recommended) — the site tests in `tools/tests/test_site_pages.py` execute the pages' inline JavaScript with Node; they are skipped, not failed, when Node is missing
+- **git** — the tooling lists files with `git ls-files`, so ignored files (local `.env`, runtime data) are never validated, indexed or published
 - No build step, no framework — the site is plain HTML/CSS/JS
 
 ```bash
@@ -25,7 +26,9 @@ python -m pytest tools/tests -q        # must pass before you start
 ```bash
 python tools/generate_catalog.py          # rebuild data/catalog.{json,js}
 python tools/generate_sitemap.py          # only if the project ships index.html
-python tools/generate_catalog.py --check
+python tools/generate_stats.py            # per-project size stats (compare.html)
+python tools/generate_code_index.py       # code-search payloads (search.html)
+python tools/validate_projects.py --project my-new-bot   # fast single-folder check
 python tools/validate_projects.py
 python -m pytest tools/tests -q
 ```
@@ -44,18 +47,28 @@ python -m pytest tools/tests -q
 | Changed… | Run |
 | --- | --- |
 | README project tables | `generate_catalog.py` (+ `generate_sitemap.py` if `index.html` pages changed) |
-| Any project source file | `generate_code_index.py` |
+| Any project file | `generate_stats.py` **and** `generate_code_index.py` (both are CI-gated) |
 | New release tag | `generate_stats_history.py` |
 | Banner design | `scripts/banner_svg.py` (renders `assets/banner.svg` + PNGs) |
 
-CI runs `--check` modes for the catalog and the sitemap — regenerate **before** you commit, or the Validate job will fail.
+CI runs `--check` modes for the catalog, sitemap, stats and code index — regenerate **before** you commit, or the Validate job will fail. All four generators are deterministic: the same files produce the same bytes on Windows and Linux (text is measured with LF line endings, gzip headers carry no timestamp).
 
 ## Release checklist (maintainer)
 
-1. `python tools/generate_catalog.py --check && python tools/generate_sitemap.py --check`
+1. `python tools/generate_catalog.py --check && python tools/generate_sitemap.py --check && python tools/generate_stats.py --check && python tools/generate_code_index.py --check`
 2. `python tools/validate_projects.py && python -m pytest tools/tests -q`
 3. Add the `CHANGELOG.md` entry (EN bullets + FA summary) matching the version
 4. Tag `vX.Y.Z` and push — the Release workflow validates again, packs the ZIP, emits `SHA256SUMS.txt` and publishes
+
+## What the validator enforces
+
+`tools/validate_projects.py` is the quality and security gate for every folder:
+
+- **README** with a top-level heading and at least 200 characters of setup guidance.
+- **Runnable code** or a web entry point.
+- **PHP includes resolve**: every literal `require`/`include` target must exist in the project with the *exact* case (Linux semantics on every OS). Composer's `vendor/autoload.php` and MadelineProto's `madeline.php` are accepted as install-time files; anything else installed separately is listed with a written justification in `DOCUMENTED_EXTERNAL_INCLUDES` and documented in the project README.
+- **No secrets** in any non-binary file (no extension allowlist, no size cap below 20 MB; third-party `vendor/` trees excluded): Telegram bot tokens and API hashes, GitHub classic and fine-grained tokens, AWS, Google, Slack, Stripe-live and OpenAI-style keys, private key blocks and long credential literals. Evidence is always redacted in logs.
+- **README ↔ catalog consistency**: headline count, language count, `2 × N` table rows, and per-category heading = rows = catalog count.
 
 ## Conventions
 
