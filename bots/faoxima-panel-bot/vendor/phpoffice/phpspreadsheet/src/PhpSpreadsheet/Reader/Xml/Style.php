@@ -9,14 +9,22 @@ class Style
 {
     /**
      * Formats.
+     *
+     * @var mixed[]
      */
     protected array $styles = [];
 
-    public function parseStyles(SimpleXMLElement $xml, array $namespaces): array
+    /**
+     * @param string[] $namespaces
+     * @param string[] $numberFormatMappings
+     *
+     * @return mixed[]
+     */
+    public function parseStyles(SimpleXMLElement $xml, array $namespaces, array $numberFormatMappings = Style\NumberFormat::FORMAT_MAPPINGS): array
     {
         $children = $xml->children('urn:schemas-microsoft-com:office:spreadsheet');
         $stylesXml = $children->Styles[0];
-        if (!isset($stylesXml) || !is_iterable($stylesXml)) {
+        if (!isset($stylesXml)) {
             return [];
         }
 
@@ -27,6 +35,7 @@ class Style
         $numberFormatStyleParser = new Style\NumberFormat();
 
         foreach ($stylesXml as $style) {
+            /** @var SimpleXMLElement $style */
             $style_ss = self::getAttributes($style, $namespaces['ss']);
             $styleID = (string) $style_ss['ID'];
             $this->styles[$styleID] = $this->styles['Default'] ?? [];
@@ -62,13 +71,13 @@ class Style
                         break;
                     case 'NumberFormat':
                         if ($styleAttributes) {
-                            $numberFormat = $numberFormatStyleParser->parseStyle($styleAttributes);
+                            $numberFormat = $numberFormatStyleParser->parseStyle($styleAttributes, $numberFormatMappings);
                         }
 
                         break;
                     case 'Protection':
                         $locked = $hidden = null;
-                        $styleAttributesP = $styleData->attributes($namespaces['x']);
+                        $styleAttributesP = array_key_exists('x', $namespaces) ? $styleData->attributes($namespaces['x']) : [];
                         if (isset($styleAttributes['Protected'])) {
                             $locked = ((bool) (string) $styleAttributes['Protected']) ? Protection::PROTECTION_PROTECTED : Protection::PROTECTION_UNPROTECTED;
                         }

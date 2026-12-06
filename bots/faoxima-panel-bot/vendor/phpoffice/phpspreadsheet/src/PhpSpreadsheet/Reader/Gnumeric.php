@@ -2,6 +2,7 @@
 
 namespace PhpOffice\PhpSpreadsheet\Reader;
 
+use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\DefinedName;
@@ -38,6 +39,8 @@ class Gnumeric extends BaseReader
 
     /**
      * Shared Expressions.
+     *
+     * @var array<array{column: int, row: int, formula:string}>
      */
     private array $expressions = [];
 
@@ -48,7 +51,14 @@ class Gnumeric extends BaseReader
 
     private ReferenceHelper $referenceHelper;
 
-    public static array $mappings = [
+    /**
+     * @deprecated 5.10.0 No longer used, replaced by const which is not user-accessible.
+     *
+     * @var array{'dataType': string[]}
+     */
+    public static array $mappings = self::MAPPINGS;
+
+    private const MAPPINGS = [
         'dataType' => [
             '10' => DataType::TYPE_NULL,
             '20' => DataType::TYPE_BOOL,
@@ -96,6 +106,8 @@ class Gnumeric extends BaseReader
 
     /**
      * Reads names of the worksheets from a file, without parsing the whole file to a Spreadsheet object.
+     *
+     * @return string[]
      */
     public function listWorksheetNames(string $filename): array
     {
@@ -125,6 +137,8 @@ class Gnumeric extends BaseReader
 
     /**
      * Return worksheet info (Name, Last Column Letter, Last Column Index, Total Rows, Total Columns).
+     *
+     * @return array<int, array{worksheetName: string, lastColumnLetter: string, lastColumnIndex: int, totalRows: int, totalColumns: int, sheetState: string}>
      */
     public function listWorksheetInfo(string $filename): array
     {
@@ -143,7 +157,7 @@ class Gnumeric extends BaseReader
             if (self::matchXml($xml, 'Sheet')) {
                 $tmpInfo = [
                     'worksheetName' => '',
-                    'lastColumnLetter' => 'A',
+                    'lastColumnLetter' => 'A', //* @phpstan-ignore array.offsetOverwritten (preserve array order)
                     'lastColumnIndex' => 0,
                     'totalRows' => 0,
                     'totalColumns' => 0,
@@ -169,7 +183,7 @@ class Gnumeric extends BaseReader
                         break;
                     }
                 }
-                $tmpInfo['lastColumnLetter'] = Coordinate::stringFromColumnIndex($tmpInfo['lastColumnIndex'] + 1);
+                $tmpInfo['lastColumnLetter'] = Coordinate::stringFromColumnIndex($tmpInfo['lastColumnIndex'] + 1, true);
                 $worksheetInfo[] = $tmpInfo;
             }
         }
@@ -185,7 +199,7 @@ class Gnumeric extends BaseReader
             if (str_starts_with($contents, "\x1f\x8b")) {
                 // Check if gzlib functions are available
                 if (function_exists('gzdecode')) {
-                    $contents = @gzdecode($contents);
+                    $contents = @gzdecode($contents, $this->maxLength);
                     if ($contents !== false) {
                         $data = $contents;
                     }
@@ -201,15 +215,20 @@ class Gnumeric extends BaseReader
         return $data;
     }
 
+    /**
+     * @return mixed[]
+     *
+     * @internal
+     */
     public static function gnumericMappings(): array
     {
-        return array_merge(self::$mappings, Styles::$mappings);
+        return array_merge(self::MAPPINGS, Styles::MAPPINGS);
     }
 
     private function processComments(SimpleXMLElement $sheet): void
     {
         if ((!$this->readDataOnly) && (isset($sheet->Objects))) {
-            foreach ($sheet->Objects->children(self::NAMESPACE_GNM) as $key => $comment) {
+            foreach ($sheet->Objects->children(self::NAMESPACE_GNM) as $comment) {
                 $commentAttributes = $comment->attributes();
                 //    Only comment objects are handled at the moment
                 if ($commentAttributes && $commentAttributes->Text) {
@@ -231,8 +250,7 @@ class Gnumeric extends BaseReader
      */
     protected function loadSpreadsheetFromFile(string $filename): Spreadsheet
     {
-        // Create new Spreadsheet
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = $this->newSpreadsheet();
         $spreadsheet->setValueBinder($this->valueBinder);
         $spreadsheet->removeSheetByIndex(0);
 
@@ -253,8 +271,7 @@ class Gnumeric extends BaseReader
 
         $gFileData = $this->gzfileGetContents($filename);
 
-        /** @var XmlScanner */
-        $securityScanner = $this->securityScanner;
+        $securityScanner = $this->getSecurityScannerOrThrow();
         $xml2 = simplexml_load_string($securityScanner->scan($gFileData));
         $xml = self::testSimpleXml($xml2);
 
@@ -262,6 +279,7 @@ class Gnumeric extends BaseReader
         (new Properties($this->spreadsheet))->readProperties($xml, $gnmXML);
 
         $worksheetID = 0;
+        $sheetCreated = false;
         foreach ($gnmXML->Sheets->Sheet as $sheetOrNull) {
             $sheet = self::testSimpleXml($sheetOrNull);
             $worksheetName = (string) $sheet->Name;
@@ -273,6 +291,7 @@ class Gnumeric extends BaseReader
 
             // Create new Worksheet
             $this->spreadsheet->createSheet();
+            $sheetCreated = true;
             $this->spreadsheet->setActiveSheetIndex($worksheetID);
             //    Use false for $updateFormulaCellReferences to prevent adjustment of worksheet references in formula
             //        cells... during the load, all formulae should be correct, and we're simply bringing the worksheet
@@ -302,7 +321,7 @@ class Gnumeric extends BaseReader
                 $column = Coordinate::stringFromColumnIndex($column + 1);
 
                 // Read cell?
-                if (!$this->getReadFilter()->readCell($column, $row, $worksheetName)) {
+                if (!$this->readFilter->readCell($column, $row, $worksheetName)) {
                     continue;
                 }
 
@@ -321,6 +340,9 @@ class Gnumeric extends BaseReader
 
             $this->setSelectedCells($sheet);
             ++$worksheetID;
+        }
+        if ($this->createBlankSheetIfNoneRead && !$sheetCreated) {
+            $this->spreadsheet->createSheet();
         }
 
         $this->processDefinedNames($gnmXML);
@@ -471,11 +493,13 @@ class Gnumeric extends BaseReader
         $rowHeight = (float) $rowAttributes['Unit'];
         $hidden = (isset($rowAttributes['Hidden'])) && ((string) $rowAttributes['Hidden'] == '1');
         $rowCount = (int) ($rowAttributes['Count'] ?? 1);
-        while ($whichRow < $row) {
+        $limit = min($row, AddressRange::MAX_ROW);
+        while ($whichRow < $limit) {
             ++$whichRow;
             $this->setRowHeight($whichRow, $defaultHeight);
         }
-        while (($whichRow < ($row + $rowCount)) && ($whichRow < $maxRow)) {
+        $limit = min($maxRow, AddressRange::MAX_ROW);
+        while (($whichRow < ($row + $rowCount)) && ($whichRow < $limit)) {
             ++$whichRow;
             $this->setRowHeight($whichRow, $rowHeight);
             if ($hidden) {
@@ -558,8 +582,8 @@ class Gnumeric extends BaseReader
             if (((string) $cell) > '') {
                 // Formula
                 $this->expressions[$ExprID] = [
-                    'column' => $cellAttributes->Col,
-                    'row' => $cellAttributes->Row,
+                    'column' => (int) $cellAttributes->Col,
+                    'row' => (int) $cellAttributes->Row,
                     'formula' => (string) $cell,
                 ];
             } else {
@@ -574,11 +598,11 @@ class Gnumeric extends BaseReader
                     $worksheetName
                 );
             }
-            $type = DataType::TYPE_FORMULA;
+            $type = DataType::TYPE_FORMULA; //* @phpstan-ignore assign.redundant (code clarity)
         } elseif ($isArrayFormula === false) {
             $vtype = (string) $ValueType;
-            if (array_key_exists($vtype, self::$mappings['dataType'])) {
-                $type = self::$mappings['dataType'][$vtype];
+            if (array_key_exists($vtype, self::MAPPINGS['dataType'])) {
+                $type = self::MAPPINGS['dataType'][$vtype];
             }
             if ($vtype === '20') { //    Boolean
                 $cell = $cell == 'TRUE';

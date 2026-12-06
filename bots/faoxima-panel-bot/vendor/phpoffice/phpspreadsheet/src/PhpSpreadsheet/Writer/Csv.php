@@ -2,10 +2,12 @@
 
 namespace PhpOffice\PhpSpreadsheet\Writer;
 
+use Composer\Pcre\Preg;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use Stringable;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class Csv extends BaseWriter
 {
@@ -76,6 +78,8 @@ class Csv extends BaseWriter
      * Save PhpSpreadsheet to file.
      *
      * @param resource|string $filename
+     *
+     * @psalm-taint-sink file $filename
      */
     public function save($filename, int $flags = 0): void
     {
@@ -95,7 +99,7 @@ class Csv extends BaseWriter
             $this->setUseBOM(true); //  Enforce UTF-8 BOM Header
             $this->setIncludeSeparatorLine(true); //  Set separator line
             $this->setEnclosure('"'); //  Set enclosure to "
-            $this->setDelimiter(';'); //  Set delimiter to a semi-colon
+            $this->setDelimiter(';'); //  Set delimiter to a semicolon
             $this->setLineEnding("\r\n");
         }
 
@@ -127,13 +131,18 @@ class Csv extends BaseWriter
             }
             if ($this->preferHyperlinkToLabel) {
                 foreach ($cellsArray as $key => $value) {
-                    $url = $sheet->getCell([$key + 1, $row])->getHyperlink()->getUrl();
-                    if ($url !== '') {
-                        $cellsArray[$key] = $url;
+                    // getCell() and getHyperlink() would add an empty cell and an empty hyperlink
+                    $coordinate = Coordinate::stringFromColumnIndex($key + 1) . $row;
+                    if ($sheet->hyperlinkExists($coordinate)) {
+                        $url = $sheet->getHyperlink($coordinate)->getUrl();
+                        if ($url !== '') {
+                            $cellsArray[$key] = $url;
+                        }
                     }
                 }
             }
-            $this->writeLine($this->fileHandle, $cellsArray);
+            /** @var string[] $cellsArray */
+            $this->writeLine($this->fileHandle, $cellsArray, $sheet, $row);
         }
 
         $this->maybeCloseFileHandle();
@@ -250,9 +259,9 @@ class Csv extends BaseWriter
         return $this->outputEncoding;
     }
 
-    public function setOutputEncoding(string $outputEnconding): self
+    public function setOutputEncoding(string $outputEncoding): self
     {
-        $this->outputEncoding = $outputEnconding;
+        $this->outputEncoding = $outputEncoding;
 
         return $this;
     }
@@ -272,26 +281,12 @@ class Csv extends BaseWriter
     }
 
     /**
-     * Convert boolean to TRUE/FALSE; otherwise return element cast to string.
-     *
-     * @param null|bool|float|int|string|Stringable $element element to be converted
-     */
-    private static function elementToString(mixed $element): string
-    {
-        if (is_bool($element)) {
-            return $element ? 'TRUE' : 'FALSE';
-        }
-
-        return (string) $element;
-    }
-
-    /**
      * Write line to CSV file.
      *
      * @param resource $fileHandle PHP filehandle
-     * @param array $values Array containing values in a row
+     * @param string[] $values Array containing values in a row
      */
-    private function writeLine($fileHandle, array $values): void
+    private function writeLine($fileHandle, array $values, Worksheet $sheet, int $row): void
     {
         // No leading delimiter
         $delimiter = '';
@@ -299,9 +294,23 @@ class Csv extends BaseWriter
         // Build the line
         $line = '';
 
-        /** @var null|bool|float|int|string|Stringable $element */
-        foreach ($values as $element) {
-            $element = self::elementToString($element);
+        foreach ($values as $key => $element) {
+            if (Preg::isMatch('/^([+-])?(\d+)[.](\d+)$/D', $element, $matches) && !self::isTextCell($sheet, $key, $row)) {
+                // Excel will "convert" file with pop-up
+                // if there are more than 15 digits precision.
+                $whole = $matches[2];
+                if ($whole !== '0') {
+                    $wholeLen = strlen($whole);
+                    $frac = $matches[3];
+                    $maxFracLen = 15 - $wholeLen;
+                    if ($maxFracLen >= 0 && strlen($frac) > $maxFracLen) {
+                        $result = sprintf("%.{$maxFracLen}F", $element);
+                        if (str_contains($result, '.')) {
+                            $element = Preg::replace('/[.]?0+$/', '', $result); // strip trailing zeros
+                        }
+                    }
+                }
+            }
             // Add delimiter
             $line .= $delimiter;
             $delimiter = $this->delimiter;
@@ -325,9 +334,16 @@ class Csv extends BaseWriter
 
         // Write to file
         if ($this->outputEncoding != '') {
-            $line = mb_convert_encoding($line, $this->outputEncoding);
+            $line = (string) mb_convert_encoding($line, $this->outputEncoding);
         }
         fwrite($fileHandle, $line);
+    }
+
+    private static function isTextCell(Worksheet $sheet, int $key, int $row): bool
+    {
+        $coordinate = Coordinate::stringFromColumnIndex($key + 1) . $row;
+
+        return in_array($sheet->getCellCollection()->get($coordinate)?->getDataType(), [DataType::TYPE_STRING, DataType::TYPE_STRING2, DataType::TYPE_INLINE], true);
     }
 
     /**

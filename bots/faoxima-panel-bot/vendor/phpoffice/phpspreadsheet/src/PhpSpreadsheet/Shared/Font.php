@@ -375,7 +375,7 @@ class Font
             $lineTexts = explode("\n", $cellText);
             $lineWidths = [];
             foreach ($lineTexts as $lineText) {
-                $lineWidths[] = self::calculateColumnWidth($font, $lineText, $rotation = 0, $defaultFont, $filterAdjustment);
+                $lineWidths[] = self::calculateColumnWidth($font, $lineText, 0, $defaultFont, $filterAdjustment);
             }
 
             return max($lineWidths); // width of longest line in cell
@@ -436,6 +436,7 @@ class Font
         }
 
         // Get corners positions
+        /** @var int[] $textBox */
         $lowerLeftCornerX = $textBox[0];
         $lowerRightCornerX = $textBox[2];
         $upperRightCornerX = $textBox[4];
@@ -630,11 +631,13 @@ class Font
      */
     public static function getDefaultColumnWidthByFont(FontStyle $font, bool $returnAsPixels = false): float|int
     {
-        if (isset(self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$font->getSize()])) {
+        $size = $font->getSize();
+        $sizex = ($size !== null && $size == (int) $size) ? ((int) $size) : "$size";
+        if (isset(self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$sizex])) {
             // Exact width can be determined
             $columnWidth = $returnAsPixels
-                ? self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$font->getSize()]['px']
-                    : self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$font->getSize()]['width'];
+                ? self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$sizex]['px']
+                    : self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$sizex]['width'];
         } else {
             // We don't have data for this particular font and size, use approximation by
             // extrapolating from Calibri 11
@@ -664,8 +667,9 @@ class Font
     {
         $name = $font->getName();
         $size = $font->getSize();
-        if (isset(self::DEFAULT_COLUMN_WIDTHS[$name][$size])) {
-            $rowHeight = self::DEFAULT_COLUMN_WIDTHS[$name][$size]['height'];
+        $sizex = ($size !== null && $size == (int) $size) ? ((int) $size) : "$size";
+        if (isset(self::DEFAULT_COLUMN_WIDTHS[$name][$sizex])) {
+            $rowHeight = self::DEFAULT_COLUMN_WIDTHS[$name][$sizex]['height'];
         } elseif ($name === 'Arial' || $name === 'Verdana') {
             $rowHeight = self::DEFAULT_COLUMN_WIDTHS[$name][10]['height'] * $size / 10.0;
         } else {

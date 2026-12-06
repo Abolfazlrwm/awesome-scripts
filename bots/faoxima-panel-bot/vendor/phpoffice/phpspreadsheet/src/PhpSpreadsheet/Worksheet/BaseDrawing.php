@@ -45,6 +45,11 @@ class BaseDrawing implements IComparable
     protected string $description = '';
 
     /**
+     * A decorative drawing adds nothing to the content: assistive technology skips it.
+     */
+    protected bool $decorative = false;
+
+    /**
      * Worksheet.
      */
     protected ?Worksheet $worksheet = null;
@@ -137,6 +142,10 @@ class BaseDrawing implements IComparable
      */
     protected ?int $opacity = null;
 
+    protected bool $inCell = false;
+
+    protected int $index = 0;
+
     /**
      * Create a new BaseDrawing.
      */
@@ -184,6 +193,18 @@ class BaseDrawing implements IComparable
         return $this;
     }
 
+    public function isDecorative(): bool
+    {
+        return $this->decorative;
+    }
+
+    public function setDecorative(bool $decorative): self
+    {
+        $this->decorative = $decorative;
+
+        return $this;
+    }
+
     public function getWorksheet(): ?Worksheet
     {
         return $this->worksheet;
@@ -203,20 +224,30 @@ class BaseDrawing implements IComparable
                 if (!($this instanceof Drawing && $this->getPath() === '')) {
                     $this->worksheet->getCell($this->coordinates);
                 }
-                $this->worksheet->getDrawingCollection()
-                    ->append($this);
+                if ($this->inCell) {
+                    $this->worksheet->getInCellDrawingCollection()
+                        ->append($this);
+                } else {
+                    $this->worksheet->getDrawingCollection()
+                        ->append($this);
+                }
             }
         } else {
             if ($overrideOld) {
                 // Remove drawing from old Worksheet
-                $iterator = $this->worksheet->getDrawingCollection()->getIterator();
+                $collections = [
+                    $this->worksheet->getDrawingCollection(),
+                    $this->worksheet->getInCellDrawingCollection(),
+                ];
 
-                while ($iterator->valid()) {
-                    if ($iterator->current()->getHashCode() === $this->getHashCode()) {
-                        $this->worksheet->getDrawingCollection()->offsetUnset($iterator->key());
-                        $this->worksheet = null;
+                foreach ($collections as $collection) {
+                    foreach ($collection as $key => $drawing) {
+                        if ($drawing->getHashCode() === $this->getHashCode()) {
+                            $collection->offsetUnset($key);
+                            $this->worksheet = null;
 
-                        break;
+                            break 2; // break both loops
+                        }
                     }
                 }
 
@@ -422,7 +453,7 @@ class BaseDrawing implements IComparable
         return md5(
             $this->name
             . $this->description
-            . (($this->worksheet === null) ? '' : (string) $this->worksheet->getHashInt())
+            . (($this->worksheet === null) ? '' : (string) spl_object_id($this->worksheet))
             . $this->coordinates
             . $this->offsetX
             . $this->offsetY
@@ -571,5 +602,29 @@ class BaseDrawing implements IComparable
     public function getOpacity(): ?int
     {
         return $this->opacity;
+    }
+
+    public function setInCell(bool $inCell): self
+    {
+        $this->inCell = $inCell;
+
+        return $this;
+    }
+
+    public function isInCell(): ?bool
+    {
+        return $this->inCell;
+    }
+
+    public function setIndex(int $index): self
+    {
+        $this->index = $index;
+
+        return $this;
+    }
+
+    public function getIndex(): int
+    {
+        return $this->index;
     }
 }

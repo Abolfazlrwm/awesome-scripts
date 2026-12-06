@@ -78,19 +78,24 @@ class BranchPruner
 
     private function initialiseCondition(): void
     {
-        if (isset($this->conditionMap[$this->pendingStoreKey]) && $this->conditionMap[$this->pendingStoreKey]) {
+        if (isset($this->pendingStoreKey, $this->conditionMap[$this->pendingStoreKey]) && $this->conditionMap[$this->pendingStoreKey]) {
             $this->currentCondition = $this->pendingStoreKey;
-            $stackDepth = count($this->storeKeysStack);
-            if ($stackDepth > 1) {
-                // nested if
-                $this->previousStoreKey = $this->storeKeysStack[$stackDepth - 2];
+            // nested if: find the closest enclosing IF whose then/else branch we are in,
+            // skipping any enclosing IF where we are only part of its condition
+            for ($index = count($this->storeKeysStack) - 2; $index >= 0; --$index) {
+                $storeKey = $this->storeKeysStack[$index];
+                if (!empty($this->thenMap[$storeKey]) || !empty($this->elseMap[$storeKey])) {
+                    $this->previousStoreKey = $storeKey;
+
+                    break;
+                }
             }
         }
     }
 
     private function initialiseThen(): void
     {
-        if (isset($this->thenMap[$this->pendingStoreKey]) && $this->thenMap[$this->pendingStoreKey]) {
+        if (isset($this->pendingStoreKey, $this->thenMap[$this->pendingStoreKey]) && $this->thenMap[$this->pendingStoreKey]) {
             $this->currentOnlyIf = $this->pendingStoreKey;
         } elseif (
             isset($this->previousStoreKey, $this->thenMap[$this->previousStoreKey])
@@ -102,7 +107,7 @@ class BranchPruner
 
     private function initialiseElse(): void
     {
-        if (isset($this->elseMap[$this->pendingStoreKey]) && $this->elseMap[$this->pendingStoreKey]) {
+        if (isset($this->pendingStoreKey, $this->elseMap[$this->pendingStoreKey]) && $this->elseMap[$this->pendingStoreKey]) {
             $this->currentOnlyIfNot = $this->pendingStoreKey;
         } elseif (
             isset($this->previousStoreKey, $this->elseMap[$this->previousStoreKey])

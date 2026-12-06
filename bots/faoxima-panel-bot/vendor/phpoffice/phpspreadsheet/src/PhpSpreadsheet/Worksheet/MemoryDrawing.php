@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Worksheet;
 use GdImage;
 use PhpOffice\PhpSpreadsheet\Exception;
 use PhpOffice\PhpSpreadsheet\Shared\File;
+use PhpOffice\PhpSpreadsheet\Shared\Metafile;
 
 class MemoryDrawing extends BaseDrawing
 {
@@ -64,10 +65,7 @@ class MemoryDrawing extends BaseDrawing
 
     public function __destruct()
     {
-        if ($this->imageResource) {
-            @imagedestroy($this->imageResource);
-            $this->imageResource = null;
-        }
+        $this->imageResource = null;
         $this->worksheet = null;
     }
 
@@ -130,9 +128,6 @@ class MemoryDrawing extends BaseDrawing
     public static function fromStream($imageStream): self
     {
         $streamValue = stream_get_contents($imageStream);
-        if ($streamValue === false) {
-            throw new Exception('Unable to read data from stream');
-        }
 
         return self::fromString($streamValue);
     }
@@ -144,12 +139,18 @@ class MemoryDrawing extends BaseDrawing
      */
     public static function fromString(string $imageString): self
     {
-        $gdImage = @imagecreatefromstring($imageString);
-        if ($gdImage === false) {
-            throw new Exception('Value cannot be converted to an image');
-        }
+        if (Metafile::detect($imageString) !== null) {
+            // Windows Metafiles (WMF, EMF, EMF+) are rendered as PNG
+            $gdImage = Metafile::toGdImage($imageString);
+            $mimeType = self::MIMETYPE_PNG;
+        } else {
+            $gdImage = @imagecreatefromstring($imageString);
+            if ($gdImage === false) {
+                throw new Exception('Value cannot be converted to an image');
+            }
 
-        $mimeType = self::identifyMimeType($imageString);
+            $mimeType = self::identifyMimeType($imageString);
+        }
         if (imageistruecolor($gdImage) || imagecolortransparent($gdImage) >= 0) {
             imagesavealpha($gdImage, true);
         }
@@ -182,13 +183,6 @@ class MemoryDrawing extends BaseDrawing
         $temporaryFileName = File::temporaryFilename();
         file_put_contents($temporaryFileName, $imageString);
 
-        $mimeType = self::identifyMimeTypeUsingExif($temporaryFileName);
-        if ($mimeType !== null) {
-            unlink($temporaryFileName);
-
-            return $mimeType;
-        }
-
         $mimeType = self::identifyMimeTypeUsingGd($temporaryFileName);
         if ($mimeType !== null) {
             unlink($temporaryFileName);
@@ -201,21 +195,12 @@ class MemoryDrawing extends BaseDrawing
         return self::MIMETYPE_DEFAULT;
     }
 
-    private static function identifyMimeTypeUsingExif(string $temporaryFileName): ?string
-    {
-        if (function_exists('exif_imagetype')) {
-            $imageType = @exif_imagetype($temporaryFileName);
-            $mimeType = ($imageType) ? image_type_to_mime_type($imageType) : null;
-
-            return self::supportedMimeTypes($mimeType);
-        }
-
-        return null;
-    }
+    /** @internal */
+    protected static string $getImageSize = 'getImageSize';
 
     private static function identifyMimeTypeUsingGd(string $temporaryFileName): ?string
     {
-        if (function_exists('getimagesize')) {
+        if (function_exists(static::$getImageSize)) {
             $imageSize = @getimagesize($temporaryFileName);
             if (is_array($imageSize)) {
                 $mimeType = $imageSize['mime'];

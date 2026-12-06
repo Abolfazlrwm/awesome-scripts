@@ -5,7 +5,6 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel;
 use DateTimeInterface;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
-use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Shared\Date as SharedDateHelper;
 
 class Days
@@ -20,14 +19,14 @@ class Days
      * Excel Function:
      *        DAYS(endDate, startDate)
      *
-     * @param array|DateTimeInterface|float|int|string $endDate Excel date serial value (float),
+     * @param array<mixed>|DateTimeInterface|float|int|string $endDate Excel date serial value (float),
      *           PHP date timestamp (integer), PHP DateTime object, or a standard date string
      *                         Or can be an array of date values
-     * @param array|DateTimeInterface|float|int|string $startDate Excel date serial value (float),
+     * @param array<mixed>|DateTimeInterface|float|int|string $startDate Excel date serial value (float),
      *           PHP date timestamp (integer), PHP DateTime object, or a standard date string
      *                         Or can be an array of date values
      *
-     * @return array|int|string Number of days between start date and end date or an error
+     * @return array<mixed>|int|string Number of days between start date and end date or an error
      *         If an array of values is passed for the $startDate or $endDays,arguments, then the returned result
      *            will also be an array with matching dimensions
      */
@@ -48,13 +47,10 @@ class Days
         $PHPStartDateObject = SharedDateHelper::excelToDateTimeObject($startDate);
         $PHPEndDateObject = SharedDateHelper::excelToDateTimeObject($endDate);
 
-        $days = ExcelError::VALUE();
         $diff = $PHPStartDateObject->diff($PHPEndDateObject);
-        if (!is_bool($diff->days)) {
-            $days = $diff->days;
-            if ($diff->invert) {
-                $days = -$days;
-            }
+        $days = $diff->days;
+        if ($diff->invert) {
+            $days = -$days;
         }
 
         return $days;

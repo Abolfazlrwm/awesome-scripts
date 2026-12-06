@@ -120,7 +120,7 @@ class Table implements Stringable
             if (!preg_match('/^[\p{L}_\\\]/iu', $name)) {
                 throw new PhpSpreadsheetException('The table name must begin a name with a letter, an underscore character (_), or a backslash (\)');
             }
-            if (!preg_match('/^[\p{L}_\\\][\p{L}\p{M}0-9\._]+$/iu', $name)) {
+            if (!preg_match('/^[\p{L}_\\\][\p{L}\p{M}0-9\._]*$/iu', $name)) {
                 throw new PhpSpreadsheetException('The table name contains invalid characters');
             }
 
@@ -233,6 +233,19 @@ class Table implements Stringable
     public function setShowTotalsRow(bool $showTotalsRow): self
     {
         $this->showTotalsRow = $showTotalsRow;
+        $this->updateTotalsRowCells();
+
+        return $this;
+    }
+
+    /**
+     * Set the empty cells of the totals row from the totals row formula, function or label of each column.
+     */
+    public function updateTotalsRowCells(): self
+    {
+        foreach ($this->columns as $column) {
+            $column->updateTotalsRowCell();
+        }
 
         return $this;
     }
@@ -420,13 +433,13 @@ class Table implements Stringable
     }
 
     /**
-     * Get a specified Table Column by it's offset.
+     * Get a specified Table Column by its offset.
      *
      * @param int $columnOffset Column offset within range (starting from 0)
      */
     public function getColumnByOffset(int $columnOffset): Table\Column
     {
-        [$rangeStart, $rangeEnd] = Coordinate::rangeBoundaries($this->range);
+        [$rangeStart] = Coordinate::rangeBoundaries($this->range);
         $pColumn = Coordinate::stringFromColumnIndex($rangeStart[0] + $columnOffset);
 
         return $this->getColumn($pColumn);
@@ -477,7 +490,7 @@ class Table implements Stringable
     }
 
     /**
-     * Shift an Table Column Rule to a different column.
+     * Shift a Table Column Rule to a different column.
      *
      * Note: This method bypasses validation of the destination column to ensure it is within this Table range.
      *        Nor does it verify whether any column rule already exists at $toColumn, but will simply override any existing value.
@@ -541,6 +554,19 @@ class Table implements Stringable
     }
 
     /**
+     * Get the row number on this table for given coordinates.
+     */
+    public function getRowNumber(string $coordinate): int
+    {
+        $range = $this->getRange();
+        $coords = Coordinate::splitRange($range);
+        $firstCell = Coordinate::coordinateFromString($coords[0][0]);
+        $thisCell = Coordinate::coordinateFromString($coordinate);
+
+        return (int) $thisCell[1] - (int) $firstCell[1];
+    }
+
+    /**
      * Implement PHP __clone to create a deep clone, not just a shallow copy.
      */
     public function __clone()
@@ -558,6 +584,7 @@ class Table implements Stringable
                 //    The columns array of \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet\Table objects
                 $this->{$key} = [];
                 foreach ($value as $k => $v) {
+                    /** @var Table\Column $v */
                     $this->{$key}[$k] = clone $v;
                     // attach the new cloned Column to this new cloned Table object
                     $this->{$key}[$k]->setTable($this);
