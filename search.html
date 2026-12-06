@@ -184,7 +184,7 @@
       hits: "hits", showAll: "show all", showing: "Showing", of: "of", filesL: "files", linesHit: "matching lines",
       none: "Nothing matches this search", noneHint: "Try a shorter or different keyword — matching is prefix-based on identifiers, strings and comments.",
       typeHint: "Type a keyword to search inside the code.", fail: "index error",
-      made: "Built with ♥ by", gen: "awesome-scripts v1.23", themeLight: "☀️", themeDark: "🌙", faBtn: "فا", statsLbl: "📊 Stats"
+      made: "Built with ♥ by", gen: "awesome-scripts code index", themeLight: "☀️", themeDark: "🌙", faBtn: "فا", statsLbl: "📊 Stats"
     },
     fa: {
       sub: "· کد", title: "🔍 جست‌وجوی کد",
@@ -196,14 +196,19 @@
       hits: "خط", showAll: "نمایش همه", showing: "نمایش", of: "از", filesL: "فایل", linesHit: "خط منطبق",
       none: "چیزی با این جست‌وجو پیدا نشد", noneHint: "کلیدواژه‌ی کوتاه‌تری امتحان کن — جست‌وجو پیشوندی روی شناسه‌ها، رشته‌ها و کامنت‌هاست.",
       typeHint: "برای جست‌وجو در کدها یک کلیدواژه بنویس.", fail: "خطای ایندکس",
-      made: "ساخته‌شده با ♥ توسط", gen: "awesome-scripts v1.23", themeLight: "☀️", themeDark: "🌙", faBtn: "EN", statsLbl: "📊 آمار"
+      made: "ساخته‌شده با ♥ توسط", gen: "ایندکس کد awesome-scripts", themeLight: "☀️", themeDark: "🌙", faBtn: "EN", statsLbl: "📊 آمار"
     }
   };
   var CAT_ICON = { "telegram-bot": "🤖", "web-tool": "🌐", "desktop-tool": "🖥" };
 
+  /* localStorage can throw (privacy modes) or hold stale values — never let it break the page */
+  var store = {
+    get: function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    set: function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* unavailable */ } }
+  };
   var state = {
-    lang: localStorage.getItem("cs_lang") || "en",
-    theme: localStorage.getItem("cs_theme") || "dark",
+    lang: store.get("cs_lang") === "fa" ? "fa" : "en",
+    theme: store.get("cs_theme") === "light" ? "light" : "dark",
     q: "", exact: false, proj: "all", expanded: {}
   };
   var IDX = null, TEXTS = null;
@@ -223,18 +228,27 @@
     });
     return out;
   }
+  /* Highlight on the RAW line, escaping each segment separately. Highlighting
+     the escaped HTML (the old approach) let queries such as "lt", "amp" or
+     "quot" match inside entities and corrupt the rendered code. */
   function fmt(s) {
-    var q = state.q.trim();
-    var words = q.split(/\s+/).filter(function (w) { return w.length >= 2; })
+    var words = state.q.trim().split(/\s+/).filter(function (w) { return w.length >= 2; })
       .map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
     if (!words.length) return esc(s);
-    return esc(s).replace(new RegExp("(" + words.join("|") + ")", "gi"), "<mark>$1</mark>");
+    var re = new RegExp(words.join("|"), "gi");
+    var out = "", last = 0, m;
+    while ((m = re.exec(s)) !== null) {
+      if (!m[0].length) { re.lastIndex++; continue; }
+      out += esc(s.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+    }
+    return out + esc(s.slice(last));
   }
 
   function applyTheme() {
     document.body.dataset.theme = state.theme;
     $("themeBtn").textContent = state.theme === "dark" ? t("themeLight") : t("themeDark");
-    localStorage.setItem("cs_theme", state.theme);
+    store.set("cs_theme", state.theme);
   }
   function applyLang() {
     document.documentElement.lang = fa() ? "fa" : "en";
@@ -248,7 +262,7 @@
     $("fProj").children[0] && ($("fProj").children[0].textContent = t("allProj"));
     $("fMade").innerHTML = t("made") + ' <a href="https://t.me/Abolfazl_rwm" target="_blank" rel="noopener">Abolfazl — @Abolfazl_rwm</a>';
     $("statsLink").innerHTML = t("statsLbl");
-    localStorage.setItem("cs_lang", state.lang);
+    store.set("cs_lang", state.lang);
     if (IDX) renderStats();
     renderResults();
   }
@@ -376,7 +390,7 @@
       var lines = Object.keys(res.files[fi]).map(Number).sort(function (a, b) { return a - b; });
       var meta = IDX.files[fi], slug = IDX.projects[meta[0]], rel = meta[1];
       var p = bySlug[slug];
-      var gh = REPO_RAW + (p ? p.path : slug) + "/" + rel + "#L" + lines[0];
+      var gh = esc(REPO_RAW + (p ? p.path : slug) + "/" + rel + "#L" + lines[0]);
       var head = '<div class="file-head"><span class="proj">' + (p ? (CAT_ICON[p.category] || "") + " " + esc(nameOf(p)) : esc(slug)) +
         '</span><span class="path">' + esc(rel) + '</span><a href="' + gh + '" target="_blank" rel="noopener">#</a>' +
         '<span class="hits">' + lines.length + " " + t("hits") + "</span></div>";

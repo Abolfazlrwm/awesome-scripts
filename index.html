@@ -136,6 +136,7 @@
     cursor:pointer; font-family:inherit; transition:.18s;
   }
   .chip:hover { border-color:var(--border2); color:var(--text); transform:translateY(-1px); }
+  .toggle-row { margin-top:10px; }
   .chip.active {
     background:linear-gradient(135deg, var(--a1), var(--a2)); border-color:transparent;
     color:#06121f; font-weight:700; box-shadow:0 6px 20px -6px rgba(56,189,248,.55);
@@ -419,8 +420,10 @@
     <span class="kbd-hint">/</span>
   </div>
   <div class="chips" id="catChips" role="tablist" aria-label="Filter by category"></div>
-    <button class="cat" id="demoFilterBtn" type="button" title="Show only projects with a live demo">▶ فقط دمودار</button>
-    <button class="cat" id="favFilterBtn" type="button" title="Show favorites only">⭐ علاقه‌مندی‌ها</button>
+    <div class="chips toggle-row" role="group" aria-label="Quick filters">
+      <button class="chip" id="demoFilterBtn" type="button" aria-pressed="false" title="Show only projects with a live demo">▶ فقط دمودار</button>
+      <button class="chip" id="favFilterBtn" type="button" aria-pressed="false" title="Show favorites only">⭐ علاقه‌مندی‌ها</button>
+    </div>
     <div id="collections" aria-label="Collections"></div>
   <div class="lang-filter">
     <button class="lucky" id="luckyBtn" type="button" title="Open a random project">🎲 پروژه‌ی شانسی</button>
@@ -444,10 +447,47 @@
 </footer>
 
 <script>
+/* Shared helpers for every script block on this page.
+   esc():     catalog text is README-sourced — always escape before innerHTML.
+   safeUrl(): only absolute http(s) links may become href/src values.
+   store:     localStorage can throw (privacy modes, disabled storage) or hold
+              stale/corrupt values; a bad value must never blank the gallery. */
+window.AS_UTIL = (function () {
+  "use strict";
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function safeUrl(u) {
+    var s = String(u || "");
+    return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+  }
+  var store = {
+    get: function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    set: function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ } }
+  };
+  function readJsonArray(key) {
+    try {
+      var value = JSON.parse(store.get(key) || "[]");
+      return Array.isArray(value) ? value.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function faDigits(n) {
+    return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[+d]; });
+  }
+  return { esc: esc, safeUrl: safeUrl, store: store, readJsonArray: readJsonArray, faDigits: faDigits };
+})();
+</script>
+
+<script>
 (function () {
   "use strict";
 
   var REPO = "https://github.com/Abolfazlrwm/awesome-scripts";
+  var U = window.AS_UTIL, esc = U.esc, safeUrl = U.safeUrl, store = U.store;
   var data = window.AWESOME_CATALOG || null;
   if (!data || !data.projects || !data.projects.length) {
     document.getElementById("grid").innerHTML =
@@ -494,9 +534,9 @@
     language: "all",
     demoOnly: false,
     favOnly: false,
-    favs: JSON.parse(localStorage.getItem("as_favs") || "[]"),
-    lang: localStorage.getItem("as_lang") || "en",
-    theme: localStorage.getItem("as_theme") ||
+    favs: U.readJsonArray("as_favs"),
+    lang: store.get("as_lang") === "fa" ? "fa" : "en",
+    theme: ({ light: "light", dark: "dark" })[store.get("as_theme")] ||
       (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
   };
 
@@ -543,7 +583,7 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     $("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
-    localStorage.setItem("as_theme", state.theme);
+    store.set("as_theme", state.theme);
   }
   function applyLang() {
     var fa = state.lang === "fa";
@@ -562,7 +602,7 @@
     document.title = fa
       ? data.count + " پروژه‌ی آماده‌ی اجرا — Awesome Scripts"
       : data.count + " ready-to-run projects — Awesome Scripts";
-    localStorage.setItem("as_lang", state.lang);
+    store.set("as_lang", state.lang);
     buildChips();
     buildLangSelect();
     render();
@@ -593,7 +633,7 @@
     var langs = Object.keys(data.stats.languages).sort();
     var html = '<option value="all">🌐 ' + t("all") + " — " + t("languages") + "</option>";
     langs.forEach(function (l) {
-      html += '<option value="' + l + '">' + l + " (" + data.stats.languages[l] + ")</option>";
+      html += '<option value="' + esc(l) + '">' + esc(l) + " (" + data.stats.languages[l] + ")</option>";
     });
     langSel.innerHTML = html;
     langSel.value = state.language;
@@ -649,26 +689,29 @@
     var desc = fa ? (p.description_fa || p.description_en) : p.description_en;
     var label = t("categoryLabels")[p.category] || p.category;
     var icon = (data.category_icons && data.category_icons[p.category]) || "📦";
+    var demo = safeUrl(p.demo);
     var cover = p.preview
-      ? '<div class="card-cover" style="background-image:url(\'' + data.site_url + p.preview + '\')"><span class="cover-chip">' + icon + " " + label + "</span></div>"
+      ? '<div class="card-cover" style="background-image:url(\'' + esc(data.site_url + p.preview) + '\')"><span class="cover-chip">' + icon + " " + esc(label) + "</span></div>"
       : '<div class="card-cover none"><span class="cover-emoji">' + icon + "</span></div>";
     var actions =
-      '<a class="act" href="' + REPO + "/tree/main/" + p.path + '" target="_blank" rel="noopener">📂 ' + t("folder") + "</a>" +
-      '<a class="act" href="' + REPO + "/blob/main/" + p.path + '/README.md" target="_blank" rel="noopener">📖 ' + t("readme") + "</a>" +
-      (p.demo ? '<a class="act demo" href="' + p.demo + '" target="_blank" rel="noopener">▶ ' + t("demo") + "</a>" : "");
+      '<a class="act" href="' + REPO + "/tree/main/" + esc(p.path) + '" target="_blank" rel="noopener">📂 ' + t("folder") + "</a>" +
+      '<a class="act" href="' + REPO + "/blob/main/" + esc(p.path) + '/README.md" target="_blank" rel="noopener">📖 ' + t("readme") + "</a>" +
+      (demo ? '<a class="act demo" href="' + esc(demo) + '" target="_blank" rel="noopener">▶ ' + t("demo") + "</a>" : "");
+    var faved = state.favs.indexOf(p.slug) >= 0;
     return (
-      '<article class="card" data-slug="' + p.slug + '" style="animation-delay:' + Math.min(i * 25, 400) + 'ms">' +
+      '<article class="card" data-slug="' + esc(p.slug) + '" style="animation-delay:' + Math.min(i * 25, 400) + 'ms">' +
         cover +
         '<div class="card-inner">' +
           '<div class="card-top">' +
-            '<span class="cat-tag">' + icon + " " + label + "</span>" +
-            '<span class="lang-badge">' + p.language + "</span>" +
-            '<button class="fav-star' + (state.favs.indexOf(p.slug) >= 0 ? " on" : "") +
-              '" data-star="' + p.slug + '" title="⭐">' +
-              (state.favs.indexOf(p.slug) >= 0 ? "★" : "☆") + "</button>" +
+            '<span class="cat-tag">' + icon + " " + esc(label) + "</span>" +
+            '<span class="lang-badge">' + esc(p.language) + "</span>" +
+            '<button class="fav-star' + (faved ? " on" : "") +
+              '" data-star="' + esc(p.slug) + '" title="⭐" aria-pressed="' + faved + '" aria-label="' +
+              esc((fa ? "علاقه‌مندی: " : "Favorite: ") + title) + '">' +
+              (faved ? "★" : "☆") + "</button>" +
           "</div>" +
-          '<h3><a href="' + REPO + "/tree/main/" + p.path + '" target="_blank" rel="noopener">' + title + "</a></h3>" +
-          '<p class="desc">' + desc + "</p>" +
+          '<h3><a href="' + REPO + "/tree/main/" + esc(p.path) + '" target="_blank" rel="noopener">' + esc(title) + "</a></h3>" +
+          '<p class="desc">' + esc(desc) + "</p>" +
           '<div class="card-actions">' + actions + "</div>" +
         "</div>" +
       "</article>"
@@ -728,12 +771,14 @@
   $("demoFilterBtn").addEventListener("click", function () {
     state.demoOnly = !state.demoOnly;
     this.classList.toggle("active", state.demoOnly);
+    this.setAttribute("aria-pressed", String(state.demoOnly));
     render();
     syncUrl();
   });
   $("favFilterBtn").addEventListener("click", function () {
     state.favOnly = !state.favOnly;
     this.classList.toggle("active", state.favOnly);
+    this.setAttribute("aria-pressed", String(state.favOnly));
     render();
     syncUrl();
   });
@@ -755,8 +800,9 @@
     var removed = false;
     var i = state.favs.indexOf(slug);
     if (i >= 0) { state.favs.splice(i, 1); removed = true; } else state.favs.push(slug);
-    localStorage.setItem("as_favs", JSON.stringify(state.favs));
+    store.set("as_favs", JSON.stringify(state.favs));
     st.classList.toggle("on", !removed);
+    st.setAttribute("aria-pressed", String(!removed));
     st.textContent = removed ? "☆" : "★";
     if (state.favOnly) render();
   });
@@ -779,8 +825,8 @@
   /* v8: reflect URL-loaded state in the controls */
   searchEl.value = state.query;
   try { langSel.value = state.language; } catch (e) {}
-  if (state.demoOnly) $("demoFilterBtn").classList.add("active");
-  if (state.favOnly) $("favFilterBtn").classList.add("active");
+  if (state.demoOnly) { $("demoFilterBtn").classList.add("active"); $("demoFilterBtn").setAttribute("aria-pressed", "true"); }
+  if (state.favOnly) { $("favFilterBtn").classList.add("active"); $("favFilterBtn").setAttribute("aria-pressed", "true"); }
   applyTheme();
   buildHeaderStats();
   applyLang();
@@ -833,7 +879,7 @@
     var data = window.AWESOME_CATALOG;
     if (!data || !data.projects || !data.projects.length) return;
     var p = data.projects[Math.floor(Math.random() * data.projects.length)];
-    var url = p.demo || "https://github.com/Abolfazlrwm/awesome-scripts/tree/main/" + p.path;
+    var url = window.AS_UTIL.safeUrl(p.demo) || "https://github.com/Abolfazlrwm/awesome-scripts/tree/main/" + p.path;
     window.open(url, "_blank", "noopener");
   });
 
@@ -880,7 +926,8 @@
     list.innerHTML = items.map(function (p, i) {
       var nm = fa ? (p.name_fa || p.name_en) : (p.name_en || p.name_fa);
       var ds = fa ? (p.description_fa || p.description_en) : (p.description_en || p.description_fa);
-      return '<div class="pal-item" data-i="' + i + '"><b>' + nm + '</b><span>' + (ds || "") + '</span></div>';
+      var esc = window.AS_UTIL.esc;
+      return '<div class="pal-item" data-i="' + i + '"><b>' + esc(nm) + '</b><span>' + esc(ds || "") + '</span></div>';
     }).join("") || '<div class="pal-item"><span>چیزی پیدا نشد 🤷</span></div>';
     mark();
   }
@@ -894,7 +941,7 @@
   function go() {
     if (!items[sel]) return;
     var p = items[sel];
-    window.open(p.demo || "https://github.com/Abolfazlrwm/awesome-scripts/tree/main/" + p.path, "_blank", "noopener");
+    window.open(window.AS_UTIL.safeUrl(p.demo) || "https://github.com/Abolfazlrwm/awesome-scripts/tree/main/" + p.path, "_blank", "noopener");
     closePal();
   }
   document.addEventListener("keydown", function (e) {
@@ -939,16 +986,18 @@
   rot.className = "rotator";
   heroSub.insertAdjacentElement("afterend", rot);
   var FA = ["🎮 بازی‌های آرکید نئونی — تتریس، مار و سودوکو", "🌀 کاوش فرکتال تا عمق ۱۰⁵۵ برابر",
-            "🎹 سینتی‌سایزر واقعی در مرورگر", "🌌 هنر مولد با نویز پرلین", "🤖 ۶۳ ربات آماده‌ی تلگرام",
+            "🎹 سینتی‌سایزر واقعی در مرورگر", "🌌 هنر مولد با نویز پرلین", "🤖 {bots} ربات آماده‌ی تلگرام",
             "⚡ بدون بیلد، بدون وابستگی — فقط HTML"];
   var EN = ["🎮 Neon arcade games — Tetris, Snake, Sudoku", "🌀 Fractal diving down to 10^55x",
             "🎹 A real synthesizer in your browser", "🌌 Generative art with Perlin noise",
-            "🤖 136 ready Telegram bots", "⚡ No build, no deps — pure HTML"];
+            "🤖 {bots} ready Telegram bots", "⚡ No build, no deps — pure HTML"];
+  var botCount = ((((window.AWESOME_CATALOG || {}).stats || {}).categories || {})["telegram-bot"]) || 0;
   var ri = 0;
   function rotTick() {
     var fa = document.documentElement.lang === "fa";
     var arr = fa ? FA : EN;
-    rot.innerHTML = "<span>" + arr[ri % arr.length] + "</span>";
+    var phrase = arr[ri % arr.length].replace("{bots}", fa ? window.AS_UTIL.faDigits(botCount) : botCount);
+    rot.innerHTML = "<span>" + window.AS_UTIL.esc(phrase) + "</span>";
     ri++;
   }
   rotTick();
@@ -1032,6 +1081,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
   function openModal(slug) {
+    var esc = window.AS_UTIL.esc;
     var data = window.AWESOME_CATALOG || {};
     var p = (data.projects || []).find(function (x) { return x.slug === slug; });
     if (!p) return;
@@ -1044,27 +1094,28 @@
     var cov = document.getElementById("mCover");
     if (p.preview) {
       cov.className = "modal-cover";
-      cov.style.backgroundImage = "url('" + data.site_url + p.preview + "')";
+      cov.style.backgroundImage = "url('" + encodeURI(data.site_url + p.preview) + "')";
       cov.textContent = "";
     } else {
       cov.className = "modal-cover none";
       cov.style.backgroundImage = "";
       cov.textContent = icon;
     }
-    if (p.demo) {
+    var demo = window.AS_UTIL.safeUrl(p.demo);
+    if (demo) {
       var eb = document.createElement("button");
       eb.className = "embed-btn";
       eb.textContent = fa ? "▶ پیش‌نمایش زنده" : "▶ Live preview";
       eb.addEventListener("click", function () {
         cov.className = "modal-cover live";
         cov.style.backgroundImage = "";
-        cov.innerHTML = '<iframe src="' + p.demo + '" title="live preview" loading="lazy"></iframe>' +
+        cov.innerHTML = '<iframe src="' + esc(demo) + '" title="' + esc(title) + ' — live preview" loading="lazy"></iframe>' +
           '<button class="embed-btn back">✕ ' + (fa ? "بازگشت به تصویر" : "Back to image") + "</button>";
         cov.querySelector(".back").addEventListener("click", function () {
           if (p.preview) {
             cov.className = "modal-cover";
             cov.innerHTML = "";
-            cov.style.backgroundImage = "url('" + data.site_url + p.preview + "')";
+            cov.style.backgroundImage = "url('" + encodeURI(data.site_url + p.preview) + "')";
           } else {
             cov.className = "modal-cover none";
             cov.style.backgroundImage = "";
@@ -1074,19 +1125,19 @@
       });
       cov.appendChild(eb);
     }
-    var chips = "<span>" + icon + " " + lab + "</span><span>💻 " + p.language + "</span>" +
-      (p.demo ? "<span>🟢 " + (fa ? "دمو دارد" : "live demo") + "</span>" : "");
+    var chips = "<span>" + icon + " " + esc(lab) + "</span><span>💻 " + esc(p.language) + "</span>" +
+      (demo ? "<span>🟢 " + (fa ? "دمو دارد" : "live demo") + "</span>" : "");
     var btns =
-      (p.demo ? '<a class="btn primary" href="' + p.demo + '" target="_blank" rel="noopener">▶ ' + (fa ? "دموی زنده" : "Live demo") + "</a>" : "") +
-      '<a class="btn" href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/' + p.path + '" target="_blank" rel="noopener">💻 ' + (fa ? "کد" : "Code") + "</a>" +
-      '<a class="btn" href="https://github.com/Abolfazlrwm/awesome-scripts/blob/main/' + p.path + '/README.md" target="_blank" rel="noopener">📖 README</a>' +
+      (demo ? '<a class="btn primary" href="' + esc(demo) + '" target="_blank" rel="noopener">▶ ' + (fa ? "دموی زنده" : "Live demo") + "</a>" : "") +
+      '<a class="btn" href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/' + esc(p.path) + '" target="_blank" rel="noopener">💻 ' + (fa ? "کد" : "Code") + "</a>" +
+      '<a class="btn" href="https://github.com/Abolfazlrwm/awesome-scripts/blob/main/' + esc(p.path) + '/README.md" target="_blank" rel="noopener">📖 README</a>' +
       '<button class="btn" id="cloneBtn">📋 ' + (fa ? "کپی git clone" : "Copy git clone") + "</button>" +
       '<button class="btn" id="shareBtn">🔗 ' + (fa ? "اشتراک‌گذاری" : "Share") + "</button>";
     document.getElementById("mBody").innerHTML =
-      "<h3>" + title + "</h3>" +
+      "<h3>" + esc(title) + "</h3>" +
       "<div class='modal-chips'>" + chips + "</div>" +
-      "<p class='modal-desc'>" + desc + "</p>" +
-      (alt && alt !== desc ? "<p class='modal-alt'>— " + alt + "</p>" : "") +
+      "<p class='modal-desc'>" + esc(desc) + "</p>" +
+      (alt && alt !== desc ? "<p class='modal-alt'>— " + esc(alt) + "</p>" : "") +
       "<div class='modal-actions'>" + btns + "</div>";
     var sb = document.getElementById("shareBtn");
     var cb = document.getElementById("cloneBtn");
@@ -1151,8 +1202,9 @@
           var icon = (window.AWESOME_CATALOG.category_icons || {})[p.category] || "📦";
           var name = fa ? (p.name_fa || p.name_en) : p.name_en;
           var hasDemo = p.demo ? " ●" : "";
-          return '<button class="shelf-item" data-slug="' + p.slug + '" title="' + name + '">' +
-            '<span class="si-icon">' + icon + "</span><span class='si-name'>" + name + hasDemo + "</span></button>";
+          var esc = window.AS_UTIL.esc;
+          return '<button class="shelf-item" data-slug="' + esc(p.slug) + '" title="' + esc(name) + '">' +
+            '<span class="si-icon">' + icon + "</span><span class='si-name'>" + esc(name) + hasDemo + "</span></button>";
         }).join("") + "</div></div>";
     });
     box.innerHTML = html;
