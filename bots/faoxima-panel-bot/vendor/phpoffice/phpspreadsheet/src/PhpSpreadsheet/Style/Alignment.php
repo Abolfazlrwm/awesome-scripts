@@ -58,7 +58,7 @@ class Alignment extends Supervisor
         self::VERTICAL_CENTER => self::VERTICAL_CENTER,
         self::VERTICAL_JUSTIFY => self::VERTICAL_JUSTIFY,
         self::VERTICAL_DISTRIBUTED => self::VERTICAL_DISTRIBUTED,
-        // css settings that arent't in sync with Excel
+        // css settings that aren't in sync with Excel
         self::VERTICAL_BASELINE => self::VERTICAL_BOTTOM,
         self::VERTICAL_MIDDLE => self::VERTICAL_CENTER,
         self::VERTICAL_SUB => self::VERTICAL_BOTTOM,
@@ -74,7 +74,7 @@ class Alignment extends Supervisor
         self::VERTICAL_CENTER => self::VERTICAL_MIDDLE,
         self::VERTICAL_JUSTIFY => self::VERTICAL_MIDDLE,
         self::VERTICAL_DISTRIBUTED => self::VERTICAL_MIDDLE,
-        // css settings that arent't in sync with Excel
+        // css settings that aren't in sync with Excel
         self::VERTICAL_BASELINE => self::VERTICAL_BASELINE,
         self::VERTICAL_MIDDLE => self::VERTICAL_MIDDLE,
         self::VERTICAL_SUB => self::VERTICAL_SUB,
@@ -91,6 +91,8 @@ class Alignment extends Supervisor
     // Special value for Text Rotation
     const TEXTROTATION_STACK_EXCEL = 255;
     const TEXTROTATION_STACK_PHPSPREADSHEET = -165; // 90 - 255
+
+    public const INDENT_UNITS_TO_PIXELS = 9;
 
     /**
      * Horizontal alignment.
@@ -168,6 +170,10 @@ class Alignment extends Supervisor
 
     /**
      * Build style array from subcomponents.
+     *
+     * @param mixed[] $array
+     *
+     * @return array{alignment: mixed[]}
      */
     public function getStyleArray(array $array): array
     {
@@ -188,7 +194,7 @@ class Alignment extends Supervisor
      * );
      * </code>
      *
-     * @param array $styleArray Array containing style information
+     * @param mixed[] $styleArray Array containing style information
      *
      * @return $this
      */
@@ -198,6 +204,7 @@ class Alignment extends Supervisor
             $this->getActiveSheet()->getStyle($this->getSelectedCells())
                 ->applyFromArray($this->getStyleArray($styleArray));
         } else {
+            /** @var array{horizontal?: string, vertical?: string, justifyLastLine?: bool, textRotation?: int, wrapText?: bool, shrinkToFit?: bool, readOrder?: int, indent?: int} $styleArray */
             if (isset($styleArray['horizontal'])) {
                 $this->setHorizontal($styleArray['horizontal']);
             }
@@ -358,7 +365,7 @@ class Alignment extends Supervisor
                 $this->textRotation = $angleInDegrees;
             }
         } else {
-            throw new PhpSpreadsheetException('Text rotation should be a value between -90 and 90.');
+            throw new PhpSpreadsheetException("Text rotation $angleInDegrees should be a value between -90 and 90.");
         }
 
         return $this;
@@ -383,9 +390,6 @@ class Alignment extends Supervisor
      */
     public function setWrapText(bool $wrapped): static
     {
-        if ($wrapped == '') {
-            $wrapped = false;
-        }
         if ($this->isSupervisor) {
             $styleArray = $this->getStyleArray(['wrapText' => $wrapped]);
             $this->getActiveSheet()->getStyle($this->getSelectedCells())->applyFromArray($styleArray);
@@ -415,9 +419,6 @@ class Alignment extends Supervisor
      */
     public function setShrinkToFit(bool $shrink): static
     {
-        if ($shrink == '') {
-            $shrink = false;
-        }
         if ($this->isSupervisor) {
             $styleArray = $this->getStyleArray(['shrinkToFit' => $shrink]);
             $this->getActiveSheet()->getStyle($this->getSelectedCells())->applyFromArray($styleArray);
@@ -523,6 +524,7 @@ class Alignment extends Supervisor
         );
     }
 
+    /** @return mixed[] */
     protected function exportArray1(): array
     {
         $exportedArray = [];

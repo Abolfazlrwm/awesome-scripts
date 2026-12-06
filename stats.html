@@ -207,9 +207,14 @@
     }
   };
   var CAT_ICON = { "telegram-bot": "🤖", "web-tool": "🌐", "desktop-tool": "🖥" };
+  /* localStorage can throw (privacy modes) or hold stale values — never let it break the page */
+  var store = {
+    get: function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    set: function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* unavailable */ } }
+  };
   var state = {
-    lang: localStorage.getItem("st_lang") || "en",
-    theme: localStorage.getItem("st_theme") || "dark",
+    lang: store.get("st_lang") === "fa" ? "fa" : "en",
+    theme: store.get("st_theme") === "light" ? "light" : "dark",
     metric: "projects"
   };
 
@@ -334,7 +339,7 @@
   function applyTheme() {
     document.body.dataset.theme = state.theme;
     $("themeBtn").textContent = state.theme === "dark" ? t("themeLight") : t("themeDark");
-    localStorage.setItem("st_theme", state.theme);
+    store.set("st_theme", state.theme);
   }
   function applyLang() {
     document.documentElement.lang = fa() ? "fa" : "en";
@@ -354,7 +359,7 @@
     $("fMade").innerHTML = t("made") + ' <a href="https://t.me/Abolfazl_rwm" target="_blank" rel="noopener">Abolfazl — @Abolfazl_rwm</a>';
     $("fGen").textContent = t("gen") + ": " + (H.generated || "").slice(0, 10) +
       " · " + H.releases.length + " points";
-    localStorage.setItem("st_lang", state.lang);
+    store.set("st_lang", state.lang);
     drawKpis(); drawTabs(); drawGrowth(); drawDonut(); drawTop(); drawPulse();
   }
 

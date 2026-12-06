@@ -4,7 +4,7 @@
 * Use, edit and redistribute only with attribution to @Abolfazl_rwm.
 * ============================== */
 
-include("config.php");
+include("Config.php");
 /*
 نوشته شده توسط @Dev_Amiri و اوپن شده در کانال @CristalTeam 
  ذکر منبع اجباری!

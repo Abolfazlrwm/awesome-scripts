@@ -9,10 +9,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   catalog-and-projects:
     name: Catalog & project validation
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -27,12 +32,23 @@ jobs:
       - name: Check sitemap is up to date
         run: python tools/generate_sitemap.py --check
 
+      - name: Check per-project stats are up to date
+        run: python tools/generate_stats.py --check
+
+      - name: Check code-search index is up to date
+        run: python tools/generate_code_index.py --check
+
       - name: Validate project folders & secrets hygiene
         run: python tools/validate_projects.py
 
   pipeline-tests:
-    name: Pipeline unit tests
+    name: Pipeline unit tests (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
     permissions:
       contents: read
     steps:
@@ -41,7 +57,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python }}
 
       - name: Install dev dependencies
         run: pip install --disable-pip-version-check -r requirements-dev.txt

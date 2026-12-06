@@ -2499,7 +2499,7 @@ n2", $backadmin, 'HTML');
         nm_adminInstantReply($from_id, "❌ دیتایی برای ارسال خروجی وجود ندارد", null, 'HTML');
         return;
     }
-    $spreadsheet = new Spreadsheet();
+    $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
     $sheet = $spreadsheet->getActiveSheet();
 
     $sql = "SELECT * FROM user";
@@ -2523,7 +2523,7 @@ n2", $backadmin, 'HTML');
     }
     $date = date("Y-m-d");
     $filename = "users_{$date}.xlsx";
-    $writer = new Xlsx($spreadsheet);
+    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
     $writer->save($filename);
     sendDocument($from_id, $filename, "🪪 خروجی دیتای کاربران");
     unlink($filename);
@@ -2533,7 +2533,7 @@ n2", $backadmin, 'HTML');
         nm_adminInstantReply($from_id, "❌ دیتایی برای ارسال خروجی وجود ندارد", null, 'HTML');
         return;
     }
-    $spreadsheet = new Spreadsheet();
+    $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
     $sheet = $spreadsheet->getActiveSheet();
 
     $sql = "SELECT * FROM invoice";
@@ -2557,7 +2557,7 @@ n2", $backadmin, 'HTML');
     }
     $date = date("Y-m-d");
     $filename = "invoice_{$date}.xlsx";
-    $writer = new Xlsx($spreadsheet);
+    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
     $writer->save($filename);
     sendDocument($from_id, $filename, "🪪 خروجی سفارشات کاربران");
     unlink($filename);
@@ -2567,7 +2567,7 @@ n2", $backadmin, 'HTML');
         nm_adminInstantReply($from_id, "❌ دیتایی برای ارسال خروجی وجود ندارد", null, 'HTML');
         return;
     }
-    $spreadsheet = new Spreadsheet();
+    $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
     $sheet = $spreadsheet->getActiveSheet();
 
     $sql = "SELECT * FROM Payment_report";
@@ -2591,7 +2591,7 @@ n2", $backadmin, 'HTML');
     }
     $date = date("Y-m-d");
     $filename = "Payment_report_{$date}.xlsx";
-    $writer = new Xlsx($spreadsheet);
+    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
     $writer->save($filename);
     sendDocument($from_id, $filename, "🪪 خروجی پرداختی های کاربران");
     unlink($filename);

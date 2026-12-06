@@ -16,6 +16,19 @@
 
 - PHP ۷.۴+ با curl
 
+### 📦 وابستگی‌های خارجی (Dependencies)
+
+`photo.php` (ساخت تصویر با متن فارسی و تاریخ شمسی) به دو کتابخانه نیاز دارد که در این مخزن **نیستند** و باید کنار فایل‌ها قرار بگیرند؛ بقیه‌ی سرویس‌ها به آن‌ها نیازی ندارند:
+
+| فایل لازم | چیست | کجا بگذارید |
+| --- | --- | --- |
+| `Font/FarsiGD.php` | کلاس `FarsiGD` برای چسباندن/راست‌چین کردن حروف فارسی در GD | پوشه‌ی `Font/` کنار `photo.php` |
+| `jdf.php` | کتابخانه‌ی تاریخ شمسی jdf (تابع `jdate`) — همان فایلی که در `bots/kaj-anonymous-bot/lib/jdf.php` آمده | کنار `photo.php` |
+
+بدون این دو فایل، `photo.php` با خطای «include failed» متوقف می‌شود.
+
+**EN:** `photo.php` needs two libraries that are *not* shipped here: the `FarsiGD` Persian text-shaping class at `Font/FarsiGD.php`, and the `jdf` Jalali-date library (`jdate()`) at `jdf.php` (the same file ships in `bots/kaj-anonymous-bot/lib/jdf.php`). The other endpoints do not need them.
+
 ## ⚙️ نصب و راه‌اندازی
 
 ### گام ۱: پیکربندی

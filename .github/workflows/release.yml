@@ -11,6 +11,7 @@ jobs:
   release:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,7 +26,14 @@ jobs:
         run: |
           python tools/generate_catalog.py --check
           python tools/generate_sitemap.py --check
+          python tools/generate_stats.py --check
+          python tools/generate_code_index.py --check
           python tools/validate_projects.py --quiet
+
+      - name: Run the pipeline test suite before release
+        run: |
+          pip install --disable-pip-version-check -r requirements-dev.txt
+          python -m pytest tools/tests -q
 
       - name: Build release notes
         run: |

@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Cell;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Exception;
+use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 
 /**
  * Validate a cell value according to its validation rules.
@@ -29,7 +30,7 @@ class DataValidator
             return false;
         }
 
-        $returnValue = false;
+        $returnValue = null;
         $type = $dataValidation->getType();
         if ($type === DataValidation::TYPE_LIST) {
             $returnValue = $this->isValueInList($cell);
@@ -49,7 +50,7 @@ class DataValidator
             $returnValue = $this->numericOperator($dataValidation, mb_strlen($cell->getValueString()), $cell);
         }
 
-        return $returnValue;
+        return $returnValue ?? false;
     }
 
     private const TWO_FORMULAS = [DataValidation::OPERATOR_BETWEEN, DataValidation::OPERATOR_NOTBETWEEN];
@@ -60,8 +61,9 @@ class DataValidator
             $calculation = Calculation::getInstance($cell->getWorksheet()->getParent());
 
             try {
+                $formula2 = StringHelper::convertToString($formula);
                 $result = $calculation
-                    ->calculateFormula("=$formula", $cell->getCoordinate(), $cell);
+                    ->calculateFormula("=$formula2", $cell->getCoordinate(), $cell);
                 while (is_array($result)) {
                     $result = array_pop($result);
                 }

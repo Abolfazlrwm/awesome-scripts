@@ -129,3 +129,156 @@ def test_check_project_flags_committed_secret(tmp_path):
     )
     problems = val.check_project(folder)
     assert any("secret in settings.py" in p for p in problems)
+
+
+
+# --- coverage added in the production-hardening audit ---------------------
+
+NEW_RULE_SECRETS = {
+    # concatenated for the same reason as REAL_SECRETS above
+    "Telegram API hash": 'api_hash = "' + "0f1e2d3c4b5a6978" + "8796a5b4c3d2e1f0" + '"',
+    "Google API key": "AIza" + "SyQwErTyUiOpAsDfGhJkLzXcVbNm1234567"[:35].replace("1234", "9876"),
+    "Slack token": "xoxb-" + "1029384756-QwErTyUiOpAsDf",
+    "Stripe live key": "sk_" + "live_" + "QwErTyUiOpAsDfGhJkLzXcVb",
+    "GitHub fine-grained token": "github_pat_" + "11QWERTYUIOP0asdfghjklz_" + "QwErTyUiOpAsDfGhJkLzXcVbNmQwErTyUiOp",
+}
+
+
+@pytest.mark.parametrize(("rule", "sample"), sorted(NEW_RULE_SECRETS.items()))
+def test_new_hygiene_rules_trip(rule, sample):
+    findings = _scan(sample)
+    assert any(f.startswith(rule) for f in findings), f"{rule} must be detected, got {findings}"
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["wrangler.toml", "emoji-forge.service", "install.sql", "launch", "composer.lock", "settings.conf"],
+)
+def test_secrets_in_previously_unscanned_file_types_are_found(tmp_path, name):
+    # Regression: the scanner used an extension allowlist, so these files
+    # (Worker configs, systemd units, SQL dumps, extensionless scripts) were
+    # never inspected.
+    folder = _make_good_folder(tmp_path)
+    (folder / name).write_text(f'token = "{REAL_SECRETS["GitHub token"]}"\n', encoding="utf-8")
+    assert any(f"secret in {name}" in p for p in val.check_project(folder))
+
+
+def test_files_over_one_megabyte_are_still_scanned(tmp_path):
+    # Regression: a 1 MB cap silently skipped php-bot-maker/Haji.php (1.1 MB).
+    folder = _make_good_folder(tmp_path)
+    padding = "// filler line for size\n" * 50_000
+    (folder / "big.php").write_text(
+        padding + f'$t = "{REAL_SECRETS["Telegram bot token"]}";\n', encoding="utf-8"
+    )
+    assert (folder / "big.php").stat().st_size > 1_000_000
+    assert any("secret in big.php" in p for p in val.check_project(folder))
+
+
+def test_repo_level_scan_skips_project_folders(tmp_path, monkeypatch):
+    # Regression: the repo-level pass compared an absolute path's first part
+    # with "src", which never matched, so every project was scanned twice and
+    # each project secret was reported twice.
+    for d in ("bots", "web", "desktop"):
+        (tmp_path / d).mkdir()
+    folder = tmp_path / "bots" / "leaky-bot"
+    folder.mkdir()
+    (folder / "bot.py").write_text(f'T = "{REAL_SECRETS["GitHub token"]}"\n', encoding="utf-8")
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools" / "x.py").write_text(f'T = "{REAL_SECRETS["AWS access key"]}"\n', encoding="utf-8")
+    monkeypatch.setattr(val, "REPO_ROOT", tmp_path.resolve())
+    monkeypatch.setattr(val, "PROJECT_DIRS", [tmp_path / d for d in ("bots", "web", "desktop")])
+    findings = val.check_repo_level()
+    assert len(findings) == 1 and findings[0].startswith("tools/x.py")
+
+
+# --- PHP include resolution -------------------------------------------------
+
+def _php_folder(tmp_path):
+    folder = _make_good_folder(tmp_path)
+    (folder / "api").mkdir()
+    return folder
+
+
+def test_missing_php_include_is_reported(tmp_path):
+    # The exact failure mode of faoxima-panel-bot before its lib/ was restored
+    folder = _php_folder(tmp_path)
+    (folder / "api" / "index.php").write_text(
+        "<?php\nrequire_once __DIR__ . '/lib/Bootstrap.php';\n", encoding="utf-8"
+    )
+    problems = val.check_project(folder)
+    assert any("api/index.php includes '/lib/Bootstrap.php'" in p for p in problems)
+
+
+def test_present_php_includes_pass(tmp_path):
+    folder = _php_folder(tmp_path)
+    (folder / "api" / "lib").mkdir()
+    (folder / "api" / "lib" / "Bootstrap.php").write_text("<?php\n", encoding="utf-8")
+    (folder / "jdf.php").write_text("<?php\n", encoding="utf-8")
+    (folder / "api" / "index.php").write_text(
+        "<?php\n"
+        "require_once __DIR__ . '/lib/Bootstrap.php';\n"
+        "require_once(dirname(__FILE__) . '/lib/Bootstrap.php');\n"
+        "include('jdf.php');           // relative to the entry script's dir\n"
+        "require 'vendor/autoload.php'; // composer install\n"
+        "include 'madeline.php';        // MadelineProto self-download\n"
+        "require_once $base . '/dynamic.php';\n"
+        "// require 'commented-out.php';\n"
+        "/* include 'also-commented.php'; */\n",
+        encoding="utf-8",
+    )
+    assert val.check_project(folder) == []
+
+
+def test_php_include_case_mismatch_is_reported_on_every_os(tmp_path):
+    # Regression: pirce-currency-bot/table.php included "config.php" while the
+    # file is "Config.php" — fine on Windows/macOS, fatal on Linux hosting.
+    folder = _php_folder(tmp_path)
+    (folder / "Config.php").write_text("<?php\n", encoding="utf-8")
+    (folder / "table.php").write_text('<?php\ninclude("config.php");\n', encoding="utf-8")
+    (folder / "index.php").write_text('<?php\ninclude("Config.php");\n', encoding="utf-8")
+    problems = val.check_project(folder)
+    assert any("table.php includes 'config.php'" in p for p in problems)
+    assert not any("index.php includes" in p for p in problems)
+
+
+def test_vendored_php_is_not_include_checked(tmp_path):
+    folder = _php_folder(tmp_path)
+    (folder / "vendor" / "pkg").mkdir(parents=True)
+    (folder / "vendor" / "pkg" / "a.php").write_text("<?php\nrequire 'missing.php';\n", encoding="utf-8")
+    assert val.check_project(folder) == []
+
+
+def test_documented_external_includes_are_justified():
+    for (project, target), reason in val.DOCUMENTED_EXTERNAL_INCLUDES.items():
+        assert project.split("/")[0] in ("bots", "web", "desktop") and target
+        assert len(reason) > 20, f"allowlist entry {project}:{target} needs a real justification"
+
+
+# --- README / catalog consistency -------------------------------------------
+
+def _readme(bots_declared=2, bot_rows=2, web_rows=1):
+    rows_bot = "".join(f"| [b{i}](./bots/b{i}) | Python | d |\n" for i in range(bot_rows))
+    rows_web = "".join(f"| [w{i}](./web/w{i}) | HTML | d |\n" for i in range(web_rows))
+    fa_rows = rows_bot + rows_web
+    return (
+        f"**{bot_rows + web_rows} complete, ready-to-run projects** and spans **2 languages**\n"
+        f"### 🤖 Telegram bots — {bots_declared}\n{rows_bot}"
+        f"### 🌐 Web tools — {web_rows}\n{rows_web}"
+        f"#### فارسی\n{fa_rows}"
+    )
+
+
+def _catalog(bots=2, webs=1):
+    return {"projects": [{"category": "telegram-bot", "language": "Python"}] * bots
+            + [{"category": "web-tool", "language": "HTML"}] * webs}
+
+
+def test_readme_consistency_passes_when_counts_agree():
+    problems, n, langs = val.check_readme_consistency(_readme(), _catalog())
+    assert problems == [] and n == 3 and langs == 2
+
+
+def test_readme_consistency_flags_a_wrong_category_heading():
+    # Regression: per-category numbers were computed but never compared.
+    problems, _, _ = val.check_readme_consistency(_readme(bots_declared=5), _catalog())
+    assert any("declares 5 'telegram-bot'" in p for p in problems)

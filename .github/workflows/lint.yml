@@ -9,10 +9,19 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+# File lists come from `git ls-files -z` and are consumed with `xargs -0`, so
+# paths containing spaces or non-ASCII characters are linted correctly, and
+# only files that are actually committed are checked.
+
 jobs:
   python-syntax:
     name: Python syntax check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -23,18 +32,15 @@ jobs:
 
       - name: Compile-check all .py files
         run: |
-          set -e
-          files=$(find . -name "*.py" -not -path "*/node_modules/*")
-          if [ -z "$files" ]; then
-            echo "No Python files found."
-            exit 0
-          fi
-          echo "$files" | xargs -I{} python -m py_compile {}
-          echo "All Python files compiled successfully."
+          set -euo pipefail
+          count=$(git ls-files -z -- '*.py' | tr -cd '\0' | wc -c)
+          git ls-files -z -- '*.py' | xargs -0 -r -n 50 python -m py_compile
+          echo "All ${count} Python files compiled successfully."
 
   node-syntax:
     name: Node.js syntax check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -45,20 +51,15 @@ jobs:
 
       - name: Syntax-check all .js files
         run: |
-          set -e
-          files=$(find . -name "*.js" -not -path "*/node_modules/*")
-          if [ -z "$files" ]; then
-            echo "No JavaScript files found."
-            exit 0
-          fi
-          for f in $files; do
-            node --check "$f"
-          done
-          echo "All JavaScript files passed syntax check."
+          set -euo pipefail
+          count=$(git ls-files -z -- '*.js' ':!:**/node_modules/**' | tr -cd '\0' | wc -c)
+          git ls-files -z -- '*.js' ':!:**/node_modules/**' | xargs -0 -r -n 1 -P 4 node --check
+          echo "All ${count} JavaScript files passed syntax check."
 
   php-syntax:
     name: PHP syntax check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -67,15 +68,9 @@ jobs:
         with:
           php-version: "8.2"
 
-      - name: Lint all .php files
+      - name: Lint all .php files (vendored dependencies excluded)
         run: |
-          set -e
-          files=$(find . -name "*.php" -not -path "*/node_modules/*" -not -path "*/vendor/*")
-          if [ -z "$files" ]; then
-            echo "No PHP files found."
-            exit 0
-          fi
-          for f in $files; do
-            php -l "$f"
-          done
-          echo "All PHP files passed syntax check."
+          set -euo pipefail
+          count=$(git ls-files -z -- '*.php' ':!:**/vendor/**' | tr -cd '\0' | wc -c)
+          git ls-files -z -- '*.php' ':!:**/vendor/**' | xargs -0 -r -n 1 -P 4 php -l > /dev/null
+          echo "All ${count} PHP files passed syntax check."

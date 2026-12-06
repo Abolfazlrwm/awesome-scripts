@@ -36,8 +36,20 @@ steps to reproduce, and your assessment of the impact.
 ### Secrets
 
 Never hard-code bot tokens, API keys or passwords. The CI pipeline
-(`tools/validate_projects.py`) scans every push for leaked credentials — if you find a leaked
-secret in the history, report it immediately so it can be revoked.
+(`tools/validate_projects.py`) scans every push and pull request for leaked credentials in
+**every committed text file** (configs such as `wrangler.toml`, systemd units, SQL dumps and
+extensionless scripts included; vendored third-party trees excluded): Telegram bot tokens and
+API hashes, GitHub, AWS, Google, Slack, Stripe-live and OpenAI-style keys, private key blocks and
+hard-coded credential literals. The complete git history was re-scanned with these rules in
+v1.33.0 and is clean. If you find a leaked secret in the history, report it immediately so it
+can be revoked.
+
+### Site
+
+The gallery, matrix, code-search and stats pages escape every catalog value before rendering,
+accept only absolute `http(s)` demo URLs, and treat browser storage as untrusted input.
+Regression tests execute the pages' own JavaScript against hostile input
+(`tools/tests/test_site_pages.py`).
 
 ---
 

@@ -328,9 +328,14 @@
   };
   var CAT_KEY = { "telegram-bot": "bots", "web-tool": "web", "desktop-tool": "desktop" };
 
+  /* localStorage can throw (privacy modes) or hold stale values — never let it break the page */
+  var store = {
+    get: function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    set: function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* unavailable */ } }
+  };
   var state = {
-    lang: localStorage.getItem("cm_lang") || "en",
-    theme: localStorage.getItem("cm_theme") || "dark",
+    lang: store.get("cm_lang") === "fa" ? "fa" : "en",
+    theme: store.get("cm_theme") === "light" ? "light" : "dark",
     q: "", category: "all", language: "all",
     demoOnly: false, previewOnly: false, locMin: null, locMax: null,
     sort: "loc", dir: -1, sel: []
@@ -378,7 +383,7 @@
   function applyTheme() {
     document.body.dataset.theme = state.theme;
     $("themeBtn").textContent = state.theme === "dark" ? t("themeLight") : t("themeDark");
-    localStorage.setItem("cm_theme", state.theme);
+    store.set("cm_theme", state.theme);
   }
 
   function applyLang() {
@@ -409,7 +414,7 @@
     buildSelects();
     renderTotals();
     render();
-    localStorage.setItem("cm_lang", state.lang);
+    store.set("cm_lang", state.lang);
   }
 
   function buildSelects() {
@@ -451,7 +456,7 @@
       '<div class="stat"><b>' + num(tt.loc) + "</b><span>" + t("locH") + "</span></div>" +
       '<div class="stat"><b>' + fmtBytes(tt.bytes) + "</b><span>" + t("size") + "</span></div>";
     var gen = (st.generated_at || "").slice(0, 10);
-    $("fGen").textContent = t("gen") + (gen ? " · " + gen : "") + " · awesome-scripts v1.21";
+    $("fGen").textContent = t("gen") + (gen ? " · " + gen : "") + " · awesome-scripts";
   }
 
   function render() {

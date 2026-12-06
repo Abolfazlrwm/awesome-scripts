@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Reader\Ods;
 use DOMDocument;
 use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use stdClass;
 
 class PageSettings
 {
@@ -21,6 +22,12 @@ class PageSettings
      */
     private array $tableStylesCrossReference = [];
 
+    /**
+     * @var bool[] whether a table style lays its sheet out right to left
+     */
+    private array $tableStylesRightToLeft = [];
+
+    /** @var mixed[] */
     private array $pageLayoutStyles = [];
 
     /**
@@ -114,6 +121,8 @@ class PageSettings
                 $styleVisibility = 'true';
                 foreach ($styleXreferenceSet->getElementsByTagNameNS($this->stylesNs, 'table-properties') as $tableProperties) {
                     $styleVisibility = $tableProperties->getAttributeNS($this->tableNs, 'display');
+                    // rl-tb, or rl, which ODF also allows
+                    $this->tableStylesRightToLeft[$styleXRefName] = str_starts_with($tableProperties->getAttributeNS($this->stylesNs, 'writing-mode'), 'rl');
                 }
                 $this->tableStylesCrossReference[$styleXRefName] = $styleVisibility;
             }
@@ -136,6 +145,13 @@ class PageSettings
         );
     }
 
+    public function setRightToLeftForWorksheet(Worksheet $worksheet, string $styleName): void
+    {
+        if (array_key_exists($styleName, $this->tableStylesRightToLeft)) {
+            $worksheet->setRightToLeft($this->tableStylesRightToLeft[$styleName]);
+        }
+    }
+
     public function setPrintSettingsForWorksheet(Worksheet $worksheet, string $styleName): void
     {
         if (!array_key_exists($styleName, $this->masterStylesCrossReference)) {
@@ -151,12 +167,15 @@ class PageSettings
         if (!array_key_exists($printSettingsIndex, $this->pageLayoutStyles)) {
             return;
         }
+        /** @var (object{orientation: string, scale: int|string, printOrder: ?string,
+         * horizontalCentered: bool, verticalCentered: bool, marginLeft: float, marginRight: float, marginTop: float,
+         * marginBottom: float, marginHeader: float, marginFooter: float}&stdClass) */
         $printSettings = $this->pageLayoutStyles[$printSettingsIndex];
 
         $worksheet->getPageSetup()
             ->setOrientation($printSettings->orientation ?? PageSetup::ORIENTATION_DEFAULT)
             ->setPageOrder($printSettings->printOrder === 'ltr' ? PageSetup::PAGEORDER_OVER_THEN_DOWN : PageSetup::PAGEORDER_DOWN_THEN_OVER)
-            ->setScale((int) trim($printSettings->scale, '%'))
+            ->setScale((int) trim((string) $printSettings->scale, '%'))
             ->setHorizontalCentered($printSettings->horizontalCentered)
             ->setVerticalCentered($printSettings->verticalCentered);
 
