@@ -2,14 +2,7 @@
 
 ## [Unreleased]
 
-- Correct the remaining 201-project fallbacks and social SVG to the current
-  208-project catalog; refresh the code-search inventory figures to
-  2,430 files / 725,882 lines.
-- Align the architecture and development guides with the actual Lint
-  workflow (Python, JavaScript and PHP), rather than claiming eight-language
-  syntax coverage that the workflow does not currently provide.
-- Bump the service-worker cache namespace so installed PWAs refresh the
-  corrected gallery shell and its metadata.
+_Nothing yet._
 
 
 All notable releases of this repository. Every entry matches a published [GitHub Release](https://github.com/Abolfazlrwm/awesome-scripts/releases) with a downloadable ZIP archive.
@@ -19,6 +12,21 @@ All notable releases of this repository. Every entry matches a published [GitHub
 > قالب: `نسخه — تاریخ — پروژه‌ها (دسته‌ها) · نکات اصلی`
 
 ---
+
+## [v1.33.0] — 2026-12-06 — 🛡 Production Hardening — 3 broken projects fixed · 13 dependency alerts closed · gallery XSS fixed
+
+- **Broken projects repaired** — `faoxima-panel-bot` and `kaj-anonymous-bot` shipped without the `lib/` files they `require` (the root `.gitignore`'s unanchored Python `lib/` pattern swallowed them), so both died with a PHP fatal error on the first request. 14 files recovered verbatim from the code-search payload; packaging ignore patterns are now anchored to the repo root. `pirce-currency-bot`'s table installer included `config.php` while the file is `Config.php` — fatal on Linux hosting, invisible on Windows.
+- **Security: dependencies** — `faoxima-panel-bot` vendored PhpSpreadsheet 4.1.0 (13 Dependabot alerts: 1 critical SSRF/RCE, 9 high XXE/DoS/SSRF, 3 moderate XSS). Upgraded to 5.12.0 with the PHP platform pinned to the declared 8.2 minimum; `composer audit` is clean, `composer.lock` is committed, and the missing `sodium_compat` dependency is now installed. The admin “export users / orders / payments” XLSX buttons, broken since the `re/rx` refactor dropped their `use` imports, work again.
+- **Security: site** — the gallery injected README-sourced catalog fields into `innerHTML` and an `<iframe src>` without escaping; reproduced in headless Edge (payload executed, `javascript:` link live) and fixed with a shared escaping / URL-allowlist / guarded-storage helper. Corrupt or blocked `localStorage` can no longer blank a page; the code-search highlighter no longer corrupts `&lt;`/`&amp;` entities.
+- **Security: secret scanning** — the validator only scanned an extension allowlist up to 1 MB, so 139 text files (`wrangler.toml`, systemd units, SQL dumps, extensionless scripts) and the 1.1 MB `php-bot-maker/Haji.php` were never inspected. Every non-binary file is now scanned, with new rules for Telegram API hashes, Google, Slack, Stripe-live and GitHub fine-grained tokens. The full git history was re-scanned: clean.
+- **New validator checks** — literal PHP `require`/`include` targets must exist with exact case (Linux semantics on every OS); per-category README counts are enforced; `--project SLUG` validates one folder. Fixed a bug that scanned every project twice.
+- **Data pipeline** — code index and stats are built only from files git ships (ignored files can no longer leak into the published search payload), byte-reproducible across OSes, and gained `--check` modes that CI now gates. The search download shrank from 9.15 MB to 7.58 MB (vendored code and 16 phantom files removed).
+- **CI** — stats/code-index freshness gates, unit tests on Python 3.11 + 3.13, NUL-safe `git ls-files -z | xargs -0` linting, concurrency and timeouts; the Release workflow now also runs the test suite.
+- **UX & accessibility** — the “Live demo only” / “Favorites” toggles rendered as unstyled native buttons (undefined CSS class); now styled chips with `aria-pressed`. Stale literals removed (the hero said 136 bots instead of 149; footers claimed v1.21/v1.23).
+- **Tests** — pipeline suite grew from 41 to 89 tests, including Node-executed site tests and real temporary git repositories.
+- Carried over from Unreleased: 208-project counters and social SVG corrected; architecture and development guides aligned with the actual Lint workflow; service-worker cache namespace bumped (now `as-v1.33.0`).
+
+دو پروژه که بدون فایل‌های `lib/` خود منتشر شده بودند و یک پروژه با خطای حروف بزرگ/کوچک در include ترمیم شدند؛ ۱۳ هشدار امنیتی وابستگی (از جمله یک مورد بحرانی) با ارتقای PhpSpreadsheet به ۵٫۱۲ بسته شد و خروجی Excel پنل ادمین دوباره کار می‌کند؛ آسیب‌پذیری XSS گالری با تست مرورگر واقعی اثبات و رفع شد؛ اسکن سکرت حالا همه‌ی فایل‌های متنی را پوشش می‌دهد و کل تاریخچه‌ی گیت تمیز است؛ داده‌های سایت بازتولیدپذیر شدند و CI تازه‌بودن‌شان را تضمین می‌کند؛ تعداد تست‌ها از ۴۱ به ۸۹ رسید.
 
 ## [v1.32.0] — 2026-12-05 — 🆕 Seven New Projects — bots ×7 · updates ×2
 
