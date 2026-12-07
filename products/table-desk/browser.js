@@ -21,6 +21,9 @@
   const ids = compare ? ['before', 'after'] : ['before'];
   const revision = {before:0, after:0};
   const busy = new Set();
+  // HTML textareas normalize CRLF. Keep original decoded file data until edited,
+  // so a multiline quoted value compares identically in the browser and CLI.
+  const fileContents = new Map();
   const t = k => labels[lang][k];
   const num = n => n.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US');
   const elem = (tag, value, className) => {
@@ -84,7 +87,7 @@
     reset('dirty');
     try {
       const parsed = ids.map(id => {
-        try { return E.parse($(id).value, $('delimiter').value); }
+        try { return E.parse(fileContents.has(id) ? fileContents.get(id) : $(id).value, $('delimiter').value); }
         catch (err) { if (compare && err instanceof E.TableError) throw new E.TableError(err.code,err.record,id); throw err; }
       });
       table = parsed[0];
@@ -93,7 +96,7 @@
     } catch (err) { problem = err; }
     render();
   }
-  function cancel(id) { revision[id]++; busy.delete(id); $('file-' + id).value = ''; }
+  function cancel(id) { revision[id]++; busy.delete(id); fileContents.delete(id); $('file-' + id).value = ''; }
   function demo() {
     ids.forEach(cancel);
     $('delimiter').value = 'auto';
@@ -126,12 +129,13 @@
       if (!file) return;
       const current = ++revision[id];
       busy.add(id);
+      fileContents.delete(id);
       $(id).value = '';
       reset('loading');
       try {
         if (file.size > E.LIMITS.bytes) throw new E.TableError('limit');
         const value = E.decode(await file.arrayBuffer());
-        if (current === revision[id]) { $(id).value = value; notice = 'read'; }
+        if (current === revision[id]) { fileContents.set(id, value); $(id).value = value; notice = 'read'; }
       } catch (err) { if (current === revision[id]) problem = err; }
       finally { if (current === revision[id]) { busy.delete(id); render(); } }
     });

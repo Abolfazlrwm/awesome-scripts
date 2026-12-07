@@ -49,6 +49,15 @@ def main():
                 assert report['counts']['modified'] == 1 and len(report['changes']) == 3
                 page.locator('details summary').first.click()
                 expect(page.locator('details[open] table')).to_be_visible()
+                # A file input must retain embedded CRLF values even though a
+                # textarea displays normalized newlines. The CLI uses exact values.
+                for side, content in [('before', b'sku,n\r\n001,"a\r\nb"'), ('after', b'sku,n\n001,"a\nb"')]:
+                    page.locator('#file-' + side).set_input_files({
+                        'name': side + '.csv', 'mimeType': 'text/csv', 'buffer': content,
+                    })
+                    expect(page.locator('#' + side)).to_have_value('sku,n\n001,"a\nb"')
+                page.locator('#run').click()
+                expect(page.locator('.kpi b').nth(2)).to_have_text('1')
                 page.locator('#key').fill('not-a-column')
                 page.locator('#run').click()
                 expect(page.locator('#status')).to_have_attribute('data-state', 'error')

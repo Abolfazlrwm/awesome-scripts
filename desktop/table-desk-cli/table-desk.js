@@ -9,7 +9,7 @@ Both commands accept --delimiter. Omit --out to print JSON. Existing files are n
 Exit status: 0 success, 1 differences with --fail-on-change, 2 invalid input / I/O error.`;
 
 function load(path, format) {
-  const fd = fs.openSync(path, 'r');
+  const fd = fs.openSync(path, fs.constants.O_RDONLY | (fs.constants.O_NONBLOCK || 0));
   try {
     const info = fs.fstatSync(fd);
     if (!info.isFile()) throw new Error('Expected a regular file.');
