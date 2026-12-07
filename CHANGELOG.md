@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Build search payloads and aggregate project statistics from staged Git blobs, not untracked files or unstaged edits. Deliver fingerprinted search snapshots on demand, with corruption detection, retry, bounded offline caching and a browser acceptance test.
 - **Table Desk 1.1.0** (independent product release): search the full comparison by ID/modified field, filter changes and page through results. Both browser tools and the CLI can export a standalone English/Persian HTML brief containing only aggregate counts. Existing JSON and exit-status contracts remain unchanged.
 - Give Table Desk a bilingual, shareable GitHub Pages overview with direct demos, offline download and checksum. Consolidate public issue forms and keep security reports on the private reporting route. This presentation update does not change the shipped 1.0.0 bundle.
 - Add **Table Desk 1.0.0**, an independently packaged local-data product: two bilingual browser tools (CSV Inspector and Snapshot Compare) and a Node.js CLI. Includes deterministic JSON reports, offline samples and a separate product ZIP/checksum. The collection now contains 211 projects.

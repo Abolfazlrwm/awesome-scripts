@@ -6,7 +6,7 @@ Everything you need to work on the repository itself (tooling, site, CI) or to a
 
 - **Python 3.11+** — the tooling is stdlib-only; `pytest` is the only dev dependency
 - **Node.js 20+** (recommended) — the site tests in `tools/tests/test_site_pages.py` execute the pages' inline JavaScript with Node; they are skipped, not failed, when Node is missing
-- **git** — the tooling lists files with `git ls-files`, so ignored files (local `.env`, runtime data) are never validated, indexed or published
+- **Git 2.38+** — publication uses regular files and blob IDs from the Git index. Local validation also inspects untracked non-ignored candidates so problems can be caught before staging.
 - No build step, no framework — the site is plain HTML/CSS/JS
 
 ```bash
@@ -26,6 +26,9 @@ python -m pytest tools/tests -q        # must pass before you start
 ```bash
 python tools/generate_catalog.py          # rebuild data/catalog.{json,js}
 python tools/generate_sitemap.py          # only if the project ships index.html
+# Review the new project's files, then stage only the intended public sources.
+# For edits to existing files, stage the intended hunks (e.g. git add -p).
+git add -- bots/my-new-bot
 python tools/generate_stats.py            # per-project size stats (compare.html)
 python tools/generate_code_index.py       # code-search payloads (search.html)
 python tools/validate_projects.py --project my-new-bot   # fast single-folder check
@@ -52,6 +55,14 @@ python -m pytest tools/tests -q
 | Catalog, gallery layout or featured previews | `generate_presentation.py` then `render_presentation.py` (see below) |
 
 CI runs `--check` modes for the catalog, sitemap, stats and code index — regenerate **before** you commit, or the Validate job will fail. All four generators are deterministic: the same files produce the same bytes on Windows and Linux (text is measured with LF line endings, gzip headers carry no timestamp).
+
+### Local checks are not publication inputs
+
+Validate the working folder first. Search text, per-project statistics and the current history snapshot are built from **staged regular-file blobs**, not the live contents of the directory. An unstaged edit does not appear until staged; a locally deleted file is still present until the deletion is staged. Symlinks and submodules are excluded. Publishing from a nested directory, an extracted ZIP, or an unavailable/conflicted Git index fails instead of scanning local drafts. This is a selection boundary, **not** a secret detector: sensitive content explicitly staged by mistake is still sensitive.
+
+> برای انتشار، ابتدا فقط فایل‌ها یا تغییرات بازبینی‌شده را stage کنید. بررسی محلی همچنان فایل‌های تازه را می‌بیند؛ متن جست‌وجوی سایت از نسخه‌ی انتخاب‌شده در گیت ساخته می‌شود.
+
+Rebuild the search index and include **both** gzip payloads and `data/search-manifest.json` in the same change. `--check` verifies their decoded content and the compressed sizes and hashes. The page loads no search payload on an empty query. On the first valid keyword it fetches a current manifest and checks both SHA-256 fingerprints before rendering. The hashes prevent accidental version mixing; they are not signatures. Offline search needs a successfully cached matching pair and browser storage. `python tools/check_search_offline.py` exercises cold load, version rollover, damaged data, retry and a reload after the local server is stopped (Playwright/Chromium required).
 
 ### README and gallery artwork
 
