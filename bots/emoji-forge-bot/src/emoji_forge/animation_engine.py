@@ -549,16 +549,17 @@ def tgs_add_text_layer(doc: dict, text: str, font_path: str, size: float = 36.0,
 # fonts. Ehsan's standing choice (2026-10-29): brand names use the
 # cute-bold font — choose_font_for_tgs prefers it whenever present.
 import os as _os
+from .font_paths import preferred_path
 
 _FONTS_DIR = _os.path.join(
     _os.path.dirname(_os.path.abspath(__file__)), "..", "..", "assets", "fonts")
 FONT_STYLES = {
     "cute_bold": (_os.path.join(_FONTS_DIR, "Fredoka-Bold.ttf"), "کیوت و پررنگ (فردوکا)"),
     "cute_round": (_os.path.join(_FONTS_DIR, "Baloo2-ExtraBold.ttf"), "کیوت و گرد (بالو)"),
-    "bold_sans": ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "پررنگ و بازیگوش"),
+    "bold_sans": (preferred_path("bold_sans"), "پررنگ و بازیگوش"),
     "display": ("/usr/share/fonts/truetype/noto/NotoSansDisplay-Bold.ttf", "مدرن و تمیز"),
-    "mono": ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", "تکنولوژیک و گیمی"),
-    "serif": ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "شیک و کلاسیک"),
+    "mono": (preferred_path("mono"), "تکنولوژیک و گیمی"),
+    "serif": (preferred_path("serif"), "شیک و کلاسیک"),
     "liberation_sans": ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", "ساده و خوانا"),
     "noto_serif": ("/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf", "رسمی و لوکس"),
 }
@@ -578,7 +579,6 @@ for _entry in _REGISTRY_FONTS:
     if _entry["id"] not in FONT_STYLES:
         FONT_STYLES[_entry["id"]] = (
             _os.path.join(_FONTS_DIR, _entry["file"]), _entry["fa"])
-del _entry
 
 # Module-level font override: when set (and the font file exists),
 # choose_font_for_tgs returns that style for every document until
