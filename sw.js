@@ -2,7 +2,7 @@
    on the same GitHub Pages origin share CacheStorage, not our worker scope. */
 const scope = self.registration.scope;
 const prefix = 'awesome-scripts:' + scope + ':';
-const VERSION = prefix + 'shell-3';
+const VERSION = prefix + 'shell-4';
 const pages = ['', 'index.html', 'compare.html', 'search.html', 'stats.html'];
 const shell = pages.concat([
   'manifest.json', 'data/catalog.js', 'data/stats.js', 'data/stats-history.js',

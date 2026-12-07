@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T10:00:52+03:30",
+  "generated_at": "2026-12-07T10:17:39+03:30",
   "totals": {
-    "files": 3324,
-    "loc": 708377,
-    "bytes": 71350535
+    "files": 3332,
+    "loc": 708501,
+    "bytes": 71878353
   },
   "projects": {
     "2048-web": {
@@ -850,6 +850,21 @@
       "files": 6,
       "loc": 1665,
       "bytes": 89449
+    },
+    "table-desk-cli": {
+      "files": 2,
+      "loc": 58,
+      "bytes": 4638
+    },
+    "table-desk-compare": {
+      "files": 3,
+      "loc": 36,
+      "bytes": 277261
+    },
+    "table-desk-inspector": {
+      "files": 3,
+      "loc": 30,
+      "bytes": 245919
     },
     "telegram-channel-landing-page": {
       "files": 3,

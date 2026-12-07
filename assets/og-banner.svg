@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
 <title id="title">Awesome Scripts — project catalog</title>
-<desc id="desc">208 projects: 149 Telegram bots, 51 web tools and 8 desktop utilities. 43 demo links.</desc>
+<desc id="desc">211 projects: 149 Telegram bots, 53 web tools and 9 desktop utilities. 45 demo links.</desc>
 <defs>
   <linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#112636"/><stop offset=".53" stop-color="#101c2f"/><stop offset="1" stop-color="#181b36"/></linearGradient>
   <linearGradient id="ink"><stop stop-color="#71e7dd"/><stop offset=".55" stop-color="#6dbeff"/><stop offset="1" stop-color="#aa98ff"/></linearGradient>
@@ -16,14 +16,14 @@
 <text y="250" fill="#94a9c3" font-size="19">Browse the catalog in English or Persian.</text>
 <rect x="694" y="8" width="388" height="267" rx="16" fill="#112235" stroke="#395067"/>
 <text x="722" y="45" fill="#9ab0c5" font-size="13" font-weight="bold" letter-spacing="3">CATALOG INVENTORY</text>
-<text x="718" y="110" fill="#f4f8ff" font-size="64" font-weight="bold">208</text>
+<text x="718" y="110" fill="#f4f8ff" font-size="64" font-weight="bold">211</text>
 <text x="855" y="108" fill="#a9c1d6" font-size="19">projects</text>
-<rect x="722.000" y="133" width="232.812" height="5" fill="#67d8ff"/>
-<rect x="954.812" y="133" width="79.688" height="5" fill="#ac95ff"/>
-<rect x="1034.500" y="133" width="12.500" height="5" fill="#80e1bc"/>
+<rect x="722.000" y="133" width="229.502" height="5" fill="#67d8ff"/>
+<rect x="951.502" y="133" width="81.635" height="5" fill="#ac95ff"/>
+<rect x="1033.137" y="133" width="13.863" height="5" fill="#80e1bc"/>
 <circle cx="727" cy="165" r="4" fill="#67d8ff"/><text x="743" y="170" fill="#d9e8f4" font-size="17">Telegram bots</text><text x="1048" y="170" text-anchor="end" fill="#f4fbff" font-size="17" font-weight="bold">149</text>
-<circle cx="727" cy="199" r="4" fill="#ac95ff"/><text x="743" y="204" fill="#d9e8f4" font-size="17">Web tools</text><text x="1048" y="204" text-anchor="end" fill="#f4fbff" font-size="17" font-weight="bold">51</text>
-<circle cx="727" cy="233" r="4" fill="#80e1bc"/><text x="743" y="238" fill="#d9e8f4" font-size="17">Desktop utilities</text><text x="1048" y="238" text-anchor="end" fill="#f4fbff" font-size="17" font-weight="bold">8</text>
+<circle cx="727" cy="199" r="4" fill="#ac95ff"/><text x="743" y="204" fill="#d9e8f4" font-size="17">Web tools</text><text x="1048" y="204" text-anchor="end" fill="#f4fbff" font-size="17" font-weight="bold">53</text>
+<circle cx="727" cy="233" r="4" fill="#80e1bc"/><text x="743" y="238" fill="#d9e8f4" font-size="17">Desktop utilities</text><text x="1048" y="238" text-anchor="end" fill="#f4fbff" font-size="17" font-weight="bold">9</text>
 </g><g font-family="Arial,Helvetica,sans-serif"><path d="M58 554h1083" stroke="#365168"/>
-<text x="58" y="591" fill="#c3d5e6" font-size="16" font-weight="bold">12 stack labels  ·  43 demo links</text>
+<text x="58" y="591" fill="#c3d5e6" font-size="16" font-weight="bold">12 stack labels  ·  45 demo links</text>
 <text x="1140" y="591" fill="#9bb5cf" font-size="15" text-anchor="end">abolfazlrwm.github.io/awesome-scripts</text></g></svg>

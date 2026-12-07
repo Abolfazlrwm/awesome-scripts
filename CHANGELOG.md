@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add **Table Desk 1.0.0**, an independently packaged local-data product: two bilingual browser tools (CSV Inspector and Snapshot Compare) and a Node.js CLI. Includes deterministic JSON reports, offline samples and a separate product ZIP/checksum. The collection now contains 211 projects.
+- **میز داده**: بازرس CSV، مقایسه‌گر جدولی و خط فرمان آفلاین با یک موتور مشترک، ورودی فارسی و گزارش قابل دانلود.
 - Rebuild the bilingual repository introduction, gallery preview, cover artwork and walkthrough from the catalog. Guard presentation counts and raster provenance in CI; refresh the release chart, count C sources and use distinct calendar months for commit activity.
 - Repair setup paths in 59 project guides. Extend CI beyond syntax lint with offline bot suites, a real spreadsheet round trip, compiled C exercises, and additional language builds.
 - Stop duplicate-file deletion on stale comparisons and refuse report/undo collisions. Keep admin exports outside the web root and preserve the first record, nulls and text identifiers.

@@ -2,23 +2,23 @@
   "repo": "Abolfazlrwm/awesome-scripts",
   "repo_url": "https://github.com/Abolfazlrwm/awesome-scripts",
   "site_url": "https://abolfazlrwm.github.io/awesome-scripts/",
-  "generated_at": "2026-12-05T14:18:59+03:30",
-  "count": 208,
+  "generated_at": "2026-12-07T10:15:59+03:30",
+  "count": 211,
   "stats": {
     "categories": {
-      "web-tool": 51,
+      "web-tool": 53,
       "telegram-bot": 149,
-      "desktop-tool": 8
+      "desktop-tool": 9
     },
     "languages": {
-      "HTML/CSS/JS": 41,
+      "HTML/CSS/JS": 43,
       "Python": 87,
       "PHP": 60,
       "Lua": 1,
       "C": 1,
       "JavaScript": 7,
       "PowerShell": 1,
-      "Node.js": 5,
+      "Node.js": 6,
       "HTML/CSS": 2,
       "Java": 1,
       "C++": 1,
@@ -2063,6 +2063,42 @@
       "name_fa": "تبچی فروارد",
       "description_fa": "فوروارد خودکار پست‌های کانال‌های مبدأ به مقصدها با MadelineProto — پشتیبانی چند تبچه و پوشه‌های کش مدیا",
       "preview": null
+    },
+    {
+      "slug": "table-desk-cli",
+      "path": "desktop/table-desk-cli",
+      "category": "desktop-tool",
+      "language": "Node.js",
+      "name_en": "Table Desk Cli",
+      "description_en": "Table Desk CLI — offline CSV quality and comparison reports with automation exit codes",
+      "demo": null,
+      "name_fa": "خط فرمان میز داده",
+      "description_fa": "بررسی و مقایسه‌ی محلی CSV با گزارش JSON و کد خروج مناسب برای خودکارسازی",
+      "preview": null
+    },
+    {
+      "slug": "table-desk-compare",
+      "path": "web/table-desk-compare",
+      "category": "web-tool",
+      "language": "HTML/CSS/JS",
+      "name_en": "Table Desk Compare",
+      "description_en": "Table Desk Compare — keyed CSV snapshot changes with field-level detail, no upload",
+      "demo": "https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/",
+      "name_fa": "مقایسه‌گر میز داده",
+      "description_fa": "مقایسه‌ی دو جدول براساس شناسه و نمایش تغییرات هر فیلد، بدون آپلود",
+      "preview": "web/table-desk-compare/docs/preview.png"
+    },
+    {
+      "slug": "table-desk-inspector",
+      "path": "web/table-desk-inspector",
+      "category": "web-tool",
+      "language": "HTML/CSS/JS",
+      "name_en": "Table Desk Inspector",
+      "description_en": "Table Desk CSV Inspector — local blank, duplicate-row and column profiles with JSON export",
+      "demo": "https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/",
+      "name_fa": "بازرس CSV میز داده",
+      "description_fa": "گزارش محلی خانه‌های خالی، ردیف‌های تکراری و مقادیر یکتا با خروجی JSON",
+      "preview": "web/table-desk-inspector/docs/preview.png"
     },
     {
       "slug": "telegram-channel-landing-page",
