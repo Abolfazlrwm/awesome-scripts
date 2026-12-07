@@ -6,9 +6,8 @@ DecompressionStream — keeps the repo lean):
   data/code-index.json.gz   — token -> [fileIdx, lineNo, ...] postings
   data/code-texts.json.gz   — full source text of every indexed file
 
-Only files that git ships are indexed (tools/repo_files.py): ignored files
-such as local ``.env`` files or runtime data can never leak into the
-published payload. Third-party ``vendor/`` trees are skipped — they are noise
+Read regular file blobs from the staged Git index (tools/publish_snapshot.py),
+never local draft files or unstaged working-tree contents. Third-party ``vendor/`` trees are skipped — they are noise
 in a search over the collection's own code.
 
 Output is reproducible: same files in, same bytes out (sorted postings,
@@ -33,7 +32,7 @@ if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
 from repo_files import REPO_ROOT as _REPO_ROOT  # noqa: E402
-from repo_files import read_text, repo_files  # noqa: E402
+from publish_snapshot import contents, project_blobs  # noqa: E402
 
 REPO_ROOT = _REPO_ROOT
 PROJECT_DIR_NAMES = ("bots", "web", "desktop")
@@ -51,26 +50,19 @@ TEXTS_PATH = "data/code-texts.json.gz"
 def collect_files(root: Path | None = None) -> list[tuple[str, str, str]]:
     """Return (project slug, repo-relative path, text) for every indexable file."""
     root = (root or REPO_ROOT).resolve()
-    files: list[tuple[str, str, str]] = []
-    for base in PROJECT_DIR_NAMES:
-        if not (root / base).is_dir():
+    files = []
+    blobs = [blob for blob in project_blobs(root, PROJECT_DIR_NAMES)
+             if len(blob.path.split("/")) >= 3 and blob.size <= MAX_FILE_BYTES
+             and Path(blob.path).suffix.lower() in CODE_EXTS
+             and not SKIP_DIRS.intersection(blob.path.split("/")[:-1])]
+    # Keep the historical category order so file IDs do not churn.
+    blobs.sort(key=lambda blob: (PROJECT_DIR_NAMES.index(blob.path.split("/", 1)[0]), blob.path))
+    for blob, raw in contents(root, blobs):
+        if b"\0" in raw[:8000]:
             continue
-        for path in repo_files(root, under=base):
-            rel = path.relative_to(root).as_posix()
-            parts = rel.split("/")
-            if len(parts) < 3 or any(part in SKIP_DIRS for part in parts[:-1]):
-                continue
-            if path.suffix.lower() not in CODE_EXTS:
-                continue
-            try:
-                if path.stat().st_size > MAX_FILE_BYTES:
-                    continue
-                text = read_text(path)
-            except OSError:
-                continue
-            if not text.strip():
-                continue
-            files.append((parts[1], rel, text))
+        text = raw.replace(b"\r\n", b"\n").decode("utf-8-sig", errors="replace")
+        if text.strip():
+            files.append((blob.path.split("/")[1], blob.path, text))
     return files
 
 

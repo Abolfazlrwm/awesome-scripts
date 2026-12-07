@@ -1,22 +1,9 @@
 #!/usr/bin/env python3
-"""Shared, git-aware file listing for the awesome-scripts tooling.
+"""Working-tree discovery for LOCAL validation, including not-yet-staged files.
 
-Every generator and the validator used to walk the filesystem with
-``Path.rglob``. That had two real consequences:
-
-* files that are **ignored by git** (local ``.env`` files, runtime data, or
-  folders swallowed by an over-broad ``.gitignore`` pattern) were indexed and
-  published inside ``data/code-texts.json.gz`` although they never existed in
-  the repository; and
-* byte counts depended on the checkout's line endings, so ``data/stats.json``
-  differed between Windows and Linux for the very same commit.
-
-This module answers one question consistently: *which files would this
-commit ship?* Inside a git work tree that is the union of tracked files and
-untracked files that are **not** ignored (so a project that is about to be
-added is already validated and indexed). Outside git — e.g. an extracted
-release archive — it falls back to a filesystem walk that skips VCS,
-dependency and cache folders.
+Never use this listing to publish file contents. Publication requires the
+staged Git snapshot from tools/publish_snapshot.py and does not fall back to
+walking an archive. This validator also supports checking standalone folders.
 """
 
 from __future__ import annotations
@@ -67,7 +54,7 @@ def _listing(root: Path) -> tuple[str, ...]:
 
 
 def repo_files(root: Path | None = None, under: str | Path | None = None) -> list[Path]:
-    """List shippable files as absolute paths, sorted, optionally below ``under``.
+    """List validation candidates as absolute paths, sorted, optionally below ``under``.
 
     ``under`` is a path relative to ``root`` (``"bots/dice-duel-bot"``) or an
     absolute path inside it. Files deleted from the work tree but still in the
