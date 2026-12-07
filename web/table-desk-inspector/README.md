@@ -8,6 +8,10 @@ Open `index.html` in a current browser from a full checkout or extracted Table D
 
 در یک نسخه‌ی کامل و استخراج‌شده، صفحه را باز کنید، فایل UTF-8 را انتخاب کنید یا متن را بچسبانید و «بررسی جدول» را بزنید. نام ستون تکراری و سطر ناقص خطای مشخص دارند. برای آزمایش نیازی به فایل واقعی نیست؛ نمونه‌ی داخلی را بارگذاری کنید.
 
+Use **Counts-only HTML** to share printable totals without the original names or values.
+
+برای ارائه، «خلاصه‌ی آماری HTML» فقط تعدادها را صادر می‌کند.
+
 ![Inspector report](docs/preview.png)
 
 MIT · @Abolfazl_rwm

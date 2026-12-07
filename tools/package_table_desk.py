@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     'LICENSE',
     'products/table-desk/README.md', 'products/table-desk/core.js',
-    'products/table-desk/app.css', 'products/table-desk/browser.js',
+    'products/table-desk/app.css', 'products/table-desk/browser.js', 'products/table-desk/summary.js',
     'products/table-desk/before.csv', 'products/table-desk/after.csv',
+    'products/table-desk/example-summary-en.html', 'products/table-desk/example-summary-fa.html',
     'web/table-desk-inspector/index.html', 'web/table-desk-inspector/README.md',
     'web/table-desk-inspector/docs/preview.png', 'web/table-desk-compare/index.html',
     'web/table-desk-compare/README.md', 'web/table-desk-compare/docs/preview.png',
@@ -24,6 +25,8 @@ Extract this whole archive before opening either page. No install or server is r
   Inspect:   web/table-desk-inspector/index.html
   Compare:   web/table-desk-compare/index.html
   Guide:     products/table-desk/README.md
+  Sample:    products/table-desk/example-summary-en.html (or example-summary-fa.html)
+  Share:     choose Counts-only HTML in either tool for a printable numeric brief.
 
 For an offline CLI demo, run from this directory with Node.js 20+:
   node desktop/table-desk-cli/table-desk.js compare products/table-desk/before.csv products/table-desk/after.csv --key sku

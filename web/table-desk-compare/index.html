@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Table Desk · Compare</title>
 <link rel="stylesheet" href="../../products/table-desk/app.css">
-<script defer src="../../products/table-desk/core.js"></script><script defer src="../../products/table-desk/browser.js"></script>
+<script defer src="../../products/table-desk/core.js"></script><script defer src="../../products/table-desk/summary.js"></script><script defer src="../../products/table-desk/browser.js"></script>
 </head><body data-mode="comparison">
 <a class="skip" href="#main" data-i18n="skip">Skip to workspace</a>
 <header><div class="bar"><a class="brand" href="../table-desk-inspector/index.html"><b class="mark" aria-hidden="true">▦</b> Table Desk</a>
@@ -31,6 +31,18 @@
 <label for="delimiter" data-i18n="delimiter">Delimiter</label><select id="delimiter"><option value="auto" data-i18n="auto">Detect from header</option><option value="comma" data-i18n="comma">Comma</option><option value="semicolon" data-i18n="semicolon">Semicolon</option><option value="tab" data-i18n="tab">Tab</option></select><label for="key" data-i18n="key">Key column</label><input type="text" id="key" dir="auto" value="sku" aria-describedby="key-hint"><small id="key-hint" data-i18n="keyHint">Use a unique, nonempty ID in both tables.</small>
 <div class="actions"><button class="primary" id="run" type="button">Run</button><button class="plain" type="button" id="clear" data-i18n="clear">Clear</button></div>
 <small data-i18n="limits">Per file: UTF-8 · 2 MiB · 20,000 rows.</small></aside>
-<section class="panel results" aria-labelledby="report-heading"><div class="heading"><div><span class="eyebrow" data-i18n="report">REPORT</span><h2 id="report-heading"></h2></div><button class="plain" type="button" id="download" disabled data-i18n="export">Save JSON</button></div>
-<p role="status" aria-live="polite" id="status"></p><div id="output"></div></section></div>
+<section class="panel results" aria-labelledby="report-heading"><div class="heading"><div><span class="eyebrow" data-i18n="report">REPORT</span><h2 id="report-heading"></h2></div><div class="exports"><button class="plain" type="button" id="download" disabled data-i18n="export">Full JSON</button>
+<button class="plain brief" type="button" id="brief" disabled data-i18n="brief">Counts-only HTML</button></div></div>
+<p class="note" data-i18n="exportNote">HTML contains totals only. Full JSON includes column names and may contain cell values.</p>
+<p role="status" aria-live="polite" id="status"></p><div id="output"></div>
+<section id="review" aria-labelledby="review-title" hidden>
+<h3 class="section-title" id="review-title" data-i18n="details">Record changes</h3>
+<div class="review-filters"><div><label for="review-query" data-i18n="find">Find an ID or changed column</label>
+<input type="search" id="review-query" dir="auto" autocomplete="off"></div>
+<div><label for="review-kind" data-i18n="showKind">Change type</label><select id="review-kind">
+<option value="all" data-i18n="allChanges">All changes</option><option value="added" data-i18n="added">Added</option>
+<option value="removed" data-i18n="removed">Removed</option><option value="modified" data-i18n="modified">Modified</option></select></div></div>
+<p id="review-count" class="note" role="status" aria-live="polite"></p><div id="review-list"></div>
+<div class="pager" id="pager"><button class="plain" type="button" id="page-prev" data-i18n="pagePrev">Previous page</button>
+<button class="plain" type="button" id="page-next" data-i18n="pageNext">Next page</button></div></section></section></div>
 </main><footer>Table Desk <span id="version"></span> · <span data-i18n="footer">Part of Awesome Scripts</span> · @Abolfazl_rwm</footer></body></html>

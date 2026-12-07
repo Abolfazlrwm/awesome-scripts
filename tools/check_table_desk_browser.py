@@ -41,6 +41,56 @@ def check_showcase(page, checkout):
     print('PASS: bilingual product overview, published links, mobile layout and inventory example')
 
 
+def check_full_review(page, root):
+    """Reach the last change past the former limit and export the unfiltered totals."""
+    page.goto((root / 'web/table-desk-compare/index.html').as_uri())
+    header = 'private-id,private-stock\n'
+    before = header + '\n'.join(f'key-{i:03},private-old' for i in range(103))
+    after = header + '\n'.join(f'key-{i:03},private-new' for i in range(102)) + '\nnew-item,private-new'
+    page.locator('#before').fill(before)
+    page.locator('#after').fill(after)
+    page.locator('#key').fill('private-id')
+    page.locator('#run').click()
+    expect(page.locator('#review-count')).to_contain_text('1–25 of 104')
+    for _ in range(4):
+        page.locator('#page-next').click()
+    expect(page.locator('#review-count')).to_contain_text('101–104 of 104')
+    expect(page.locator('#page-next')).to_be_disabled()
+    page.locator('#page-prev').click()
+    expect(page.locator('#review-count')).to_contain_text('76–100 of 104')
+    page.locator('#review-kind').select_option('modified')
+    expect(page.locator('#review-count')).to_contain_text('1–25 of 102')
+    page.locator('#review-query').fill('PRIVATE-stock')
+    expect(page.locator('#review-count')).to_contain_text('1–25 of 102')
+    page.locator('#review-query').fill('KEY-101')
+    expect(page.locator('#review-list details')).to_have_count(1)
+    expect(page.locator('#review-list summary')).to_contain_text('key-101')
+    page.locator('#review-kind').select_option('removed')
+    expect(page.locator('#review-count')).to_contain_text('No matching changes')
+    expect(page.locator('#review-list details')).to_have_count(0)
+    page.locator('#language').click()
+    with page.expect_download() as download:
+        page.locator('#brief').click()
+    exported = download.value
+    assert exported.suggested_filename == 'table-desk-comparison-summary-fa.html'
+    source = Path(exported.path()).read_text(encoding='utf-8')
+    assert 'private-' not in source and 'key-101' not in source and 'new-item' not in source
+    assert '<script' not in source and 'lang="fa" dir="rtl"' in source
+    summary_page = page.context.new_page()
+    summary_page.set_content(source)
+    expect(summary_page.locator('html')).to_have_attribute('dir', 'rtl')
+    expect(summary_page.locator('article b').nth(0)).to_have_text('۱۰۳')
+    expect(summary_page.locator('article b').nth(2)).to_have_text('۱۰۴')
+    summary_page.emulate_media(media='print')
+    expect(summary_page.locator('table tbody tr')).to_have_count(4)
+    summary_page.close()
+    page.locator('#before').fill('id,name')
+    expect(page.locator('#brief')).to_be_disabled()
+    expect(page.locator('#download')).to_be_disabled()
+    expect(page.locator('#review')).to_be_hidden()
+    print('PASS: page boundaries, key/field search, filters, unfiltered private-count export and RTL print layout')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT, help='Checkout or extracted standalone package')
@@ -72,6 +122,11 @@ def main():
             report = json.loads(Path(download.value.path()).read_text(encoding='utf-8'))
             if tool == 'inspector':
                 assert report['rows'] == 6 and report['duplicateRows'] == 1
+                with page.expect_download() as numeric_download:
+                    page.locator('#brief').click()
+                numeric_source = Path(numeric_download.value.path()).read_text(encoding='utf-8')
+                assert 'Notebook' not in numeric_source and 'sku' not in numeric_source
+                assert '<b>6</b><span>Data rows</span>' in numeric_source
                 page.locator('#file-before').set_input_files({'name': 'fixture.csv', 'mimeType': 'text/csv', 'buffer': 'id,name\n001,سارا'.encode()})
                 expect(page.locator('#before')).to_have_value('id,name\n001,سارا')
                 expect(page.locator('#download')).to_be_disabled()
@@ -108,6 +163,7 @@ def main():
             page.set_viewport_size({'width': 1280, 'height': 830})
         if args.showcase_root:
             check_showcase(page, args.showcase_root.resolve())
+        check_full_review(page, root)
         assert not errors, errors
         assert not external, 'Offline product attempted an HTTP request'
         browser.close()

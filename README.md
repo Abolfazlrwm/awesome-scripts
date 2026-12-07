@@ -17,9 +17,9 @@ A bilingual collection of Telegram bots, web tools and desktop utilities. Each d
 
 ## Featured product: Table Desk
 
-Check an inventory export for gaps and duplicates, then compare it with yesterday's snapshot by SKU. Start with the built-in example; no sign-in or upload. The two browser tools and Node CLI share one reporting engine and ship together as a small offline bundle.
+Check an inventory export for gaps and duplicates, then compare it with yesterday's snapshot by SKU. Start with the built-in example; no sign-in or upload. Review the full change list by ID or field, then share a printable summary containing counts rather than record values. The browser tools and Node CLI use the same reporting engine.
 
-**[Explore Table Desk](https://abolfazlrwm.github.io/awesome-scripts/products/table-desk/)** · [Open the comparison demo](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/) · [Download the offline ZIP](https://github.com/Abolfazlrwm/awesome-scripts/releases/download/table-desk-v1.0.0/table-desk-v1.0.0.zip) · [Release notes and checksum](https://github.com/Abolfazlrwm/awesome-scripts/releases/tag/table-desk-v1.0.0)
+**[Explore Table Desk](https://abolfazlrwm.github.io/awesome-scripts/products/table-desk/)** · [Open the comparison demo](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/) · [Download the offline ZIP](https://github.com/Abolfazlrwm/awesome-scripts/releases/download/table-desk-v1.1.0/table-desk-v1.1.0.zip) · [Release notes and checksum](https://github.com/Abolfazlrwm/awesome-scripts/releases/tag/table-desk-v1.1.0)
 
 [![Standalone product acceptance](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/table-desk.yml/badge.svg?branch=main)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/table-desk.yml)
 
@@ -314,7 +314,7 @@ The repository uses the [MIT license](LICENSE). Retain attribution to **@Abolfaz
 
 ### محصول منتخب: میز داده
 
-[بازرس CSV](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/?lang=fa) و [مقایسه‌گر جدول](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/?lang=fa) را با مثال موجودی کالا امتحان کنید. همین گزارش‌ها با خط فرمان هم تولید می‌شوند. [صفحه‌ی معرفی میز داده](https://abolfazlrwm.github.io/awesome-scripts/products/table-desk/#fa) برای ارائه و [بسته‌ی آفلاین](https://github.com/Abolfazlrwm/awesome-scripts/releases/download/table-desk-v1.0.0/table-desk-v1.0.0.zip) برای دانلود در دسترس است.
+[بازرس CSV](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/?lang=fa) و [مقایسه‌گر جدول](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/?lang=fa) را با مثال موجودی کالا امتحان کنید. همین گزارش‌ها با خط فرمان هم تولید می‌شوند. [صفحه‌ی معرفی میز داده](https://abolfazlrwm.github.io/awesome-scripts/products/table-desk/#fa) برای ارائه و [بسته‌ی آفلاین](https://github.com/Abolfazlrwm/awesome-scripts/releases/download/table-desk-v1.1.0/table-desk-v1.1.0.zip) برای دانلود در دسترس است.
 
 ### فهرست پروژه‌ها
 
