@@ -75,3 +75,72 @@ test('CLI matches engine, protects output files, and exposes distinct automation
   assert.equal(run(['compare',a,b]).status,2); assert.equal(run(['profile',dir]).status,2);
   assert.equal(run(['profile',a,'--out']).status,2); assert.equal(run(['profile',a,'--unknown']).status,2);
 });
+
+const brief = require('../../products/table-desk/summary.js');
+
+test('counts-only profile is identical for unrelated source labels and values with equal metrics', () => {
+  const privateProfile = E.profile(E.parse('customer_secret,private_balance\nconfidential-a,42\nconfidential-a,42\nconfidential-b,'));
+  const other = E.profile(E.parse('fruit,color\napple,green\napple,green\npear,'));
+  for (const lang of ['en', 'fa']) {
+    const html = brief.render(privateProfile, lang);
+    assert.equal(html, brief.render(other, lang));
+    assert.doesNotMatch(html, /customer_secret|private_balance|confidential-|\b42\b/);
+    assert.match(html, /@media print/);
+    assert.doesNotMatch(html, /<script\b|https?:\/\/|data-src=/i);
+  }
+});
+
+test('comparison summary uses complete base/update record totals without touching changes or column names', () => {
+  const report = {schemaVersion:1, kind:'comparison', counts:{added:4,removed:1,modified:2,unchanged:5},
+    get changes() { throw Error('The summary must not access individual changes'); },
+    get keyColumn() { throw Error('The summary must not access the key column'); }};
+  const html = brief.render(report, 'en');
+  for (const [label, value] of [['Baseline rows',8],['Updated rows',11],['Changed records',7],['Unchanged records',5]]) {
+    assert.ok(html.includes(`<b>${value}</b><span>${label}</span>`));
+  }
+  assert.match(brief.render(report, 'fa'), /lang="fa" dir="rtl"/);
+});
+
+test('invalid versions, languages and nonnumeric report counts are rejected rather than rendered', () => {
+  const report = E.profile(E.parse('a\n1'));
+  for (const value of [-1, NaN, 'secret', Infinity, 0.5]) {
+    assert.throws(() => brief.render({...report, rows:value}), /count/);
+  }
+  assert.throws(() => brief.render({...report, schemaVersion:2}), /report/);
+  assert.throws(() => brief.render(report,'unknown'), /language/);
+});
+
+test('CLI summary and JSON coexist; diff exit codes and exclusive file writes are unchanged', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'table-brief-'));
+  t.after(() => fs.rmSync(dir,{recursive:true,force:true}));
+  const a = path.join(dir,'private-a.csv'), b = path.join(dir,'private-b.csv');
+  const out = path.join(dir,'summary.html');
+  fs.writeFileSync(a,'private_id,private_value\nsecret-key,one');
+  fs.writeFileSync(b,'private_id,private_value\nsecret-key,two');
+  const run = args => spawnSync(process.execPath,[cli,...args],{encoding:'utf8'});
+  const args = ['compare',a,b,'--key','private_id'];
+  const original = JSON.parse(run(args).stdout);
+  assert.equal(original.schemaVersion,1);
+  const html = brief.render(original,'fa');
+  const flags = [...args,'--format','summary-html','--lang','fa','--fail-on-change'];
+  const stdout = run(flags);
+  assert.equal(stdout.status,1); assert.equal(stdout.stdout,html);
+  assert.doesNotMatch(html,/private_id|private_value|secret-key|private-a\.csv/);
+  assert.equal(run([...flags,'--out',out]).status,1);
+  assert.equal(run([...flags,'--out',out]).status,2);
+  assert.equal(fs.readFileSync(out,'utf8'),html);
+  assert.equal(run(['profile',a,'--lang','fa']).status,2);
+  assert.equal(run(['profile',a,'--format','csv']).status,2);
+  assert.equal(run(['profile',a,'--format','summary-html','--lang','de']).status,2);
+});
+
+
+test('published sample briefs match live engine output for the included CSV fixtures', () => {
+  const folder = path.resolve(__dirname, '../../products/table-desk');
+  const load = filename => E.parse(fs.readFileSync(path.join(folder, filename), 'utf8'));
+  const report = E.compare(load('before.csv'), load('after.csv'), 'sku');
+  for (const lang of ['en','fa']) {
+    const saved = fs.readFileSync(path.join(folder, `example-summary-${lang}.html`), 'utf8');
+    assert.equal(saved.replace(/\r\n/g, '\n'), brief.render(report, lang));
+  }
+});

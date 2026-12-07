@@ -4,7 +4,7 @@
   else root.TableDesk = factory();
 })(globalThis, function () {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const LIMITS = Object.freeze({bytes: 2 * 1024 * 1024, rows: 20000, columns: 128, cells: 300000});
   const separators = Object.freeze({comma: ',', semicolon: ';', tab: '\t'});
   const messages = {

@@ -2,10 +2,13 @@
 'use strict';
 const fs = require('node:fs');
 const engine = require('../../products/table-desk/core.js');
+const summary = require('../../products/table-desk/summary.js');
 const HELP = `Table Desk ${engine.VERSION} — local CSV reports (Node.js 20+)
   node table-desk.js profile FILE [--delimiter auto|comma|semicolon|tab] [--out NEW.json]
   node table-desk.js compare BEFORE AFTER --key COLUMN [--fail-on-change] [--out NEW.json]
-Both commands accept --delimiter. Omit --out to print JSON. Existing files are never overwritten.
+Both commands accept --delimiter and --format json|summary-html (default: json).
+Use --lang en|fa with summary-html. HTML contains counts only; full JSON may contain source values.
+Omit --out to write to stdout. Existing output files are never overwritten.
 Exit status: 0 success, 1 differences with --fail-on-change, 2 invalid input / I/O error.`;
 
 function load(path, format) {
@@ -37,21 +40,27 @@ function main(args) {
     if (!item.startsWith('--')) { files.push(item); continue; }
     if (options.has(item)) throw new Error(`Repeated option: ${item}`);
     if (item === '--fail-on-change') options.set(item, true);
-    else if (['--key', '--out', '--delimiter'].includes(item)) {
+    else if (['--key', '--out', '--delimiter', '--format', '--lang'].includes(item)) {
       if (!rest[i + 1] || rest[i + 1].startsWith('--')) throw new Error(`Missing value: ${item}`);
       options.set(item, rest[++i]);
     } else throw new Error(`Unknown option: ${item}`);
   }
   const format = options.get('--delimiter') || 'auto';
+  const outputFormat = options.get('--format') || 'json';
+  const language = options.get('--lang') || 'en';
+  if (!['json', 'summary-html'].includes(outputFormat)) throw new Error('Expected --format json or summary-html.');
+  if (!['en', 'fa'].includes(language) || (options.has('--lang') && outputFormat !== 'summary-html')) {
+    throw new Error('--lang en|fa applies only to --format summary-html.');
+  }
   let report;
   if (command === 'profile' && files.length === 1 && !options.has('--key') && !options.has('--fail-on-change')) {
     report = engine.profile(load(files[0], format));
   } else if (command === 'compare' && files.length === 2 && options.has('--key')) {
     report = engine.compare(load(files[0], format), load(files[1], format), options.get('--key'));
   } else throw new Error(HELP);
-  const json = JSON.stringify(report, null, 2) + '\n';
-  if (options.has('--out')) fs.writeFileSync(options.get('--out'), json, {flag: 'wx', mode: 0o600});
-  else process.stdout.write(json);
+  const output = outputFormat === 'summary-html' ? summary.render(report, language) : JSON.stringify(report, null, 2) + '\n';
+  if (options.has('--out')) fs.writeFileSync(options.get('--out'), output, {flag: 'wx', mode: 0o600});
+  else process.stdout.write(output);
   return options.has('--fail-on-change') && report.changes.length ? 1 : 0;
 }
 if (require.main === module) {

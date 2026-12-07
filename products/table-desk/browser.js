@@ -8,16 +8,20 @@
   const labels = {
     en: {skip:'Skip to workspace',eyebrow:'LOCAL DATA TOOLS',private:'● On-device processing',inspectNav:'Inspector',compareNav:'Compare',
       profileTitle:'CSV Inspector',comparisonTitle:'Compare snapshots',profileDesc:'Find missing values and repeated records before you import a table.',comparisonDesc:'See which records were added, removed or changed, even if the row order moved.',
-      inputs:'Inputs',demo:'Load example',source:'Input table',before:'Baseline table',after:'Updated table',choose:'Open a UTF-8 file',paste:'Or paste text',delimiter:'Delimiter',auto:'Detect from header',comma:'Comma',semicolon:'Semicolon',tab:'Tab',key:'Key column',keyHint:'Use a unique, nonempty ID in both tables.',runProfile:'Inspect table',runCompare:'Compare tables',clear:'Clear',limits:'Per file: UTF-8 · 2 MiB · 20,000 rows.',report:'REPORT',profileHeading:'Data quality',comparisonHeading:'Change summary',export:'Save JSON',footer:'Part of Awesome Scripts',
-      example:'Example data. Replace it with your own table to begin.',ready:'Report ready. Nothing was uploaded.',dirty:'Input changed. Run again to refresh the report.',cleared:'Workspace cleared. Open a file, paste text or load the example.',loading:'Reading file locally…',read:'File loaded. Run to analyze.',rows:'Rows',columns:'Columns',blank:'Blank cells',duplicates:'Duplicate rows',field:'Column',distinct:'Distinct nonblank',columnProfile:'Column profile',preview:'Data preview',previewHint:'Shown: up to 10 rows and 12 columns. Profile counts use the whole table.',changeHint:'Shown: up to 80 changed records. Save JSON for the complete change list, including cell values.',details:'Record changes',added:'Added',removed:'Removed',modified:'Modified',unchanged:'Unchanged',none:'No record changes.',previous:'Before',next:'After',value:'Value',record:'record',fail:'Unable to read this file.'},
+      inputs:'Inputs',demo:'Load example',source:'Input table',before:'Baseline table',after:'Updated table',choose:'Open a UTF-8 file',paste:'Or paste text',delimiter:'Delimiter',auto:'Detect from header',comma:'Comma',semicolon:'Semicolon',tab:'Tab',key:'Key column',keyHint:'Use a unique, nonempty ID in both tables.',runProfile:'Inspect table',runCompare:'Compare tables',clear:'Clear',limits:'Per file: UTF-8 · 2 MiB · 20,000 rows.',report:'REPORT',profileHeading:'Data quality',comparisonHeading:'Change summary',export:'Full JSON',brief:'Counts-only HTML',exportNote:'HTML contains totals only. Full JSON includes column names and may contain cell values.',footer:'Part of Awesome Scripts',
+      example:'Example data. Replace it with your own table to begin.',ready:'Report ready. Nothing was uploaded.',dirty:'Input changed. Run again to refresh the report.',cleared:'Workspace cleared. Open a file, paste text or load the example.',loading:'Reading file locally…',read:'File loaded. Run to analyze.',rows:'Rows',columns:'Columns',blank:'Blank cells',duplicates:'Duplicate rows',field:'Column',distinct:'Distinct nonblank',columnProfile:'Column profile',preview:'Data preview',previewHint:'Shown: up to 10 rows and 12 columns. Profile counts use the whole table.',find:'Find an ID or changed column',showKind:'Change type',allChanges:'All changes',pagePrev:'Previous page',pageNext:'Next page',
+      reviewRange:(first,last,total) => `Showing ${first}–${last} of ${total} matching changes. Exports cover the entire report.`,noMatches:'No matching changes. Try a different ID, column or change type.',details:'Record changes',added:'Added',removed:'Removed',modified:'Modified',unchanged:'Unchanged',none:'No record changes.',previous:'Before',next:'After',value:'Value',record:'record',fail:'Unable to read this file.'},
     fa: {skip:'رفتن به فضای کار',eyebrow:'ابزارهای محلی داده',private:'● پردازش روی دستگاه',inspectNav:'بازرس',compareNav:'مقایسه',profileTitle:'بازرس CSV',comparisonTitle:'مقایسه‌ی دو جدول',profileDesc:'پیش از وارد کردن جدول، خانه‌های خالی و رکوردهای تکراری را پیدا کنید.',comparisonDesc:'حتی اگر ترتیب ردیف‌ها عوض شده باشد، ببینید کدام رکورد اضافه، حذف یا ویرایش شده است.',
-      inputs:'ورودی‌ها',demo:'بارگذاری نمونه',source:'جدول ورودی',before:'جدول مبنا',after:'جدول جدید',choose:'انتخاب فایل UTF-8',paste:'یا متن را اینجا بچسبانید',delimiter:'جداکننده',auto:'تشخیص از سطر عنوان',comma:'ویرگول',semicolon:'نقطه‌ویرگول',tab:'تب',key:'ستون شناسه',keyHint:'شناسه باید در هر دو جدول یکتا و غیرخالی باشد.',runProfile:'بررسی جدول',runCompare:'مقایسه‌ی جدول‌ها',clear:'پاک کردن',limits:'هر فایل: UTF-8 · حداکثر ۲ مِبی‌بایت و ۲۰٬۰۰۰ ردیف.',report:'گزارش',profileHeading:'کیفیت داده',comparisonHeading:'خلاصه‌ی تغییرات',export:'ذخیره‌ی JSON',footer:'از مجموعه‌ی Awesome Scripts',
-      example:'داده‌ی نمونه است؛ برای شروع، جدول خودتان را جایگزین کنید.',ready:'گزارش آماده است. فایلی آپلود نشد.',dirty:'ورودی تغییر کرده؛ برای گزارش تازه دوباره اجرا کنید.',cleared:'فضای کار پاک شد. فایل، متن یا نمونه را وارد کنید.',loading:'در حال خواندن فایل روی دستگاه…',read:'فایل خوانده شد. اکنون بررسی را اجرا کنید.',rows:'ردیف',columns:'ستون',blank:'خانه‌ی خالی',duplicates:'ردیف تکراری',field:'نام ستون',distinct:'مقدار غیرخالی یکتا',columnProfile:'وضعیت ستون‌ها',preview:'پیش‌نمایش داده',previewHint:'حداکثر ۱۰ ردیف و ۱۲ ستون نمایش داده می‌شود؛ آمار براساس کل جدول است.',changeHint:'حداکثر ۸۰ رکورد تغییرکرده نمایش داده می‌شود. گزارش JSON همه‌ی تغییرات و مقادیر خانه‌ها را دارد.',details:'تغییرات رکوردها',added:'افزوده',removed:'حذف‌شده',modified:'ویرایش‌شده',unchanged:'بدون تغییر',none:'تغییری در رکوردها نیست.',previous:'قبل',next:'بعد',value:'مقدار',record:'رکورد',fail:'خواندن فایل ممکن نیست.'}
+      inputs:'ورودی‌ها',demo:'بارگذاری نمونه',source:'جدول ورودی',before:'جدول مبنا',after:'جدول جدید',choose:'انتخاب فایل UTF-8',paste:'یا متن را اینجا بچسبانید',delimiter:'جداکننده',auto:'تشخیص از سطر عنوان',comma:'ویرگول',semicolon:'نقطه‌ویرگول',tab:'تب',key:'ستون شناسه',keyHint:'شناسه باید در هر دو جدول یکتا و غیرخالی باشد.',runProfile:'بررسی جدول',runCompare:'مقایسه‌ی جدول‌ها',clear:'پاک کردن',limits:'هر فایل: UTF-8 · حداکثر ۲ مِبی‌بایت و ۲۰٬۰۰۰ ردیف.',report:'گزارش',profileHeading:'کیفیت داده',comparisonHeading:'خلاصه‌ی تغییرات',export:'JSON کامل',brief:'خلاصه‌ی آماری HTML',exportNote:'HTML فقط آمار کل را دارد. JSON کامل شامل نام ستون‌هاست و ممکن است مقادیر خانه‌ها را هم داشته باشد.',footer:'از مجموعه‌ی Awesome Scripts',
+      example:'داده‌ی نمونه است؛ برای شروع، جدول خودتان را جایگزین کنید.',ready:'گزارش آماده است. فایلی آپلود نشد.',dirty:'ورودی تغییر کرده؛ برای گزارش تازه دوباره اجرا کنید.',cleared:'فضای کار پاک شد. فایل، متن یا نمونه را وارد کنید.',loading:'در حال خواندن فایل روی دستگاه…',read:'فایل خوانده شد. اکنون بررسی را اجرا کنید.',rows:'ردیف',columns:'ستون',blank:'خانه‌ی خالی',duplicates:'ردیف تکراری',field:'نام ستون',distinct:'مقدار غیرخالی یکتا',columnProfile:'وضعیت ستون‌ها',preview:'پیش‌نمایش داده',previewHint:'حداکثر ۱۰ ردیف و ۱۲ ستون نمایش داده می‌شود؛ آمار براساس کل جدول است.',find:'جست‌وجو در شناسه یا نام ستون ویرایش‌شده',showKind:'نوع تغییر',allChanges:'همه‌ی تغییرات',pagePrev:'صفحه‌ی قبل',pageNext:'صفحه‌ی بعد',
+      reviewRange:(first,last,total) => `نمایش ${first} تا ${last} از ${total} تغییر منطبق. خروجی‌ها شامل کل گزارش هستند.`,noMatches:'تغییر منطبقی نیست؛ شناسه، ستون یا نوع تغییر را عوض کنید.',details:'تغییرات رکوردها',added:'افزوده',removed:'حذف‌شده',modified:'ویرایش‌شده',unchanged:'بدون تغییر',none:'تغییری در رکوردها نیست.',previous:'قبل',next:'بعد',value:'مقدار',record:'رکورد',fail:'خواندن فایل ممکن نیست.'}
   };
   const errors = {limit:'فایل از سقف حجم، ردیف، ستون یا خانه‌ها بزرگ‌تر است.',encoding:'فایل متنی UTF-8 لازم است.',delimiter:'جداکننده پشتیبانی نمی‌شود.',quote:'نقل‌قول نامعتبر یا متن بعد از نقل‌قول پایانی.',empty:'سطر عنوان لازم است.',header:'نام ستون‌ها باید یکتا و غیرخالی باشد.',width:'تعداد خانه‌های رکورد با عنوان‌ها یکسان نیست.',schema:'نام ستون‌ها در دو جدول یکسان نیست.',key:'نام یک ستون مشترک را برای شناسه وارد کنید.',missingKey:'شناسه‌ی خالی پیدا شد.',duplicateKey:'شناسه در این جدول تکراری است.'};
   const queryLang = new URLSearchParams(location.search).get('lang');
   let lang = queryLang === 'fa' || (!queryLang && navigator.language.startsWith('fa')) ? 'fa' : 'en';
   let result = null, table = null, notice = 'example', problem = null;
+  const PAGE_SIZE = 25;
+  let reviewPage = 0;
   const ids = compare ? ['before', 'after'] : ['before'];
   const revision = {before:0, after:0};
   const busy = new Set();
@@ -46,6 +50,8 @@
   function short(value) { return value.length > 180 ? value.slice(0, 179) + '…' : value; }
   function render() {
     $('download').disabled = !result;
+    $('brief').disabled = !result;
+    if (compare) $('review').hidden = !result;
     $('run').disabled = busy.size !== 0;
     $('status').dataset.state = problem ? 'error' : 'ok';
     $('status').textContent = problem ? (lang === 'fa' && errors[problem.code] ?
@@ -65,23 +71,53 @@
       box.append(elem('h3', t('columnProfile'), 'section-title'), makeTable([t('field'),t('blank'),t('distinct')], result.columns.map(c => [short(c.name),num(c.blank),num(c.distinctNonblank)])));
       box.append(elem('h3', t('preview'), 'section-title'), elem('p', t('previewHint'), 'note'), makeTable(table.header.slice(0,12).map(short), table.rows.slice(0,10).map(r => r.slice(0,12).map(short))));
     } else {
-      box.append(elem('h3', t('details'), 'section-title'), elem('p', t('changeHint'), 'note'));
-      if (!result.changes.length) box.append(elem('p', t('none')));
-      for (const change of result.changes.slice(0,80)) {
-        const detail = elem('details', undefined, 'detail');
-        const summary = elem('summary');
-        summary.append(elem('span', t(change.kind), 'chip ' + change.kind), elem('bdi', short(change.key)));
-        detail.append(summary);
-        detail.addEventListener('toggle', () => {
-          if (!detail.open || detail.children.length > 1) return;
-          detail.append(change.fields ? makeTable([t('field'),t('previous'),t('next')], change.fields.map(f => [short(f.name),short(f.before),short(f.after)])) :
-            makeTable([t('field'),t('value')],result.columns.map((name,i) => [short(name),short(change.values[i])])));
-        });
-        box.append(detail);
-      }
+      renderReview();
     }
   }
-  function reset(state) { result = null; table = null; problem = null; notice = state; render(); }
+  function renderReview() {
+    if (!result || !compare) return;
+    const query = $('review-query').value.trim().toLowerCase();
+    const kind = $('review-kind').value;
+    const matches = result.changes.filter(change => {
+      if (kind !== 'all' && kind !== change.kind) return false;
+      return !query || change.key.toLowerCase().includes(query) ||
+        (change.fields && change.fields.some(field => field.name.toLowerCase().includes(query)));
+    });
+    const pages = Math.ceil(matches.length / PAGE_SIZE);
+    reviewPage = Math.max(0, Math.min(reviewPage, pages - 1));
+    const begin = PAGE_SIZE * reviewPage;
+    const end = Math.min(begin + PAGE_SIZE, matches.length);
+    $('review-count').textContent = matches.length ? t('reviewRange')(num(begin + 1), num(end), num(matches.length)) :
+      (result.changes.length ? t('noMatches') : t('none'));
+    $('pager').hidden = pages <= 1;
+    $('page-prev').disabled = reviewPage === 0;
+    $('page-next').disabled = reviewPage + 1 >= pages;
+    const list = $('review-list');
+    list.replaceChildren();
+    for (const change of matches.slice(begin, end)) {
+      const detail = elem('details', undefined, 'detail');
+      const summary = elem('summary');
+      summary.append(elem('span', t(change.kind), 'chip ' + change.kind), elem('bdi', short(change.key)));
+      detail.append(summary);
+      detail.addEventListener('toggle', () => {
+        if (!detail.open || detail.children.length > 1) return;
+        detail.append(change.fields ? makeTable([t('field'),t('previous'),t('next')], change.fields.map(f => [short(f.name),short(f.before),short(f.after)])) :
+          makeTable([t('field'),t('value')],result.columns.map((name,i) => [short(name),short(change.values[i])])));
+      });
+      list.append(detail);
+    }
+  }
+  function reset(state) {
+    result = null; table = null; problem = null; notice = state;
+    if (compare) {
+      reviewPage = 0;
+      $('review-query').value = '';
+      $('review-kind').value = 'all';
+      $('review-list').replaceChildren();
+      $('review-count').textContent = '';
+    }
+    render();
+  }
   function analyze(example = false) {
     if (busy.size) return;
     reset('dirty');
@@ -146,13 +182,26 @@
   $('demo').addEventListener('click', demo);
   $('run').addEventListener('click', () => analyze());
   $('language').addEventListener('click', () => { lang = lang === 'fa' ? 'en' : 'fa'; language(); });
-  $('download').addEventListener('click', () => {
+  function saveReport(summaryOnly) {
     if (!result) return;
+    const content = summaryOnly ? globalThis.TableDeskSummary.render(result, lang) : JSON.stringify(result,null,2) + '\n';
+    const type = summaryOnly ? 'text/html;charset=utf-8' : 'application/json';
     const link = elem('a');
-    const url = URL.createObjectURL(new Blob([JSON.stringify(result,null,2) + '\n'],{type:'application/json'}));
-    link.href = url; link.download = 'table-desk-' + result.kind + '.json';
-    link.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
-  });
+    const url = URL.createObjectURL(new Blob([content], {type}));
+    link.href = url;
+    link.download = 'table-desk-' + result.kind + (summaryOnly ? '-summary-' + lang + '.html' : '.json');
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  $('download').addEventListener('click', () => saveReport(false));
+  $('brief').addEventListener('click', () => saveReport(true));
+  if (compare) {
+    function updateFilter() { reviewPage = 0; renderReview(); }
+    $('review-query').addEventListener('input', updateFilter);
+    $('review-kind').addEventListener('change', updateFilter);
+    $('page-prev').addEventListener('click', () => { reviewPage--; renderReview(); });
+    $('page-next').addEventListener('click', () => { reviewPage++; renderReview(); });
+  }
   language();
   demo();
 })();
