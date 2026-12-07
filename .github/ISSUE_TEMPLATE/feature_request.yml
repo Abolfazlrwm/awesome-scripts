@@ -1,21 +1,32 @@
-name: Feature request
-description: Suggest an idea or improvement
+name: Feature request | پیشنهاد قابلیت
+description: Improve an existing tool or the gallery. برای بهبود یک ابزار موجود یا گالری.
+title: "[Feature] "
 labels: [enhancement]
 body:
+  - type: input
+    id: project
+    attributes:
+      label: Existing project or page / پروژه یا صفحه‌ی موجود
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
-      label: Problem / motivation
-      description: What are you trying to achieve? What is missing?
+      label: What are you trying to do? / چه کاری می‌خواهید انجام دهید؟
+      description: Describe one workflow and where it falls short today. Use invented examples only.
     validations:
       required: true
   - type: textarea
-    id: proposal
+    id: outcome
     attributes:
-      label: Proposed solution
+      label: What would success look like? / نتیجه‌ی مطلوب چیست؟
     validations:
       required: true
-  - type: textarea
-    id: alternatives
+  - type: dropdown
+    id: contribute
     attributes:
-      label: Alternatives considered
+      label: Interest in contributing / تمایل به مشارکت
+      options:
+        - Can help test a change
+        - Interested in contributing code or documentation
+        - Suggestion only
