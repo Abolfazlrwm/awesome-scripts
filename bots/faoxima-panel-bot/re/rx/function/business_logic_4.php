@@ -28,7 +28,7 @@ function nmServiceRestrictedNotice()
     return 'این سرویس در حال حاضر به دلیل شرایط اینترنت ملی در دسترس نیست !';
 }
 
-function nmRestrictedServiceKeyboard(array $invoice = null)
+function nmRestrictedServiceKeyboard(?array $invoice = null)
 {
     global $textbotlang;
     $buttons = [];
@@ -46,7 +46,7 @@ function nmRestrictedServiceKeyboard(array $invoice = null)
     return json_encode(['inline_keyboard' => $buttons], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 
-function nmNationalBuyPanelKeyboard(array $oldInvoice, array $userRow = null)
+function nmNationalBuyPanelKeyboard(array $oldInvoice, ?array $userRow = null)
 {
     global $pdo, $textbotlang;
     $invoiceId = trim((string)($oldInvoice['id_invoice'] ?? ''));
@@ -107,7 +107,7 @@ function nmGenerateNationalUsername($userId)
     return preg_replace('/[^A-Za-z0-9_]/', '', (string)$userId) . '_nm_' . $suffix;
 }
 
-function nmCreateNationalServiceFromInvoice(array $oldInvoice, array $userRow, array $selectedPanel = null)
+function nmCreateNationalServiceFromInvoice(array $oldInvoice, array $userRow, ?array $selectedPanel = null)
 {
     global $pdo;
     if (!isset($pdo) || !($pdo instanceof PDO)) {
@@ -209,7 +209,7 @@ function nmDecodeState($raw)
     return is_array($decoded) ? $decoded : [];
 }
 
-function nmResolvePanelFromUserState(array $user = null, $fallbackPanelName = null)
+function nmResolvePanelFromUserState(?array $user = null, $fallbackPanelName = null)
 {
     $candidates = [];
     if ($user) {
@@ -250,7 +250,7 @@ function nmResolvePanelFromUserState(array $user = null, $fallbackPanelName = nu
     return false;
 }
 
-function nmResolvePanelNameForUser(array $user = null, $fallback = null)
+function nmResolvePanelNameForUser(?array $user = null, $fallback = null)
 {
     if ($user) {
         foreach (['Processing_value', 'Processing_value_one', 'Processing_value_tow', 'Processing_value_four'] as $stateField) {
@@ -418,7 +418,7 @@ function nmProductsForPanelCategory(array $panel, $agent = 'all', $category = nu
     }
 }
 
-function nmProductByNameForShelf($productName, array $panel = null, $agent = null, $category = null)
+function nmProductByNameForShelf($productName, ?array $panel = null, $agent = null, $category = null)
 {
     if (!$panel) return false;
     $wanted = nmProductButtonName($productName);
@@ -439,7 +439,7 @@ function nmProductByNameForShelf($productName, array $panel = null, $agent = nul
     return false;
 }
 
-function nmServicePanelAccessBlocked(array $invoice = null){
+function nmServicePanelAccessBlocked(?array $invoice = null){
     if (!$invoice) return false;
     $serviceLocation = trim((string)($invoice['Service_location'] ?? ''));
     if ($serviceLocation === '') return false;
@@ -608,7 +608,7 @@ function nmNationalAdminPanelKeyboard($includeInactive = false)
 }
 
 if (!function_exists('nmNationalAdminCategoryKeyboard')) {
-function nmNationalAdminCategoryKeyboard(array $panel = null, $agent = 'all')
+function nmNationalAdminCategoryKeyboard(?array $panel = null, $agent = 'all')
 {
     global $pdo;
     $labels = [];
@@ -735,7 +735,7 @@ function nmResolveActivePanelByName($name)
  * whether "no categories" is a data problem or a flow problem.
  */
 if (!function_exists('nmAdminCategoryCount')) {
-function nmAdminCategoryCount(array $panel = null)
+function nmAdminCategoryCount(?array $panel = null)
 {
     global $pdo;
     if (!($pdo instanceof PDO)) return 0;

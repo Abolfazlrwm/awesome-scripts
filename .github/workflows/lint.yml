@@ -57,7 +57,11 @@ jobs:
           echo "All ${count} JavaScript files passed syntax check."
 
   php-syntax:
-    name: PHP syntax check
+    name: PHP syntax and deprecations (${{ matrix.php }})
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.2", "8.5"]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -66,11 +70,19 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.2"
+          php-version: ${{ matrix.php }}
 
       - name: Lint all .php files (vendored dependencies excluded)
         run: |
           set -euo pipefail
           count=$(git ls-files -z -- '*.php' ':!:**/vendor/**' | tr -cd '\0' | wc -c)
-          git ls-files -z -- '*.php' ':!:**/vendor/**' | xargs -0 -r -n 1 -P 4 php -l > /dev/null
+          # php -l exits zero on compile-time deprecations; fail on diagnostics too.
+          diagnostics=$(mktemp)
+          trap 'rm -f "$diagnostics"' EXIT
+          status=0
+          git ls-files -z -- '*.php' ':!:**/vendor/**' | xargs -0 -r -n 1 -P 4 \
+            php -d error_reporting=-1 -d display_errors=stderr -d log_errors=0 -l \
+            > /dev/null 2>"$diagnostics" || status=$?
+          cat "$diagnostics" >&2
+          test "$status" -eq 0 && test ! -s "$diagnostics" || exit 1
           echo "All ${count} PHP files passed syntax check."

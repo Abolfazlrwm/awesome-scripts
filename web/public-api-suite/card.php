@@ -8,7 +8,7 @@ error_reporting(0);
 header('Content-type: application/json');
 
 function bankCardInfo($cards){
-	$cards = (integer)$cards;
+	$cards = (int)$cards;
 	if($cards == 603799 or $cards == 170019 or $cards == 589905) {
 	  $bankname = "ملی";  
 	  $bankinfo = "بانک ملی
