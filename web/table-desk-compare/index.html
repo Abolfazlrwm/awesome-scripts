@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="description" content="Local CSV Compare: inspect or compare UTF-8 tables without uploads, accounts or tracking.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Table Desk · Compare</title>
+<link rel="stylesheet" href="../../products/table-desk/app.css">
+<script defer src="../../products/table-desk/core.js"></script><script defer src="../../products/table-desk/browser.js"></script>
+</head><body data-mode="comparison">
+<a class="skip" href="#main" data-i18n="skip">Skip to workspace</a>
+<header><div class="bar"><a class="brand" href="../table-desk-inspector/index.html"><b class="mark" aria-hidden="true">▦</b> Table Desk</a>
+<nav aria-label="Tools"><a id="nav-profile" href="../table-desk-inspector/index.html" data-i18n="inspectNav">Inspector</a><a id="nav-comparison" href="../table-desk-compare/index.html" data-i18n="compareNav">Compare</a></nav>
+<button id="language" class="plain" type="button">فارسی</button></div></header>
+<main id="main"><section class="intro"><div><span class="eyebrow" data-i18n="eyebrow">LOCAL DATA TOOLS</span>
+<h1 id="title">CSV Compare</h1><p id="description"></p></div><span class="private" data-i18n="private">● &nbsp; On-device processing</span></section>
+<noscript>Enable JavaScript for local CSV processing. برای پردازش محلی، جاوااسکریپت را فعال کنید.</noscript>
+<div class="workspace"><aside class="panel inputs"><div class="heading"><h2 data-i18n="inputs">Inputs</h2><button class="link" type="button" id="demo" data-i18n="demo">Load example</button></div>
+<fieldset>
+          <legend><span class="step">01</span> <span data-i18n="before">Baseline table</span></legend>
+          <label class="small" for="file-before" data-i18n="choose">Open a UTF-8 file</label>
+          <input type="file" id="file-before" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+          <label class="small" for="before" data-i18n="paste">Or paste text</label>
+          <textarea id="before" rows="4" spellcheck="false" dir="auto"></textarea>
+        </fieldset><fieldset>
+          <legend><span class="step">02</span> <span data-i18n="after">Updated table</span></legend>
+          <label class="small" for="file-after" data-i18n="choose">Open a UTF-8 file</label>
+          <input type="file" id="file-after" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+          <label class="small" for="after" data-i18n="paste">Or paste text</label>
+          <textarea id="after" rows="4" spellcheck="false" dir="auto"></textarea>
+        </fieldset>
+<label for="delimiter" data-i18n="delimiter">Delimiter</label><select id="delimiter"><option value="auto" data-i18n="auto">Detect from header</option><option value="comma" data-i18n="comma">Comma</option><option value="semicolon" data-i18n="semicolon">Semicolon</option><option value="tab" data-i18n="tab">Tab</option></select><label for="key" data-i18n="key">Key column</label><input type="text" id="key" dir="auto" value="sku" aria-describedby="key-hint"><small id="key-hint" data-i18n="keyHint">Use a unique, nonempty ID in both tables.</small>
+<div class="actions"><button class="primary" id="run" type="button">Run</button><button class="plain" type="button" id="clear" data-i18n="clear">Clear</button></div>
+<small data-i18n="limits">Per file: UTF-8 · 2 MiB · 20,000 rows.</small></aside>
+<section class="panel results" aria-labelledby="report-heading"><div class="heading"><div><span class="eyebrow" data-i18n="report">REPORT</span><h2 id="report-heading"></h2></div><button class="plain" type="button" id="download" disabled data-i18n="export">Save JSON</button></div>
+<p role="status" aria-live="polite" id="status"></p><div id="output"></div></section></div>
+</main><footer>Table Desk <span id="version"></span> · <span data-i18n="footer">Part of Awesome Scripts</span> · @Abolfazl_rwm</footer></body></html>
