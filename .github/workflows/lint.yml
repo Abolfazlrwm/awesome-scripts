@@ -71,6 +71,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, zip, mbstring, gd, xml
 
       - name: Lint all .php files (vendored dependencies excluded)
         run: |
@@ -86,3 +87,6 @@ jobs:
           cat "$diagnostics" >&2
           test "$status" -eq 0 && test ! -s "$diagnostics" || exit 1
           echo "All ${count} PHP files passed syntax check."
+
+      - name: Verify database-to-XLSX export offline
+        run: php tools/tests/check_admin_export.php
