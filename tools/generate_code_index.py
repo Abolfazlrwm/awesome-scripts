@@ -21,6 +21,9 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
+import os
+import tempfile
 import json
 import re
 import sys
@@ -45,6 +48,7 @@ POST_CAP = 300     # keep at most this many (file,line) pairs per token
 TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]{2,}|[\u0600-\u06FF]{2,}")
 INDEX_PATH = "data/code-index.json.gz"
 TEXTS_PATH = "data/code-texts.json.gz"
+MANIFEST_PATH = "data/search-manifest.json"
 
 
 def collect_files(root: Path | None = None) -> list[tuple[str, str, str]]:
@@ -115,6 +119,22 @@ def decode(path: Path):
     return json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
 
 
+def bundle_manifest(index_gz: bytes, texts_gz: bytes) -> dict:
+    return {"version": 1, **{key: {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+                            for key, raw in (("index", index_gz), ("texts", texts_gz))}}
+
+
+def replace_bytes(path: Path, data: bytes) -> None:
+    # Same-volume replace: an interrupted write cannot leave a truncated file.
+    fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Build the code-search payloads for search.html")
     parser.add_argument("--check", action="store_true", help="verify the committed payloads are current")
@@ -124,6 +144,7 @@ def main(argv: list[str] | None = None) -> None:
     index, texts = build_index(collect_files())
     index_path = REPO_ROOT / INDEX_PATH
     texts_path = REPO_ROOT / TEXTS_PATH
+    manifest_path = REPO_ROOT / MANIFEST_PATH
 
     if args.check:
         problems = []
@@ -139,6 +160,14 @@ def main(argv: list[str] | None = None) -> None:
                 continue
             if committed != fresh:
                 problems.append(f"{rel} is stale — project sources changed? re-run the generator")
+        if not problems:
+            try:
+                saved = json.loads(manifest_path.read_bytes())
+                expected = bundle_manifest(index_path.read_bytes(), texts_path.read_bytes())
+                if saved != expected:
+                    problems.append(f"{MANIFEST_PATH} does not match the published gzip files")
+            except (OSError, ValueError):
+                problems.append(f"{MANIFEST_PATH} is missing or unreadable")
         if problems:
             for problem in problems:
                 print(f"✗ {problem}", file=sys.stderr)
@@ -150,8 +179,11 @@ def main(argv: list[str] | None = None) -> None:
     idx_gz = encode(index)
     txt_gz = encode(texts)
     index_path.parent.mkdir(exist_ok=True)
-    index_path.write_bytes(idx_gz)
-    texts_path.write_bytes(txt_gz)
+    replace_bytes(index_path, idx_gz)
+    replace_bytes(texts_path, txt_gz)
+    # Publish the descriptor last. Browsers reject, rather than combine, mixed versions.
+    manifest = json.dumps(bundle_manifest(idx_gz, txt_gz), indent=2) + "\n"
+    replace_bytes(manifest_path, manifest.encode("utf-8"))
     meta = index["meta"]
     print(f"✓ code index: {meta['files']} files · {meta['lines']:,} lines · "
           f"{meta['tokens']:,} tokens ({meta['dropped_stopwords']} stopwords dropped) · "

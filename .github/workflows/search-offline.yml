@@ -1,0 +1,40 @@
+name: Search offline acceptance
+
+on:
+  pull_request:
+    paths: &search_inputs
+      - 'search.html'
+      - 'sw.js'
+      - 'data/search-manifest.json'
+      - 'data/code-*.json.gz'
+      - 'tools/publish_snapshot.py'
+      - 'tools/generate_code_index.py'
+      - 'tools/check_search_offline.py'
+      - '.github/workflows/search-offline.yml'
+  push:
+    branches: [main]
+    paths: *search_inputs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-offline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    name: Search snapshot and offline reload
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Run browser acceptance on loopback only
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+          python tools/check_search_offline.py

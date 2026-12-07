@@ -196,3 +196,19 @@ def test_staged_link_is_not_exported_even_if_worktree_contains_a_regular_file(tm
     _git(root, "update-index", "--add", "--cacheinfo", f"120000,{oid},{path}")
     assert path not in [name for _, name, _ in gci.collect_files(root)]
     assert gst.collect(root / "web/beta-web", root)["files"] == 2
+
+
+def test_manifest_check_rejects_a_mismatched_gzip_receipt(tmp_path, monkeypatch):
+    root = _tree(tmp_path)
+    (root / "data").mkdir()
+    monkeypatch.setattr(gci, "REPO_ROOT", root)
+    gci.main([])
+    manifest = root / gci.MANIFEST_PATH
+    receipt = json.loads(manifest.read_bytes())
+    receipt["texts"]["sha256"] = "0" * 64
+    manifest.write_text(json.dumps(receipt), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        gci.main(["--check"])
+    manifest.unlink()
+    with pytest.raises(SystemExit):
+        gci.main(["--check"])

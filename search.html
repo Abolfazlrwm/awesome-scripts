@@ -154,7 +154,8 @@
   </div>
 
   <div class="meta-line" id="meta"></div>
-  <div id="results"></div>
+  <div id="results" aria-live="polite"></div>
+  <button type="button" id="retryLoad" class="btn" hidden>Retry</button>
 </main>
 
 <footer class="site">
@@ -178,24 +179,24 @@
       sub: "· Code", title: "🔍 Code Search",
       desc: "Grep-style search across the source of every project — identifiers, strings, comments — with exact file and line links.",
       loading: "Loading the code index (compressed index and source text)…",
-      err: "Could not load the index (needs a modern browser with DecompressionStream).",
-      stats: "files", linesL: "lines", tokensL: "indexed tokens", cached: "loaded once, cached offline",
+      err: "Could not verify and load this search snapshot. Reconnect and retry with a modern browser.",
+      stats: "files", linesL: "lines", tokensL: "indexed tokens", cached: "verified snapshot",
       search: "Search code… e.g. aiogram · Router · کانال", exact: "exact word", allProj: "All projects",
       hits: "hits", showAll: "show all", showing: "Showing", of: "of", filesL: "files", linesHit: "matching lines",
       none: "Nothing matches this search", noneHint: "Try a shorter or different keyword — matching is prefix-based on identifiers, strings and comments.",
-      typeHint: "Type a keyword to search inside the code.", fail: "index error",
+      typeHint: "Type a code keyword. The compressed index and source text are only downloaded when needed.", fail: "index error",
       made: "Built with ♥ by", gen: "awesome-scripts code index", themeLight: "☀️", themeDark: "🌙", faBtn: "فا", statsLbl: "📊 Stats"
     },
     fa: {
       sub: "· کد", title: "🔍 جست‌وجوی کد",
       desc: "جست‌وجوی grep-مانند در سورس همه‌ی پروژه‌ها — شناسه‌ها، رشته‌ها و کامنت‌ها — با لینک دقیق به فایل و خط.",
       loading: "دریافت ایندکس کد (ایندکس و متن فشرده‌ی فایل‌ها)…",
-      err: "بارگذاری ایندکس ممکن نشد (مرورگر مدرن با DecompressionStream لازم است).",
-      stats: "فایل", linesL: "خط", tokensL: "توکن ایندکس‌شده", cached: "یک‌بار دریافت، بعداً آفلاین",
+      err: "دریافت و تأیید داده‌های جست‌وجو ممکن نشد. اتصال را بررسی کنید و با مرورگر به‌روز دوباره تلاش کنید.",
+      stats: "فایل", linesL: "خط", tokensL: "توکن ایندکس‌شده", cached: "نسخه‌ی تأییدشده",
       search: "جست‌وجو در کدها… مثل aiogram · Router · کانال", exact: "کلمه‌ی دقیق", allProj: "همه‌ی پروژه‌ها",
       hits: "خط", showAll: "نمایش همه", showing: "نمایش", of: "از", filesL: "فایل", linesHit: "خط منطبق",
       none: "چیزی با این جست‌وجو پیدا نشد", noneHint: "کلیدواژه‌ی کوتاه‌تری امتحان کن — جست‌وجو پیشوندی روی شناسه‌ها، رشته‌ها و کامنت‌هاست.",
-      typeHint: "برای جست‌وجو در کدها یک کلیدواژه بنویس.", fail: "خطای ایندکس",
+      typeHint: "یک کلیدواژه بنویسید. ایندکس و متن فایل‌ها فقط هنگام جست‌وجو دریافت می‌شوند.", fail: "خطای ایندکس",
       made: "ساخته‌شده با ♥ توسط", gen: "ایندکس کد awesome-scripts", themeLight: "☀️", themeDark: "🌙", faBtn: "EN", statsLbl: "📊 آمار"
     }
   };
@@ -211,7 +212,7 @@
     theme: store.get("cs_theme") === "light" ? "light" : "dark",
     q: "", exact: false, proj: "all", expanded: {}
   };
-  var IDX = null, TEXTS = null;
+  var IDX = null, TEXTS = null, pendingLoad = null;
   var TOKEN_RE = /[A-Za-z_][A-Za-z0-9_]{2,}|[\u0600-\u06FF]{2,}/g;
   var debounceT = null;
 
@@ -263,11 +264,10 @@
     $("fMade").innerHTML = t("made") + ' <a href="https://t.me/Abolfazl_rwm" target="_blank" rel="noopener">Abolfazl — @Abolfazl_rwm</a>';
     $("statsLink").innerHTML = t("statsLbl");
     store.set("cs_lang", state.lang);
-    if (IDX) {
-      renderStats();
-      buildProjSelect();
-      doSearch();
-    }
+    $("retryLoad").textContent = fa() ? "تلاش دوباره" : "Retry";
+    if (IDX) renderStats();
+    buildProjSelect();
+    doSearch();
   }
 
   function renderStats() {
@@ -282,7 +282,8 @@
     sel.innerHTML = "";
     var all = document.createElement("option");
     all.value = "all"; all.textContent = t("allProj"); sel.appendChild(all);
-    IDX.projects.forEach(function (slug) {
+    var slugs = IDX ? IDX.projects : data.projects.map(function (p) { return p.slug; });
+    slugs.forEach(function (slug) {
       var p = bySlug[slug];
       var o = document.createElement("option");
       o.value = slug;
@@ -297,29 +298,56 @@
     return await new Response(stream).text();
   }
 
-  async function loadAll() {
-    $("results").innerHTML = '<div class="loading"><div class="big">📦</div><div>' + esc(t("loading")) + "</div></div>";
-    try {
-      var bufs = await Promise.all([
-        fetch("data/code-index.json.gz").then(function (r) { return r.arrayBuffer(); }),
-        fetch("data/code-texts.json.gz").then(function (r) { return r.arrayBuffer(); })
-      ]);
-      IDX = JSON.parse(await gunzip(bufs[0]));
-      TEXTS = JSON.parse(await gunzip(bufs[1]));
-    } catch (e) {
-      $("results").innerHTML = '<div class="empty"><div class="big">⚠️</div><div>' + esc(t("err")) + "</div></div>";
-      return;
-    }
+  async function verifiedPayload(path, descriptor) {
+    if (!descriptor || !/^[a-f0-9]{64}$/.test(descriptor.sha256) ||
+        !Number.isSafeInteger(descriptor.bytes) || descriptor.bytes <= 0) throw Error("Invalid search descriptor");
+    var response = await fetch(path + "?sha256=" + descriptor.sha256);
+    if (!response.ok) throw Error("Search data unavailable");
+    var bytes = await response.arrayBuffer();
+    if (bytes.byteLength !== descriptor.bytes) throw Error("Search payload size mismatch");
+    var digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    var hex = Array.from(digest, function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    if (hex !== descriptor.sha256) throw Error("Search payload digest mismatch");
+    return JSON.parse(await gunzip(bytes));
+  }
+
+  async function loadBundle() {
+    var response = await fetch("data/search-manifest.json", {cache:"no-cache"});
+    if (!response.ok) throw Error("Search manifest unavailable");
+    var descriptor = await response.json();
+    if (!descriptor || descriptor.version !== 1) throw Error("Unsupported search snapshot");
+    var pair = await Promise.all([
+      verifiedPayload("data/code-index.json.gz", descriptor.index),
+      verifiedPayload("data/code-texts.json.gz", descriptor.texts)
+    ]);
+    var idx = pair[0], texts = pair[1];
+    if (!idx || idx.v !== 1 || !idx.meta || !Array.isArray(idx.files) || !Array.isArray(texts) ||
+        !Array.isArray(idx.projects) || !idx.tokens || texts.length !== idx.files.length ||
+        idx.meta.files !== texts.length) throw Error("Inconsistent search snapshot");
+    // Never expose half of a dataset, even if one request finished early.
+    IDX = idx;
+    TEXTS = texts;
     renderStats();
     buildProjSelect();
-    $("q").focus();
-    doSearch();
   }
 
   function doSearch() {
-    if (!IDX) return;
     var qt = tokenize(state.q);
+    $("retryLoad").hidden = true;
     if (!qt.length) { renderResults(null); return; }
+    if (!IDX) {
+      $("results").innerHTML = '<div class="loading"><div class="big">📦</div><div>' + esc(t("loading")) + "</div></div>";
+      if (!pendingLoad) {
+        pendingLoad = loadBundle().then(function () {
+          doSearch(); // Use the latest query and filters, not those at request start.
+        }).catch(function () {
+          if (!tokenize(state.q).length) { renderResults(null); return; }
+          $("results").innerHTML = '<div class="empty"><div class="big">⚠️</div><div>' + esc(t("err")) + "</div></div>";
+          $("retryLoad").hidden = false;
+        }).finally(function () { pendingLoad = null; });
+      }
+      return;
+    }
     var fileSets = [], tokenCount = 0;
     for (var i = 0; i < qt.length; i++) {
       var flats = [];
@@ -371,7 +399,6 @@
 
   function renderResults(res) {
     var box = $("results");
-    if (!IDX) return;
     if (res === null) {
       $("meta").innerHTML = "";
       box.innerHTML = '<div class="empty"><div class="big">💡</div><div>' + esc(t("typeHint")) + "</div></div>";
@@ -457,6 +484,8 @@
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
   }
 
+  $("retryLoad").addEventListener("click", doSearch);
+
   (function boot() {
     var sp = new URLSearchParams(location.search);
     if (sp.has("q")) state.q = sp.get("q");
@@ -465,7 +494,6 @@
     $("q").value = state.q;
     applyTheme();
     applyLang();
-    loadAll();
   })();
 })();
 </script>
