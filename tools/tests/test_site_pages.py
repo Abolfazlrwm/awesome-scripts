@@ -183,7 +183,22 @@ const history = {replaceState(_a, _b, path) { url = path; }};
 const window = {AWESOME_CATALOG:{projects:[{slug:'demo', path:'web/demo', category:'web-tool', name_en:'Demo', name_fa:'دمو'}]}};
 const idx = {projects:['demo'], files:[[0,'demo/test #1.js']], tokens:{alpha:[0,1], beta:[0,1]},
              meta:{files:1,lines:1,tokens:2}};
-const fetch = async path => new Response(gzipSync(JSON.stringify(path.includes('code-index') ? idx : ['alpha beta'])));
+idx.v = 1;
+const requests = [];
+const {createHash} = require('node:crypto');
+const payloads = {index:gzipSync(JSON.stringify(idx)), texts:gzipSync(JSON.stringify(['alpha beta']))};
+const manifest = {version:1};
+for (const [k,v] of Object.entries(payloads)) manifest[k] = {bytes:v.length,sha256:createHash('sha256').update(v).digest('hex')};
+let mismatch = true;
+const fetch = async path => {
+  requests.push(path);
+  if (path.endsWith('search-manifest.json')) return Response.json(manifest);
+  const key = path.includes('code-index') ? 'index' : 'texts';
+  assert.ok(path.endsWith('?sha256=' + manifest[key].sha256));
+  const bytes = Buffer.from(payloads[key]);
+  if (mismatch && key === 'texts') bytes[bytes.length-1] ^= 1; // same length, wrong digest
+  return new Response(bytes);
+};
 """
     checks = r"""
 (async () => {
@@ -191,8 +206,17 @@ const fetch = async path => new Response(gzipSync(JSON.stringify(path.includes('
     await new Promise(r => setTimeout(r,10));
   }
   assert.match(els.results.innerHTML, /💡/);
+  assert.deepEqual(requests, []); // No search data fetched on an empty page.
   els.q.value='alpha beta';
   els.q.handlers.keydown.call(els.q,{key:'Enter'});
+  for (let i=0; i<100 && els.retryLoad.hidden !== false; i++) await new Promise(r => setTimeout(r,10));
+  assert.match(els.results.innerHTML, /Could not verify/);
+  assert.doesNotMatch(els.results.innerHTML, /#L1/);
+  mismatch = false;
+  els.retryLoad.handlers.click();
+  els.q.handlers.keydown.call(els.q,{key:'Enter'}); // changing query during load must not duplicate downloads
+  for (let i=0; i<100 && !els.results.innerHTML.includes('#L1'); i++) await new Promise(r => setTimeout(r,10));
+  assert.equal(requests.length, 6); // two attempts, one manifest and one pair per attempt
   assert.match(els.results.innerHTML, /blob\/main\/web\/demo\/test%20%231\.js#L1/);
   assert.match(els.meta.innerHTML, /<b>1<\/b>.*<b>1<\/b>/);
   assert.ok(url.includes('q=alpha+beta'));

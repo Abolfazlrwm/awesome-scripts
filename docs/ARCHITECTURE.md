@@ -59,12 +59,14 @@ flowchart TD
 | Artifact | Producer | Consumer |
 | --- | --- | --- |
 | `data/catalog.js` / `.json` | `generate_catalog.py` | all four pages, CI |
-| `data/code-index.json.gz` (+ texts) | `generate_code_index.py` | `search.html` |
+| `data/search-manifest.json` + indexed/text gzip pair | `generate_code_index.py` | `search.html` |
 | `data/stats-history.js` | `generate_stats_history.py` | `stats.html` |
 | `sitemap.xml` | `generate_sitemap.py` (`--check` in CI) | crawlers |
 | `assets/banner.svg` / `og-banner.png` | `tools/generate_presentation.py` (SVG design) + `tools/render_presentation.py` (PNG and real gallery captures) | README, embeds, social preview |
 
 The gallery (`index.html`), matrix (`compare.html`), code search (`search.html`) and stats (`stats.html`) are dependency-free, hand-rolled pages — no framework, no build step — served by GitHub Pages as a PWA (`manifest.json` + `sw.js`; the app shell precaches and every cache version is tagged with the release).
+
+Public search data and statistics use the staged Git object snapshot, while the local hygiene validator includes untracked, non-ignored candidates. For search, a small manifest binds the compressed index and text payloads by exact size and SHA-256. A usable query triggers their download; the browser verifies both before accepting either. The worker keeps at most two verified revisions per search resource and can reuse a matching cached snapshot when offline.
 
 ## CI gates
 

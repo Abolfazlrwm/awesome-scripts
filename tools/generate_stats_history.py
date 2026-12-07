@@ -19,7 +19,7 @@ import re
 import subprocess
 import tarfile
 
-from repo_files import repo_files
+from publish_snapshot import contents, project_blobs
 from collections import Counter
 from pathlib import Path
 
@@ -104,44 +104,24 @@ def measure_archive(tag: str) -> dict:
             "files": files, "loc": loc}
 
 
-def measure_worktree() -> dict:
-    files = loc = 0
-    slugs = set()
-    for base in HISTORY_ROOTS:
-        for path in repo_files(REPO_ROOT, under=base):
-            if not path.is_file():
-                continue
-            rel = path.relative_to(REPO_ROOT).parts
-            if any(p in SKIP_DIRS for p in rel):
-                continue
-            ext = path.suffix.lower()
-            if ext == ".md" and len(rel) == 3:
-                slugs.add((rel[0], rel[1]))
-                continue
-            if ext not in CODE_EXTS:
-                continue
-            files += 1
-            loc += path.read_text(encoding="utf-8",
-                                  errors="replace").count("\n") + 1
-    cat = REPO_ROOT / "data/catalog.json"
-    projects = len(json.loads(cat.read_text(encoding="utf-8"))["projects"]) \
-        if cat.exists() else len(slugs)
-    return {"tag": "main", "projects": projects, "files": files, "loc": loc}
-
-
-def language_distribution() -> dict[str, int]:
+def measure_staged() -> tuple[dict, dict[str, int]]:
+    """Measure the same Git snapshot as the published stats and search index."""
+    blobs = project_blobs(REPO_ROOT, HISTORY_ROOTS)
+    sources = [b for b in blobs if Path(b.path).suffix.lower() in CODE_EXTS
+               and not SKIP_DIRS.intersection(b.path.split("/")[:-1])]
+    folders = {b.path.rsplit("/", 1)[0] for b in blobs if b.path.count("/") == 2
+               and b.path.endswith("/README.md")}
+    loc = 0
     langs: Counter[str] = Counter()
-    for base in PROJECT_DIRS:
-        for path in repo_files(REPO_ROOT, under=base):
-            if not path.is_file():
-                continue
-            if any(p in SKIP_DIRS for p in path.relative_to(REPO_ROOT).parts):
-                continue
-            lang = LANG_OF.get(path.suffix.lower())
+    for blob, data in contents(REPO_ROOT, sources):
+        count = data.count(b"\n") + 1
+        loc += count
+        if blob.path.split("/", 1)[0] in PROJECT_DIRS:
+            lang = LANG_OF.get(Path(blob.path).suffix.lower())
             if lang:
-                langs[lang] += path.read_text(
-                    encoding="utf-8", errors="replace").count("\n") + 1
-    return dict(langs.most_common())
+                langs[lang] += count
+    return ({"tag": "main", "projects": len(folders), "files": len(sources), "loc": loc},
+            dict(langs.most_common()))
 
 
 def commit_activity() -> list[dict]:
@@ -164,14 +144,14 @@ def main() -> None:
         entry["date"] = date
         releases.append(entry)
         print(f"  {tag:<10} projects={entry['projects']:<3} files={entry['files']:<4} loc={entry['loc']:,}")
-    today = measure_worktree()
+    today, languages = measure_staged()
     today["date"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
     releases.append(today)
     data = {
         "v": 1,
         "generated": today["date"],
         "releases": releases,
-        "langs": language_distribution(),
+        "langs": languages,
         "months": commit_activity(),
     }
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

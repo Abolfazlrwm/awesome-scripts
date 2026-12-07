@@ -25,6 +25,8 @@ python tools/new_project.py my-new-bot --lang python   # python | php | node | w
 ```bash
 python tools/generate_catalog.py       # بازتولید data/catalog.json و data/catalog.js
 python tools/generate_sitemap.py       # فقط اگر صفحات index.html پروژه‌ها تغییر کردند
+# پیش از تولید داده‌های عمومی، فقط فایل‌های بازبینی‌شده‌ی پروژه را stage کن.
+git add -- bots/my-new-bot             # مسیر پروژه‌ی خودت را جایگزین کن
 python tools/generate_stats.py         # بازتولید data/stats.{json,js} — هر بار که فایل‌های پروژه تغییر کرد
 python tools/generate_code_index.py    # بازتولید ایندکس جست‌وجوی کد — هر بار که فایل‌های پروژه تغییر کرد
 python tools/validate_projects.py      # باید همه‌ی پروژه‌ها سبز و «README/catalog consistency» پاس بشه

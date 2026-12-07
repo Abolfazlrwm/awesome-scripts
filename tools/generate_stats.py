@@ -8,8 +8,8 @@ For every project folder the tool counts:
            with LF line endings), so Windows and Linux checkouts of the same
            commit produce identical numbers
 
-Only shippable files are counted (tracked + untracked-but-not-ignored, see
-tools/repo_files.py); ignored runtime files never inflate the numbers.
+Count and measure only regular files in the staged Git snapshot. Working-tree
+drafts, unstaged edits and symlinks never contribute to published statistics.
 
 Output:
   data/stats.json — structured stats (consumed by tools & CI)
@@ -33,7 +33,7 @@ if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
 from repo_files import REPO_ROOT as _REPO_ROOT  # noqa: E402
-from repo_files import normalized_bytes, repo_files  # noqa: E402
+from publish_snapshot import contents, project_blobs  # noqa: E402
 
 REPO_ROOT = _REPO_ROOT
 DATA_DIR = REPO_ROOT / "data"
@@ -52,32 +52,34 @@ def loc_of_text(text: str) -> int:
     return count
 
 
+def collect_many(root: Path, paths: dict[str, str]) -> dict:
+    """One index walk and one Git reader for the whole catalog, including vendors."""
+    projects = {slug: {"files": 0, "loc": 0, "bytes": 0} for slug in paths.values()}
+    sources = []
+    for blob in project_blobs(root):
+        folder = "/".join(blob.path.split("/", 2)[:2])
+        if folder not in paths:
+            continue
+        stats = projects[paths[folder]]
+        stats["files"] += 1
+        stats["bytes"] += blob.size
+        if Path(blob.path).suffix.lower() in CODE_EXTS:
+            sources.append(blob)
+    for blob, raw in contents(root, sources):
+        folder = "/".join(blob.path.split("/", 2)[:2])
+        projects[paths[folder]]["loc"] += loc_of_text(raw.decode("utf-8", errors="replace"))
+    return projects
+
+
 def collect(slug_dir: Path, root: Path | None = None) -> dict:
     root = (root or REPO_ROOT).resolve()
-    files = 0
-    loc = 0
-    total_bytes = 0
-    for path in repo_files(root, under=slug_dir.resolve()):
-        try:
-            data = normalized_bytes(path.read_bytes())
-        except OSError:
-            continue
-        files += 1
-        total_bytes += len(data)
-        if path.suffix.lower() in CODE_EXTS:
-            loc += loc_of_text(data.decode("utf-8", errors="replace"))
-    return {"files": files, "loc": loc, "bytes": total_bytes}
+    return collect_many(root, {slug_dir.resolve().relative_to(root).as_posix(): slug_dir.name})[slug_dir.name]
 
 
 def build_stats(catalog: dict, root: Path | None = None) -> dict:
     root = (root or REPO_ROOT).resolve()
-    projects: dict[str, dict] = {}
-    totals = {"files": 0, "loc": 0, "bytes": 0}
-    for project in catalog["projects"]:
-        stats = collect(root / project["path"], root)
-        projects[project["slug"]] = stats
-        for key in totals:
-            totals[key] += stats[key]
+    projects = collect_many(root, {p["path"]: p["slug"] for p in catalog["projects"]})
+    totals = {key: sum(s[key] for s in projects.values()) for key in ("files", "loc", "bytes")}
     return {
         "generated_at": datetime.now(TEHRAN_TZ).replace(microsecond=0).isoformat(),
         "totals": totals,

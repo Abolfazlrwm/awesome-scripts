@@ -5,14 +5,25 @@ and independent of the real collection.
 """
 import gzip
 import json
+import subprocess
 
 import pytest
 
 from conftest import load_tool
 
-import repo_files as rf  # noqa: E402  (same module the tools use)
+from publish_snapshot import SnapshotError
 gci = load_tool("generate_code_index")
 gst = load_tool("generate_stats")
+
+
+def _git(root, *args):
+    subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+
+def _stage_tree(root):
+    _git(root, "init", "-q")
+    (root / ".gitattributes").write_text("* text=auto\n", encoding="utf-8")
+    _git(root, "add", "-A")
 
 
 def _tree(tmp_path):
@@ -27,7 +38,7 @@ def _tree(tmp_path):
         path = tmp_path / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding="utf-8")
-    rf.clear_cache()
+    _stage_tree(tmp_path)
     return tmp_path
 
 
@@ -67,7 +78,7 @@ def test_code_index_check_detects_staleness(tmp_path, monkeypatch, capsys):
     assert "up to date" in capsys.readouterr().out
 
     (root / "bots/alpha-bot/extra.py").write_text("new_symbol = 1\n", encoding="utf-8")
-    rf.clear_cache()
+    _git(root, "add", "bots/alpha-bot/extra.py")
     with pytest.raises(SystemExit):
         gci.main(["--check"])
 
@@ -90,7 +101,8 @@ def test_stats_bytes_do_not_depend_on_line_endings(tmp_path):
     crlf.mkdir(parents=True)
     (lf / "a.py").write_bytes(b"x = 1\ny = 2\n")
     (crlf / "a.py").write_bytes(b"x = 1\r\ny = 2\r\n")
-    rf.clear_cache()
+    _stage_tree(tmp_path / "lf")
+    _stage_tree(tmp_path / "crlf")
     assert gst.collect(lf, tmp_path / "lf") == gst.collect(crlf, tmp_path / "crlf")
     assert gst.collect(lf, tmp_path / "lf") == {"files": 1, "loc": 2, "bytes": 12}
 
@@ -117,7 +129,7 @@ def test_stats_check_ignores_timestamp_but_catches_drift(tmp_path, monkeypatch):
     gst.main(["--check"])  # timestamp drift alone is fine
 
     (root / "web/beta-web/app.js").write_text("let a = 1;\n", encoding="utf-8")
-    rf.clear_cache()
+    _git(root, "add", "web/beta-web/app.js")
     with pytest.raises(SystemExit):
         gst.main(["--check"])
 
@@ -126,6 +138,7 @@ def test_c_sources_contribute_to_stats_and_code_search(tmp_path):
     project = tmp_path / "desktop" / "math"
     project.mkdir(parents=True)
     (project / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    _stage_tree(tmp_path)
     assert gst.collect(project, tmp_path)["loc"] == 1
     assert [name for _, name, _ in gci.collect_files(tmp_path)] == ["desktop/math/main.c"]
 
@@ -148,3 +161,54 @@ def test_commit_activity_uses_calendar_months(monkeypatch):
         {"ym": "2023-12", "count": 0}, {"ym": "2024-01", "count": 0},
         {"ym": "2024-02", "count": 2}, {"ym": "2024-03", "count": 1},
     ]
+
+
+def test_publication_reads_index_contents_not_unreviewed_local_files(tmp_path):
+    root = _tree(tmp_path)
+    project = root / "bots/alpha-bot"
+    expected_files = gci.collect_files(root)
+    expected_stats = gst.collect(project, root)
+    (project / "bot.py").write_text("unpublished_local_edit", encoding="utf-8")
+    (project / "notes.txt").write_text("unpublished_draft", encoding="utf-8")
+    (project / "README.md").unlink()  # not staged for deletion yet
+    assert gci.collect_files(root) == expected_files
+    assert gst.collect(project, root) == expected_stats
+    _git(root, "add", "-u")
+    new_files = {path: value for _, path, value in gci.collect_files(root)}
+    assert new_files["bots/alpha-bot/bot.py"] == "unpublished_local_edit"
+    assert "bots/alpha-bot/README.md" not in new_files and "bots/alpha-bot/notes.txt" not in new_files
+
+
+def test_publication_fails_closed_outside_the_checkout_root(tmp_path):
+    root = _tree(tmp_path)
+    for folder in (root / "web", root / "web/beta-web"):
+        with pytest.raises(SnapshotError):
+            gci.collect_files(folder)
+
+
+def test_staged_link_is_not_exported_even_if_worktree_contains_a_regular_file(tmp_path):
+    root = _tree(tmp_path)
+    path = "web/beta-web/local.txt"
+    (root / path).write_text("unreviewed scratch content", encoding="utf-8")
+    # Create a Git mode-120000 entry without requiring Windows symlink privileges.
+    oid = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=root, input=b"../README.md",
+                         capture_output=True, check=True).stdout.decode().strip()
+    _git(root, "update-index", "--add", "--cacheinfo", f"120000,{oid},{path}")
+    assert path not in [name for _, name, _ in gci.collect_files(root)]
+    assert gst.collect(root / "web/beta-web", root)["files"] == 2
+
+
+def test_manifest_check_rejects_a_mismatched_gzip_receipt(tmp_path, monkeypatch):
+    root = _tree(tmp_path)
+    (root / "data").mkdir()
+    monkeypatch.setattr(gci, "REPO_ROOT", root)
+    gci.main([])
+    manifest = root / gci.MANIFEST_PATH
+    receipt = json.loads(manifest.read_bytes())
+    receipt["texts"]["sha256"] = "0" * 64
+    manifest.write_text(json.dumps(receipt), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        gci.main(["--check"])
+    manifest.unlink()
+    with pytest.raises(SystemExit):
+        gci.main(["--check"])
