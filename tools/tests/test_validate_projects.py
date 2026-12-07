@@ -10,6 +10,14 @@ from conftest import load_tool
 val = load_tool("validate_projects")
 
 
+@pytest.fixture(autouse=True)
+def isolated_validation_root(tmp_path, monkeypatch):
+    # Synthetic files are a standalone collection, even if pytest's basetemp
+    # lives under the real repository's ignored build/cache directory.
+    monkeypatch.setattr(val, "REPO_ROOT", tmp_path.resolve())
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+
+
 # --- hygiene rules: real-shaped secrets must trip, placeholders must not ---
 
 # NOTE: samples are concatenated so the FILE TEXT never contains a full
