@@ -101,3 +101,15 @@ def test_every_demo_url_in_catalog_is_well_formed():
             continue
         parsed = urllib.parse.urlparse(p["demo"])
         assert parsed.scheme == "https" and parsed.netloc, f"{p['slug']}: {p['demo']}"
+
+
+def test_product_overviews_are_listed_only_if_they_have_pages(tmp_path, monkeypatch):
+    _catalog_payload(tmp_path, with_pages)
+    monkeypatch.setattr(sitemap, "REPO_ROOT", tmp_path)
+    showcase = tmp_path / "products" / "table-desk"
+    showcase.mkdir(parents=True)
+    (tmp_path / "products" / "docs-only").mkdir()
+    (showcase / "index.html").write_text("<title>Table Desk</title>", encoding="utf-8")
+    urls = [loc for loc, _ in sitemap.sitemap_urls()]
+    assert urls.count(PAGES + "products/table-desk/") == 1
+    assert PAGES + "products/docs-only/" not in urls
