@@ -38,7 +38,7 @@ from repo_files import read_text, repo_files  # noqa: E402
 REPO_ROOT = _REPO_ROOT
 PROJECT_DIR_NAMES = ("bots", "web", "desktop")
 SKIP_DIRS = {"__pycache__", "node_modules", ".git", ".venv", "venv", "vendor"}
-CODE_EXTS = {".py", ".js", ".php", ".java", ".cs", ".cpp", ".cc", ".h", ".ps1", ".lua",
+CODE_EXTS = {".py", ".js", ".php", ".java", ".cs", ".cpp", ".cc", ".c", ".h", ".ps1", ".lua",
              ".html", ".css", ".sql", ".md", ".json", ".yml", ".yaml", ".txt"}
 MAX_FILE_BYTES = 400_000
 DF_CAP = 1500      # tokens with more postings are treated as stopwords

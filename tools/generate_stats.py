@@ -39,7 +39,7 @@ REPO_ROOT = _REPO_ROOT
 DATA_DIR = REPO_ROOT / "data"
 TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
 
-CODE_EXTS = {".py", ".js", ".php", ".java", ".cs", ".cpp", ".cc", ".h", ".ps1", ".html", ".lua", ".css", ".sql"}
+CODE_EXTS = {".py", ".js", ".php", ".java", ".cs", ".cpp", ".cc", ".c", ".h", ".ps1", ".html", ".lua", ".css", ".sql"}
 COMMENT_PREFIXES = ("//", "#", "/*", "*", "--", "<!--")
 
 
