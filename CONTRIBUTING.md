@@ -38,7 +38,9 @@ python -m pytest tools/tests -q        # suite تست pipeline (نیازمند p
 
 ## 🐛 گزارش باگ یا پیشنهاد
 
-از بخش [Issues](https://github.com/Abolfazlrwm/awesome-scripts/issues/new/choose) استفاده کن و توضیح واضحی از مشکل یا پیشنهادت بده.
+- برای مشکل قابل‌مشاهده، [فرم گزارش باگ](https://github.com/Abolfazlrwm/awesome-scripts/issues/new?template=bug_report.yml) را با نام پروژه، محیط اجرا و نتیجه‌ی مورد انتظار پر کن.
+- برای [بهبود ابزار موجود](https://github.com/Abolfazlrwm/awesome-scripts/issues/new?template=feature_request.yml) یا [پیشنهاد پروژه‌ی جدید](https://github.com/Abolfazlrwm/awesome-scripts/issues/new?template=idea.md)، فرم متناسب را انتخاب کن.
+- سؤال عمومی را در [Discussions](https://github.com/Abolfazlrwm/awesome-scripts/discussions) بپرس. برای مشکل امنیتی از [مسیر خصوصی](SECURITY.md) استفاده کن. فایل واقعی CSV، توکن، شناسه‌های خصوصی و لاگ حاوی اطلاعات مشتری را در Issue عمومی نگذار.
 
 ## 🔀 ارسال Pull Request
 

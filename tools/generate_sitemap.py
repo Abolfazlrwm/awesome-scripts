@@ -23,6 +23,11 @@ def sitemap_urls() -> list[tuple[str, str]]:
     catalog = json.loads((REPO_ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
     urls = [(PAGES_URL, "1.0"), (PAGES_URL + "compare.html", "0.9"),
             (PAGES_URL + "search.html", "0.9"), (PAGES_URL + "stats.html", "0.8")]
+    # Product overview pages are not catalog entries: include them without
+    # counting them as independent projects or publishing non-page folders.
+    for page in sorted((REPO_ROOT / "products").glob("*/index.html")):
+        if page.is_file():
+            urls.append((PAGES_URL + page.parent.relative_to(REPO_ROOT).as_posix() + "/", "0.9"))
     for project in sorted(catalog["projects"], key=lambda p: p["path"]):
         # only pages that actually serve: bots/desktop folders have no index.html
         if not (REPO_ROOT / project["path"] / "index.html").exists():

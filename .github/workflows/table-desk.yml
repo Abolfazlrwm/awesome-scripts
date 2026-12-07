@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install --with-deps chromium
-          python tools/check_table_desk_browser.py --root "$RUNNER_TEMP/table-desk"
+          python tools/check_table_desk_browser.py --root "$RUNNER_TEMP/table-desk" --showcase-root "$GITHUB_WORKSPACE"
           cd "$RUNNER_TEMP/table-desk"
           node desktop/table-desk-cli/table-desk.js compare products/table-desk/before.csv products/table-desk/after.csv --key sku --out "$RUNNER_TEMP/table-desk-report.json"
           node -e 'const r=require(process.argv[1]); require("node:assert/strict").deepEqual(r.counts,{added:1,removed:1,modified:1,unchanged:2})' "$RUNNER_TEMP/table-desk-report.json"

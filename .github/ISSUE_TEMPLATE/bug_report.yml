@@ -1,27 +1,48 @@
-name: Bug report
-description: Report something broken or unexpected
+name: Bug report | گزارش مشکل
+description: Report a reproducible project or gallery defect. برای گزارش مشکل یک پروژه یا گالری.
+title: "[Bug] "
 labels: [bug]
 body:
-  - type: textarea
-    id: what
+  - type: markdown
     attributes:
-      label: What happened?
-      description: Describe the bug and the exact steps to reproduce it.
-    validations:
-      required: true
-  - type: textarea
-    id: expected
+      value: |
+        This issue is public. Use a small, **invented example**, not a real CSV, token, private log or customer record. For a suspected security issue, use [the security policy](https://github.com/Abolfazlrwm/awesome-scripts/security/policy) instead.
+
+        این گزارش عمومی است. از مثال ساختگی استفاده کنید؛ فایل واقعی، توکن یا اطلاعات مشتری را نفرستید.
+  - type: dropdown
+    id: area
     attributes:
-      label: Expected behavior
+      label: Component / بخش
+      options:
+        - Table Desk — CSV Inspector
+        - Table Desk — Snapshot Compare
+        - Table Desk — CLI
+        - Catalog website
+        - Other project or repository tooling
     validations:
       required: true
   - type: input
-    id: version
+    id: project
     attributes:
-      label: Version / commit
-      placeholder: e.g. v1.0.0 or commit sha
+      label: Project folder, page or command / پوشه، صفحه یا دستور
+      placeholder: "web/table-desk-compare/"
+    validations:
+      required: true
   - type: textarea
-    id: logs
+    id: steps
     attributes:
-      label: Relevant logs / output
-      render: shell
+      label: Steps with sample data / مراحل با داده‌ی نمونه
+      description: "For Table Desk, start from Load example when possible."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result / نتیجه‌ی مورد انتظار و واقعی
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment / نسخه و محیط
+      placeholder: "Table Desk 1.0.0, Windows 11, Edge or Node.js version"

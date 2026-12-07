@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Browser acceptance checks. Run after pip install playwright and playwright install chromium."""
 import argparse
+import csv
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -10,11 +11,42 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_showcase(page, checkout):
+    """Check the hosted-only page against the actual inventory fixtures."""
+    product = checkout / 'products/table-desk'
+    snapshots = []
+    for filename in ('before.csv', 'after.csv'):
+        with (product / filename).open(encoding='utf-8', newline='') as handle:
+            snapshots.append({row['sku']: row['stock'] for row in csv.DictReader(handle)})
+    before, after = snapshots
+    expected = {sku for sku in before.keys() | after.keys() if before.get(sku) != after.get(sku)}
+    page.goto((product / 'index.html').as_uri())
+    for lang in ('en', 'fa'):
+        page.locator(f'nav a[href="#{lang}"]').click()
+        active = page.locator(f'main > section#{lang}')
+        expect(active).to_be_visible()
+        expect(page.locator('main > section:visible')).to_have_count(1)
+        rows = active.locator('tbody tr').evaluate_all('(rows) => rows.map(r => Array.from(r.cells, c => c.textContent))')
+        assert {row[0] for row in rows} == expected
+        for sku, _, previous, updated in rows:
+            assert (previous, updated) == (before.get(sku, '—'), after.get(sku, '—'))
+        for width in (360, 1280):
+            page.set_viewport_size({'width': width, 'height': 830})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Showcase overflows'
+        for suffix in ('.zip', '.zip.sha256'):
+            expect(active.locator(f'a[href$="{suffix}"]')).to_have_count(1)
+    page.locator('#fa .hero .primary').click()
+    expect(page.locator('html')).to_have_attribute('lang', 'fa')
+    expect(page.locator('#download')).to_be_enabled()
+    print('PASS: bilingual product overview, published links, mobile layout and inventory example')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT, help='Checkout or extracted standalone package')
     parser.add_argument('--channel', help='Installed Chromium channel, e.g. msedge')
     parser.add_argument('--capture', action='store_true', help='Refresh the two gallery preview images')
+    parser.add_argument('--showcase-root', type=Path, help='Also test the hosted product page from this checkout')
     args = parser.parse_args()
     root = args.root.resolve()
     with sync_playwright() as playwright:
@@ -74,6 +106,8 @@ def main():
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile viewport overflows'
             expect(page.locator('#run')).to_be_visible()
             page.set_viewport_size({'width': 1280, 'height': 830})
+        if args.showcase_root:
+            check_showcase(page, args.showcase_root.resolve())
         assert not errors, errors
         assert not external, 'Offline product attempted an HTTP request'
         browser.close()

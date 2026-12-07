@@ -1,5 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 💬 سوال عمومی یا راهنمایی
+  - name: Product demos and offline download | دمو و دانلود میز داده
+    url: https://abolfazlrwm.github.io/awesome-scripts/products/table-desk/
+    about: Try Table Desk with sample data before opening an issue.
+  - name: Private security reporting | گزارش امنیتی خصوصی
+    url: https://github.com/Abolfazlrwm/awesome-scripts/security/policy
+    about: Do not post credentials, personal information or security findings in a public issue.
+  - name: Community questions | پرسش‌های عمومی
     url: https://github.com/Abolfazlrwm/awesome-scripts/discussions
-    about: برای سوالات عمومی (نه باگ، نه پیشنهاد پروژه)، از بخش Discussions استفاده کن
+    about: For usage questions and discussion rather than a bug report.

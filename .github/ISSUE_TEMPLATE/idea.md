@@ -1,18 +1,14 @@
 ---
-name: 💡 Idea / ایده
-about: Suggest a new bot, web tool or improvement — پیشنهاد ربات یا ابزار جدید
-title: '[idea] '
+name: New project | پیشنهاد پروژه‌ی جدید
+about: Propose a new catalog entry rather than a change to an existing tool.
+title: '[Project] '
 labels: enhancement
-assignees: ''
-
 ---
 
-**English**
-- What should it do? (one clear sentence)
-- Why is it useful? who needs it?
-- Any similar tool to reference?
+**Who needs this and why? / چه کسی به این ابزار نیاز دارد و چرا؟**
 
-**فارسی**
-- چه کاری باید انجام دهد؟ (در یک جمله)
-- چرا مفید است؟ چه کسی به آن نیاز دارد؟
-- اگر ابزار مشابهی هست، معرفی کنید.
+**Is there a similar entry? / پروژه‌ی مشابه در فهرست چیست؟**
+
+**Smallest useful demo and success criteria / دموی قابل ارائه و معیار موفقیت**
+
+**Runtime, dependencies and license, if known / پیش‌نیازها و مجوز در صورت مشخص بودن**
