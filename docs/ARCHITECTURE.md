@@ -35,7 +35,7 @@ flowchart TD
     CJS --> SITE
     CJS --> CMP
     CJS --> SCH
-    SRC["bots/ · web/ · desktop/\n1,626 first-party source files\n(git-shippable only, vendor/ excluded)"] --> GCI
+    SRC["bots/ · web/ · desktop/\nindexed first-party source and documentation files\n(git-shippable only, vendor/ excluded)"] --> GCI
     GCI --> IDX
     IDX --> SCH
     TAGS["git tags v*"] --> GSH
@@ -62,13 +62,13 @@ flowchart TD
 | `data/code-index.json.gz` (+ texts) | `generate_code_index.py` | `search.html` |
 | `data/stats-history.js` | `generate_stats_history.py` | `stats.html` |
 | `sitemap.xml` | `generate_sitemap.py` (`--check` in CI) | crawlers |
-| `assets/banner.svg` / `og-banner.png` | `scripts/banner_svg.py` (design source) | README, embeds, social preview |
+| `assets/banner.svg` / `og-banner.png` | `tools/generate_presentation.py` (SVG design) + `tools/render_presentation.py` (PNG and real gallery captures) | README, embeds, social preview |
 
 The gallery (`index.html`), matrix (`compare.html`), code search (`search.html`) and stats (`stats.html`) are dependency-free, hand-rolled pages — no framework, no build step — served by GitHub Pages as a PWA (`manifest.json` + `sw.js`; the app shell precaches and every cache version is tagged with the release).
 
 ## CI gates
 
-- **Validate** — catalog freshness, sitemap freshness, secrets/folder quality, pipeline pytest suite (`tools/tests/`, offline and deterministic).
+- **Validate** — catalog and sitemap freshness, bilingual README summaries and image provenance, secrets/folder quality, pipeline pytest suite (`tools/tests/`, offline and deterministic).
 - **Lint** — compile-check Python sources, syntax-check JavaScript with Node.js, and lint PHP sources (excluding vendored dependencies). Build the RSS C++ bot, Java quiz bot and .NET uptime bot without launching them; parse the PowerShell organizer. The pipeline suite also compiles and tests both C exercises when a compiler is available. Lua runtime behavior is not tested.
 - **Link Check** — probes every live-demo URL weekly; the summary is informational (external demos flake), not a hard gate.
 - **CodeQL** — weekly static analysis of the Python and JavaScript tooling.

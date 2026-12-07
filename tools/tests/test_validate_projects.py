@@ -269,7 +269,7 @@ def _readme(bots_declared=2, bot_rows=2, web_rows=1):
     rows_web = "".join(f"| [w{i}](./web/w{i}) | HTML | d |\n" for i in range(web_rows))
     fa_rows = rows_bot + rows_web
     return (
-        f"**{bot_rows + web_rows} complete, ready-to-run projects** and spans **2 languages**\n"
+        f"**{bot_rows + web_rows} catalog projects** with **2 language/stack labels**\n"
         f"### 🤖 Telegram bots — {bots_declared}\n{rows_bot}"
         f"### 🌐 Web tools — {web_rows}\n{rows_web}"
         f"#### فارسی\n{fa_rows}"

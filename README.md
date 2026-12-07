@@ -1,128 +1,52 @@
-<div align="center">
-
-# 🤖 Awesome Scripts
-
-<p align="center"><img src="assets/banner.svg" alt="awesome-scripts banner" width="100%"></p>
-**208 complete, ready-to-run projects — Telegram bots, web tools & desktop utilities — each in its own folder with a step-by-step setup guide.**
-
-<p align="center"><img src="assets/gallery.png" alt="project gallery" width="88%"></p>
-![Projects](https://img.shields.io/badge/projects-208-blue)
-![License](https://img.shields.io/github/license/Abolfazlrwm/awesome-scripts)
-[![Lint](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml)
-[![Validate](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml)
-[![Latest Release](https://img.shields.io/github/v/release/Abolfazlrwm/awesome-scripts?include_prereleases&logo=github)](https://github.com/Abolfazlrwm/awesome-scripts/releases/latest)
-[![Release](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/release.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/release.yml)
-[![CodeQL](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/codeql.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/codeql.yml)
-![GitHub Repo stars](https://img.shields.io/github/stars/Abolfazlrwm/awesome-scripts?style=flat&logo=github)
-![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
-
-🌐 **English** · [**فارسی**](#farsi)
-
-</div>
-
-> [!NOTE]
-> **Scope: community utility collection.** 208 small, practical scripts, bots
-> and tools — breadth, not depth. This is not where I demonstrate engineering
-> depth; the flagship projects are pinned on [my profile](https://github.com/Abolfazlrwm).
-
 <a id="english"></a>
 
-## 🌐 Live Gallery — گالری زنده
+# Awesome Scripts
 
-**[▶ Browse all projects interactively](https://abolfazlrwm.github.io/awesome-scripts/)** — live search, category/language filters, favorites and real in-modal previews. The site is built and deployed automatically by **GitHub Actions** (Pages) on every push.
+[فارسی](#farsi) · [Interactive gallery](https://abolfazlrwm.github.io/awesome-scripts/) · [Latest release](https://github.com/Abolfazlrwm/awesome-scripts/releases/latest)
 
-<p align="center"><a href="https://abolfazlrwm.github.io/awesome-scripts/"><img src="assets/site-preview.png" alt="interactive project gallery" width="85%"></a></p>
+[![Awesome Scripts — project catalog](assets/banner.svg)](https://abolfazlrwm.github.io/awesome-scripts/)
 
-**[▶ مشاهده‌ی زنده‌ی همه‌ی پروژه‌ها](https://abolfazlrwm.github.io/awesome-scripts/)** — جست‌وجوی زنده، فیلتر دسته/زبان، علاقه‌مندی‌ها و پیش‌نمایش واقعی داخل مودال؛ انتشار خودکار با **GitHub Actions** در هر push.
-<p align="center"><a href="https://abolfazlrwm.github.io/awesome-scripts/"><img src="assets/site-demo.gif" alt="walkthrough — search, live preview, project matrix" width="85%"></a></p>
+A bilingual collection of Telegram bots, web tools and desktop utilities. Each directory is an independent project: start with its README for dependencies, permissions and setup. The [verification register](docs/PROJECT-AUDIT-2026-12-07.md) distinguishes runtime tests from static checks.
 
-**⏱ 40-second walkthrough** — live search → in-modal product preview → the **⚖️ [Project Matrix](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: all 208 projects measured (files · lines of code · size) with advanced filters and side-by-side comparison of up to 4 projects.
+<!-- catalog-summary:en -->
+**208 catalog projects** · 149 Telegram bots · 51 web tools · 8 desktop utilities<br>
+**43 demo links** · **12 language/stack labels**
+<!-- /catalog-summary:en -->
 
-**⏱ ویدیوی چهل‌ثانیه‌ای** — جست‌وجوی زنده → پیش‌نمایش محصول داخل مودال → **⚖️ [ماتریس پروژه‌ها](https://abolfazlrwm.github.io/awesome-scripts/compare.html)**: همه‌ی ۲۰۸ پروژه با تعداد فایل، خط کد و حجم + فیلترهای پیشرفته و مقایسه‌ی کنارِ‌هم تا ۴ پروژه.
+[![Validate](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml) [![Lint](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml)
 
-**📲 PWA & shareable views** — the gallery installs as an app (service worker, offline shell) and every search/filter combo is a shareable URL — try `?q=tetris&demo=1` or `?fa=1`. The header has a 🎲 random-project button, a 🚀 latest-release chip and ⬇️ one-click ZIP download.
+## Find a project
 
-**📲 PWA و لینک‌های اشتراکی** — سایت به‌صورت اپ نصب می‌شود (Service Worker، کارکرد آفلاین) و هر ترکیب جست‌وجو/فیلتر یک URL قابل اشتراک است؛ مثلاً `?q=tetris&demo=1`. هدر سایت دکمه‌ی 🎲 پروژه‌ی تصادفی، چیپ 🚀 آخرین ریلیز و ⬇️ دانلود مستقیم ZIP دارد.
+- **[Browse](https://abolfazlrwm.github.io/awesome-scripts/)** by name, category or language. Choose *Live demo only* for entries with a demo link.
+- **[Compare](https://abolfazlrwm.github.io/awesome-scripts/compare.html)** projects side by side, or **[search the indexed source](https://abolfazlrwm.github.io/awesome-scripts/search.html)** for an identifier and open its line on GitHub.
+- **Explore the folders:** [Telegram bots](bots/) · [Web tools](web/) · [Desktop utilities](desktop/). For collection-level trends, see the [release charts](https://abolfazlrwm.github.io/awesome-scripts/stats.html).
 
-**🔍 Code Search** — grep-style search across indexed first-party source files (vendored third-party code excluded; see the search page for current file and line counts): find any identifier, string or comment — e.g. [`aiogram`](https://abolfazlrwm.github.io/awesome-scripts/search.html?q=aiogram) — with direct links to the exact file and line on GitHub. The index is prebuilt, reproducible and gzip-compressed (~7.6 MB, cached offline by the service worker).
+[![Three browser projects: Mandelbrot explorer, 2048 and a pixel editor](assets/gallery.png)](https://abolfazlrwm.github.io/awesome-scripts/?cat=web-tool&demo=1)
 
-**🔍 جست‌وجوی کد** — جست‌وجوی grep-مانند در فایل‌های سورس ایندکس‌شده‌ی پروژه‌ها (بدون کد وندورشده‌ی شخص ثالث؛ تعداد فایل‌ها و خطوط در صفحه‌ی جست‌وجو نمایش داده می‌شود): هر شناسه، رشته یا کامنت — مثلاً [`aiogram`](https://abolfazlrwm.github.io/awesome-scripts/search.html?q=aiogram) — با لینک مستقیم به فایل و خط دقیق در گیت‌هاب؛ ایندکس از قبل ساخته و فشرده شده (~۷٫۶ مگابایت، با Service Worker آفلاین هم می‌ماند).
+Try them: [Fractal Explorer](https://abolfazlrwm.github.io/awesome-scripts/web/fractal-explorer/) · [2048](https://abolfazlrwm.github.io/awesome-scripts/web/2048-web/) · [Pixel Art Studio](https://abolfazlrwm.github.io/awesome-scripts/web/pixel-art-studio/).
 
-**📊 Stats & Growth** — [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) measures the whole history straight from git: one data point per release tag (38 projects / 53k lines at v1.0.0 → 208 / 785k today), language share, top-15 biggest projects and the monthly commit pulse. Zero chart libraries — hand-rolled SVG, bilingual, offline.
+<details>
+<summary>Gallery preview and short walkthrough · پیش‌نمایش و راهنمای تصویری</summary>
 
-**📊 آمار و رشد** — صفحه‌ی [stats.html](https://abolfazlrwm.github.io/awesome-scripts/stats.html) کل تاریخچه را مستقیم از گیت اندازه می‌گیرد: یک نقطه به‌ازای هر ریلیز (۳۸ پروژه/۵۳ هزار خط در v1.0.0 → ۲۰۸/۷۸۵ هزار خط امروز)، سهم زبان‌ها، ۱۵ پروژه‌ی بزرگ‌تر و ضربان ماهانه‌ی کامیت‌ها؛ بدون هیچ کتابخانه‌ی نمودار — SVG دست‌ساز، دوزبانه و آفلاین.
+![Gallery homepage with category and demo filters](assets/site-preview.png)
 
+![Walkthrough: browse the gallery, filter a project and compare two entries](assets/site-demo.gif)
 
-## 🎬 Try it in one click — محصولات شاخص
+</details>
 
-Six of the flagship web tools — every thumbnail is clickable: **▶ opens the live product**, **💻 opens the source code on GitHub**.
+## Quick start
 
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="https://abolfazlrwm.github.io/awesome-scripts/web/tetris-web/"><img src="web/tetris-web/docs/preview.png" alt="Tetris Web" width="100%"></a><br><b>Tetris Web</b><br><a href="https://abolfazlrwm.github.io/awesome-scripts/web/tetris-web/">▶ demo</a> · <a href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/web/tetris-web">💻 code</a></td>
-    <td align="center" width="33%"><a href="https://abolfazlrwm.github.io/awesome-scripts/web/2048-web/"><img src="web/2048-web/docs/preview.png" alt="2048" width="100%"></a><br><b>2048</b><br><a href="https://abolfazlrwm.github.io/awesome-scripts/web/2048-web/">▶ demo</a> · <a href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/web/2048-web">💻 code</a></td>
-    <td align="center" width="33%"><a href="https://abolfazlrwm.github.io/awesome-scripts/web/minesweeper-web/"><img src="web/minesweeper-web/docs/preview.png" alt="Minesweeper" width="100%"></a><br><b>Minesweeper Web</b><br><a href="https://abolfazlrwm.github.io/awesome-scripts/web/minesweeper-web/">▶ demo</a> · <a href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/web/minesweeper-web">💻 code</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://abolfazlrwm.github.io/awesome-scripts/web/breakout-web/"><img src="web/breakout-web/docs/preview.png" alt="Breakout Web" width="100%"></a><br><b>Breakout Web</b><br><a href="https://abolfazlrwm.github.io/awesome-scripts/web/breakout-web/">▶ demo</a> · <a href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/web/breakout-web">💻 code</a></td>
-    <td align="center"><a href="https://abolfazlrwm.github.io/awesome-scripts/web/canvas-paint-studio/"><img src="web/canvas-paint-studio/docs/preview.png" alt="Canvas Paint Studio" width="100%"></a><br><b>Canvas Paint Studio</b><br><a href="https://abolfazlrwm.github.io/awesome-scripts/web/canvas-paint-studio/">▶ demo</a> · <a href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/web/canvas-paint-studio">💻 code</a></td>
-    <td align="center"><a href="https://abolfazlrwm.github.io/awesome-scripts/web/ascii-art-generator-web/"><img src="web/ascii-art-generator-web/docs/preview.png" alt="ASCII Art Generator" width="100%"></a><br><b>ASCII Art Generator</b><br><a href="https://abolfazlrwm.github.io/awesome-scripts/web/ascii-art-generator-web/">▶ demo</a> · <a href="https://github.com/Abolfazlrwm/awesome-scripts/tree/main/web/ascii-art-generator-web">💻 code</a></td>
-  </tr>
-</table>
-
-شش محصول شاخص از ۴۰ ابزار وب — هر عکس کلیک‌خور است: ▶ محصول زنده، 💻 سورس در گیت‌هاب. بقیه‌ی دموها در [گالری تعاملی](https://abolfazlrwm.github.io/awesome-scripts/) با فیلتر «▶ فقط دمودار».
-
-## ✨ About
-
-Every project here is a **complete, runnable application** — not a snippet. Projects are grouped by type — [`bots/`](./bots) (149 Telegram bots), [`web/`](./web) (51 browser tools) and [`desktop/`](./desktop) (8 utilities) — open any folder, follow its README, and you have a working bot, tool or site in minutes. The collection spans **12 languages** (Python, JavaScript, Node.js, PHP, C#, Java, C++, C, PowerShell, Lua, HTML/CSS, HTML/CSS/JS) and everything is released under MIT.
-
-> 🧭 Prefer browsing? Open the **[interactive catalog](https://abolfazlrwm.github.io/awesome-scripts/)** — live search, category/language filters, dark mode and full Persian (RTL) mode. Stable versions are published under [Releases](https://github.com/Abolfazlrwm/awesome-scripts/releases).
-
-## 🗂 Repository layout — ساختار مخزن
-
-```text
-awesome-scripts/
-├── bots/        # 149 Telegram bots (Python · PHP · Node.js · Lua)
-├── web/         # 49 browser tools — offline single-file HTML apps
-├── desktop/     # 7 desktop utilities
-├── index.html   # interactive live gallery (GitHub Pages)
-├── compare.html # ⚖️ project matrix — per-project stats, filters, 4-way compare
-├── search.html  # 🔍 grep-style code search across every source file
-├── stats.html   # 📊 growth charts — releases, languages, commit pulse
-├── data/        # catalog.json/js · stats.json/js · code-index/texts .json.gz — generated, do not edit
-├── tools/       # catalog generator · validator · scaffolder · sitemap
-├── assets/      # OG banner · favicons · gallery screenshot
-└── .github/     # CI: lint · validate · link-check · CodeQL · release · Pages
-```
-
-ربات‌ها در `bots/`، ابزارهای وب در `web/` و ابزارهای دسکتاپ در `desktop/`؛ سایت تعاملی و مانیفست در ریشه، ابزارهای نگهداری در `tools/` و پایپ‌لاین‌های CI در `.github/`.
-
-> 📬 **Contact / custom projects:** Telegram [@Abolfazl_rwm](https://t.me/Abolfazl_rwm)
-
-## 🛡 Engineering practices — مهندسی واقعی، نه ادعا
-
-| Gate | What runs | When |
-| --- | --- | --- |
-| ✅ **Validate** | all project folders: real README, runnable entry point, zero committed secrets | every push |
-| 🔁 **Catalog check** | README tables ↔ generated catalog drift detection (`--check`) | every push |
-| 🔗 **Link Check** | every demo + repo link in README/catalog must return HTTP 200 | push + weekly |
-| 🧠 **CodeQL** | static security analysis for Python/JavaScript | push + weekly |
-| 📦 **Release** | auto-generated release notes + full source ZIP per version tag | every tag |
-| 🔄 **Dependabot** | GitHub Actions pinning & version updates | weekly |
-
-Every version is tagged (`v1.0.0` → today), released with generated notes, and the gallery site is redeployed to GitHub Pages automatically on each push — the live site is never behind the code.
-
-## 🚀 Quick start
+No account or installation is needed to browse the gallery. To use a project locally, clone the collection and follow the instructions in that project's directory. For example, to open the browser-based 2048 game:
 
 ```bash
 git clone https://github.com/Abolfazlrwm/awesome-scripts.git
-cd awesome-scripts/<bots|web|desktop>/<project-folder>
-# open that folder's README.md and follow the setup steps
+cd awesome-scripts/web/2048-web
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Most bots only need a token from [@BotFather](https://t.me/BotFather) and an admin ID from [@userinfobot](https://t.me/userinfobot).
+Open <http://127.0.0.1:8000/>. Bots and server-side tools have different requirements; never put real credentials in a commit.
 
-## 📦 Catalog
+## Catalog
 
 ### 🤖 Telegram bots — 149
 
@@ -349,86 +273,35 @@ Most bots only need a token from [@BotFather](https://t.me/BotFather) and an adm
 | [c-practice-projects](./desktop/c-practice-projects) | C | Two C learning exercises — substring check with strstr, 50-digit big-number arithmetic; Code::Blocks projects |
 | [nullx-scanner](./desktop/nullx-scanner) | Python | NullX v5 recon & vulnerability-detection CLI — ~70 detection checks, scope-enforced, rate-limited, stdlib-only, HTML/CSV reports; authorized targets only |
 
-> 🚧 More projects are on the way — hit **Star** / **Watch** to catch the new ones.
+## Repository guide
 
-## 🧰 Repo tooling
+| Looking for | Where to go |
+|---|---|
+| Contributing a project | [Contribution guide](CONTRIBUTING.md) |
+| Building and checking the catalog | [Development guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md) |
+| Reporting a security issue | [Security policy](SECURITY.md) |
+| Release notes and downloads | [Changelog](CHANGELOG.md) · [Releases](https://github.com/Abolfazlrwm/awesome-scripts/releases) |
 
-The catalog is machine-checked — the README tables above are the single source of truth and everything else is generated from them:
-
-```bash
-# regenerate data/catalog.json + data/catalog.js after editing the README tables
-python tools/generate_catalog.py
-
-# CI mode — fails when README tables and catalog data drift apart
-python tools/generate_catalog.py --check
-
-# quality gate: every project folder must ship a README + runnable code, and no
-# secrets (tokens, API keys, credential literals) may be committed anywhere
-python tools/validate_projects.py
-
-# rebuild the global code-search index consumed by search.html
-python tools/generate_code_index.py
-
-# regenerate sitemap.xml (root + every servable project page)
-python tools/generate_sitemap.py          # --check mode guards staleness in CI
-
-# rebuild the release-history dataset for stats.html
-python tools/generate_stats_history.py
-```
-
-All gates run automatically on every push and PR via the **Validate** workflow, and tagged
-versions (`v*`) are turned into [GitHub Releases](https://github.com/Abolfazlrwm/awesome-scripts/releases)
-with notes, a source ZIP and SHA256 checksums by the **Release** workflow.
-
-### 🧪 Testing
-
-The pipeline itself is covered by an offline, deterministic pytest suite — parser units,
-README ↔ catalog ↔ filesystem integration, secrets-hygiene rules and the sitemap generator:
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest tools/tests -q
-```
-
-Architecture and day-to-day development guides live in
-[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) and [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
-
-## 🗺 Roadmap
-
-Direction, not promises — each step ships as a MINOR release when it is ready:
-
-- **More curated batches** — new sources are reviewed, sanitized (secrets → placeholders), documented and released as versioned batches; spam/abuse tools are refused on purpose
-- **Stronger quality gate** — the validation pipeline (README quality, secrets hygiene, catalog/sitemap freshness, link checks) keeps growing; every new check lands with tests in `tools/tests/`
-- **Deeper site features** — richer filtering and comparison in the live gallery, driven entirely by the generated catalog data
-- **Live-demo coverage** — every web tool ships a working GitHub Pages demo; bots get copy-paste setup guides instead (they need real tokens, which are never committed)
-
-## 🤝 Contributing
-
-Want to add a project or fix a bug? Read [CONTRIBUTING.md](./CONTRIBUTING.md), then open a [PR](https://github.com/Abolfazlrwm/awesome-scripts/compare) or an [issue](https://github.com/Abolfazlrwm/awesome-scripts/issues/new/choose).
-
-## 📄 License
-
-> **Usage policy — سیاست استفاده:** using, editing or redistributing any source in this repository requires keeping the `@Abolfazl_rwm` credit intact — redistribution without attribution is not permitted.
-
-Released under the [MIT License](./LICENSE). If this collection saved you time, a ⭐ is always appreciated.
+The repository uses the [MIT license](LICENSE). Retain attribution to **@Abolfazl_rwm** and the original authors, and check each project's own licensing notices before reuse.
 
 ---
 
 <a id="farsi"></a>
 
-## 🇮🇷 نسخه فارسی
+## فارسی | راهنمای مجموعه
 
-<div align="center">
+[English](#english) · [گالری فارسی](https://abolfazlrwm.github.io/awesome-scripts/?fa=1) · [آخرین انتشار](https://github.com/Abolfazlrwm/awesome-scripts/releases/latest)
 
-### مجموعه‌ای از سورس‌های آماده و حرفه‌ای ربات تلگرام و ابزارهای جانبی
+هر پوشه یک پروژه‌ی مستقل است. برای انتخاب پروژه، گالری را بر اساس دسته یا زبان فیلتر کنید؛ برای اجرا، راهنمای همان پوشه را بخوانید. وجود یک پروژه در فهرست به معنی تست کامل آن در محیط عملیاتی نیست؛ [گزارش بررسی هر پروژه](docs/PROJECT-AUDIT-2026-12-07.md) در دسترس است.
 
-🌐 [**English**](#english) · **فارسی** · 🧭 [کاتالوگ تعاملی](https://abolfazlrwm.github.io/awesome-scripts/) · 🚀 [ریلیزها](https://github.com/Abolfazlrwm/awesome-scripts/releases)
+<!-- catalog-summary:fa -->
+**۲۰۸ پروژه** · ۱۴۹ ربات تلگرام · ۵۱ ابزار وب · ۸ ابزار دسکتاپ<br>
+**۴۳ لینک دمو** · **۱۲ برچسب زبان یا پشته‌ی فنی**
+<!-- /catalog-summary:fa -->
 
-</div>
+برای دیدن نمونه‌های قابل‌مشاهده در مرورگر، «فقط دمودار» را انتخاب کنید. [ماتریس مقایسه](https://abolfazlrwm.github.io/awesome-scripts/compare.html) اندازه و ویژگی‌های پروژه‌ها را کنار هم می‌گذارد و [جست‌وجوی کد](https://abolfazlrwm.github.io/awesome-scripts/search.html) شما را به فایل و خط مربوط می‌برد.
 
-> 📬 **ارتباط و سفارش پروژه:** تلگرام [@Abolfazl_rwm](https://t.me/Abolfazl_rwm)
-
-### 📦 فهرست پروژه‌ها
+### فهرست پروژه‌ها
 
 #### 🤖 ربات‌های تلگرام (149)
 
@@ -655,91 +528,10 @@ Released under the [MIT License](./LICENSE). If this collection saved you time, 
 | [🧮 تمرین‌های C](./desktop/c-practice-projects) | C | دو تمرین کلاسیک C — تشخیص زیررشته با strstr و محاسبات اعداد ۵۰ رقمی |
 | [🔎 NullX](./desktop/nullx-scanner) | Python | ابزار خط‌فرمانی ریکان و شناسایی آسیب‌پذیری NullX v5 — حدود ۷۰ چک تشخیصی، محدود به اسکوپ، محدودیت نرخ، کتابخانه‌ی استاندارد؛ فقط روی اهداف مجاز |
 
-> 🚧 در حال توسعه و افزودن سورس‌های جدید هستم — با **Star** و **Watch** از پروژه‌های تازه باخبر شوید.
+### مشارکت و مجوز
 
-### 🧰 ابزارهای مخزن
+[راهنمای مشارکت](CONTRIBUTING.md) · [راهنمای توسعه](docs/DEVELOPMENT.md) · [گزارش خصوصی مشکل امنیتی](SECURITY.md) · [تاریخچه‌ی تغییرات](CHANGELOG.md)
 
-کاتالوگ به‌صورت ماشینی کنترل می‌شود — جدول‌های README بالا تنها منبع حقیقت هستند و بقیه از روی آن‌ها تولید می‌شوند:
+مجوز اصلی مخزن [MIT](LICENSE) است. هنگام استفاده یا بازنشر، نام **@Abolfazl_rwm** و نویسندگان اصلی را حفظ کنید و شرایط مجوز هر پروژه را نیز بخوانید. مسئولیت رعایت حریم خصوصی و مقررات سرویس‌ها بر عهده‌ی استفاده‌کننده است.
 
-```bash
-# بعد از ویرایش جدول‌های README، داده‌های کاتالوگ را دوباره بساز
-python tools/generate_catalog.py
-
-# حالت CI — اگر README و داده‌های کاتالوگ ناهماهنگ باشند خطا می‌دهد
-python tools/generate_catalog.py --check
-
-# دروازه کیفیت: هر پوشه‌ی پروژه باید README + کد قابل اجرا داشته باشد و
-# هیچ توکن یا کلید مخفی‌ای در هیچ‌جای مخزن نباشد
-python tools/validate_projects.py
-
-# ایندکس جست‌وجوی کد را برای search.html از نو بساز
-python tools/generate_code_index.py
-
-# بازتولید sitemap.xml (ریشه + همه‌ی صفحات پروژه‌ی قابل‌سرو)
-python tools/generate_sitemap.py          # حالت --check در CI از کهنگی جلوگیری می‌کند
-
-# مجموعه‌داده‌ی تاریخچه‌ی ریلیزها را برای stats.html از نو بساز
-python tools/generate_stats_history.py
-```
-
-همه‌ی این گیت‌ها به‌صورت خودکار روی هر پش و PR با ورک‌فلو **Validate** اجرا می‌شوند و تگ‌های نسخه (`v*`) با ورک‌فلو **Release** به [ریلیز گیت‌هاب](https://github.com/Abolfazlrwm/awesome-scripts/releases) با یادداشت، فایل ZIP و چک‌سام SHA256 تبدیل می‌شوند.
-
-### 🧪 تست
-
-خود pipeline هم پوشش تست دارد — یک suite با pytest، آفلاین و deterministic (واحدهای پارسر، سازگاری README ↔ کاتالوگ ↔ فایل‌سیستم، قوانین بهداشت سکرت و مولد sitemap):
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest tools/tests -q
-```
-
-راهنمای معماری و توسعه‌ی روزمره در [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) و [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md) است.
-
-### 🗺 نقشه راه
-
-جهت‌گیری، نه قول — هر مورد آماده شد به‌صورت یک ریلیز MINOR منتشر می‌شود:
-
-- **دسته‌های منتخب جدید** — سورس‌های تازه بررسی، پاک‌سازی (سکرت → placeholder)، مستندسازی و به‌صورت دسته‌ی نسخه‌دار منتشر می‌شوند؛ ابزارهای اسپم/آزاری عمداً رد می‌شوند
-- **دروازه‌ی کیفیت قوی‌تر** — pipeline ولیدیشن (کیفیت README، بهداشت سکرت، تازگی کاتالوگ/sitemap، چک لینک‌ها) مدام بزرگ‌تر می‌شود؛ هر چک جدید با تست در `tools/tests/` می‌آید
-- **قابلیت‌های عمیق‌تر سایت** — فیلتر و مقایسه‌ی غنی‌تر در گالری زنده، همه با داده‌ی کاتالوگ تولیدشده
-- **پوشش دموی زنده** — هر ابزار وب دموی کاری GitHub Pages دارد؛ بات‌ها به‌جای دمو راهنمای نصب کپی‌وشده می‌گیرند (به توکن واقعی نیاز دارند که هرگز کامیت نمی‌شود)
-
-### 🚀 شروع سریع
-
-1. پوشه‌ی پروژه‌ی مورد نظرت رو باز کن
-2. فایل `README.md` همون پوشه رو بخون — راهنمای نصب گام‌به‌گام همون‌جاست
-3. مقادیر لازم (توکن ربات، آیدی ادمین و ...) رو طبق راهنما وارد کن و اجرا کن
-
-### ⚙️ پیش‌نیازهای عمومی
-
-- برای پروژه‌های Python: نسخه‌ی 3.8 به بالا
-- برای دریافت توکن ربات: [@BotFather](https://t.me/BotFather)
-- برای دریافت آیدی عددی: [@userinfobot](https://t.me/userinfobot)
-
-### 🤝 مشارکت
-
-می‌خوای یک پروژه‌ی جدید اضافه کنی یا باگی رو فیکس کنی؟ راهنمای کامل مشارکت رو در [CONTRIBUTING.md](./CONTRIBUTING.md) بخون. برای گزارش باگ یا پیشنهاد پروژه‌ی جدید هم می‌تونی از بخش [Issues](https://github.com/Abolfazlrwm/awesome-scripts/issues/new/choose) استفاده کنی.
-
-### ⚠️ سلب مسئولیت
-
-این سورس‌ها صرفاً برای توسعه‌ی شخصی و استفاده‌ی آزمایشی منتشر شده‌اند. مسئولیت استفاده از هر ربات (رعایت قوانین تلگرام، حریم خصوصی کاربران و قوانین محلی) بر عهده‌ی استفاده‌کننده است.
-
-### 📄 لایسنس
-
-> **سیاست استفاده:** استفاده، ویرایش و بازنشر هر سورس از این مخزن فقط با ذکر منبع مجاز است — اعتبار `@Abolfazl_rwm` را حذف نکنید.
-
-همه‌ی سورس‌ها تحت لایسنس [MIT](./LICENSE) منتشر شده‌اند. اگر این مجموعه برات مفید بود، یک ⭐ برای پروژه خیلی انرژی‌بخش است 🙌
-
----
-
-## ⭐ Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=Abolfazlrwm/awesome-scripts&type=Date)](https://star-history.com/#Abolfazlrwm/awesome-scripts&Date)
-
----
-
-<div align="center">
-
-Maintained by [@Abolfazl_rwm](https://t.me/Abolfazl_rwm) · نگهداری و توسعه توسط [@Abolfazl_rwm](https://t.me/Abolfazl_rwm) برای جامعه‌ی توسعه‌دهندگان تلگرام و مردم ایران 🇮🇷
-
-</div>
+نگهدارنده: [@Abolfazl_rwm](https://t.me/Abolfazl_rwm)

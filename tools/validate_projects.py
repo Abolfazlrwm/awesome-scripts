@@ -355,7 +355,7 @@ def check_readme_consistency(readme: str, catalog: dict) -> tuple[list[str], int
     projects = catalog.get("projects", [])
     n_projects = len(projects)
 
-    m = re.search(r"\*\*(\d+) complete, ready-to-run projects", readme)
+    m = re.search(r"\*\*(\d+) catalog projects", readme)
     if not m:
         problems.append("README headline count not found")
     elif int(m.group(1)) != n_projects:
@@ -365,7 +365,7 @@ def check_readme_consistency(readme: str, catalog: dict) -> tuple[list[str], int
     if rows != 2 * n_projects:  # EN + FA tables
         problems.append(f"README table rows = {rows}, expected {2 * n_projects} (EN + FA)")
 
-    m = re.search(r"spans \*\*(\d+) languages\*\*", readme)
+    m = re.search(r"\*\*(\d+) language/stack labels\*\*", readme)
     n_langs = len({p.get("language") for p in projects})
     if not m:
         problems.append("README language count sentence not found")
