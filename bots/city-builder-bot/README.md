@@ -27,7 +27,7 @@ A deep **city-building strategy game** for Telegram — one big Python file on S
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/city-builder-bot
+cd bots/city-builder-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # BOT_TOKEN و OWNER_ID را پر کن

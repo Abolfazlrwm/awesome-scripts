@@ -28,7 +28,7 @@ A **Pyrogram-based account manager** — sign in with your phone number and cont
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/pyrogram-selfbot-manager
+cd bots/pyrogram-selfbot-manager
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # API_ID / API_HASH / BOT_TOKEN را پر کن

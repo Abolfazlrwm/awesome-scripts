@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/image-compressor-web
+cd web/image-compressor-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

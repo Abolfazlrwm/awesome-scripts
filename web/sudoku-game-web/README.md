@@ -28,7 +28,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/sudoku-game-web
+cd web/sudoku-game-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

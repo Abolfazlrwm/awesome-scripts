@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/text-diff-web
+cd web/text-diff-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

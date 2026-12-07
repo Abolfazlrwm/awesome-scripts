@@ -23,7 +23,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/ascii-art-generator-web
+cd web/ascii-art-generator-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

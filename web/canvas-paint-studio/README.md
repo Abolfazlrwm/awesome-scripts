@@ -25,7 +25,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/canvas-paint-studio
+cd web/canvas-paint-studio
 python3 -m http.server 8080   # or just open index.html
 ```
 

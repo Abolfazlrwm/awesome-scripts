@@ -20,7 +20,7 @@
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/dupe-file-finder
+cd desktop/dupe-file-finder
 python dupe_finder.py <dir>                      # preview
 python dupe_finder.py ~/Photos --ext jpg --depth 5 --csv report.csv
 python dupe_finder.py ~/Photos --apply           # actually delete extras

@@ -31,7 +31,7 @@ winners fairly. Admin panel, participant tracking and SQLite storage — one cle
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/winland-giveaway-bot
+cd bots/winland-giveaway-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```

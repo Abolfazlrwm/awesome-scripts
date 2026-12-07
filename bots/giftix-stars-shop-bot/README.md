@@ -26,7 +26,7 @@ A **digital-goods storefront** for Telegram — sell Telegram Stars, Premium sub
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/giftix-stars-shop-bot
+cd bots/giftix-stars-shop-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 export BOT_TOKEN="123:ABC..."   # یا در .env

@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/json-formatter-web
+cd web/json-formatter-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

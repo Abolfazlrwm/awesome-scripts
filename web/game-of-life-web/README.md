@@ -23,7 +23,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/game-of-life-web
+cd web/game-of-life-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

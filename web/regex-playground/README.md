@@ -25,7 +25,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/regex-playground
+cd web/regex-playground
 python3 -m http.server 8080   # or just open index.html
 ```
 

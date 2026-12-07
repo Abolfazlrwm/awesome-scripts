@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/unit-converter-web
+cd web/unit-converter-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

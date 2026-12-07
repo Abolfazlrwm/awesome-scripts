@@ -24,7 +24,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/pixel-art-studio
+cd web/pixel-art-studio
 python3 -m http.server 8080   # or just open index.html
 ```
 

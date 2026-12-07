@@ -24,7 +24,7 @@ A zero-dependency **single-file portfolio** for backend / bot developers — her
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/backend-dev-portfolio
+cd web/backend-dev-portfolio
 python3 -m http.server 8080    # پیش‌نمایش محلی
 # انتشار: فقط پوشه را روی هر هاست استاتیک بگذارید
 ```

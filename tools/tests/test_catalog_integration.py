@@ -98,3 +98,11 @@ def test_generator_is_deterministic_on_committed_data(catalog):
     committed = dict(catalog)
     committed.pop("generated_at", None)
     assert fresh == committed
+
+
+def test_setup_commands_do_not_point_to_the_retired_src_layout(catalog):
+    for project in catalog["projects"]:
+        guide = REPO_ROOT / project["path"] / "README.md"
+        body = guide.read_text(encoding="utf-8-sig")
+        former = re.escape(project["slug"])
+        assert not re.search(rf"^\s*cd\s+(?:\./)?src/{former}(?:\s|$)", body, re.M), guide

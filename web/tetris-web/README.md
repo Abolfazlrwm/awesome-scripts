@@ -25,7 +25,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/tetris-web
+cd web/tetris-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

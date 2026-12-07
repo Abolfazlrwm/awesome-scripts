@@ -21,7 +21,7 @@
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/bulk-renamer-cli
+cd desktop/bulk-renamer-cli
 python bulk_renamer.py <dir> --help          # all options
 # preview first (no changes):
 python bulk_renamer.py ./photos --ext jpg --template "trip_{n:03}"

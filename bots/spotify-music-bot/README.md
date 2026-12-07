@@ -31,7 +31,7 @@ it back with inline download buttons.
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/spotify-music-bot
+cd bots/spotify-music-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt      # نیاز به ffmpeg هم دارد (روی PATH)
 ```

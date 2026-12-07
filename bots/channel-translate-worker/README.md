@@ -25,7 +25,7 @@ A **Cloudflare Worker** that adds live translate buttons to any channel post —
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/channel-translate-worker
+cd bots/channel-translate-worker
 npm i -g wrangler
 wrangler kv namespace create YARAAV_DB   # آیدی KV را در wrangler.toml بگذار
 # TELEGRAM_TOKEN را ست کن:

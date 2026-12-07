@@ -24,7 +24,7 @@ A single-page Persian web app for **identifying annoying callers**: type any Ira
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/caller-lookup-app
+cd web/caller-lookup-app
 python server.py            # http://localhost:443 (پورت را در فایل عوض کنید)
 # یا هر استاتیک‌سرور دیگری:
 python3 -m http.server 8080

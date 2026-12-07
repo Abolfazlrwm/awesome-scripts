@@ -26,7 +26,7 @@ you keep re-typing — and lets you re-copy, pin or clean it with one click.
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/clipboard-history-manager
+cd desktop/clipboard-history-manager
 python3 -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python clipboard_manager.py

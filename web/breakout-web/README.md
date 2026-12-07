@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/breakout-web
+cd web/breakout-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

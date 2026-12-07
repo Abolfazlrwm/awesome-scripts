@@ -34,7 +34,7 @@ in **Cloudflare D1** (SQLite at the edge). No other service, no external storage
 ## 🚀 Deploy — راه‌اندازی
 
 ```bash
-cd src/todo-miniapp-worker
+cd bots/todo-miniapp-worker
 npm install -g wrangler
 wrangler login
 

@@ -24,7 +24,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/synthwave-keys
+cd web/synthwave-keys
 python3 -m http.server 8080   # or just open index.html
 ```
 

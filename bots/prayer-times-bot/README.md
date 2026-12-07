@@ -20,7 +20,7 @@
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/prayer-times-bot
+cd bots/prayer-times-bot
 pip install -r requirements.txt
 # set your token inside bot.py  →  BOT_TOKEN = ""
 python bot.py
