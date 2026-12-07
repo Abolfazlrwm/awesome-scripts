@@ -391,6 +391,7 @@
     <div class="header-stats" id="headerStats"></div>
     <div class="header-actions">
       <button class="icon-btn" id="rndBtn" type="button" title="Open a random project · پروژه‌ی تصادفی">🎲</button>
+      <a class="icon-btn" href="web/table-desk-inspector/" id="deskLink" title="Table Desk: local CSV workspace">▦ Table Desk</a>
       <a class="icon-btn" href="compare.html" id="cmpLink" title="Project Matrix">⚖️ <span data-i18n="cmp">Compare</span></a>
       <a class="icon-btn" href="search.html" id="codeSearchLink" title="Search inside the code">🔍 <span data-i18n="csearch">Code</span></a>
       <a class="icon-btn" href="stats.html" id="statsLink" title="Stats & growth">📊 <span data-i18n="cstats">Stats</span></a>
@@ -594,6 +595,8 @@ window.AS_UTIL = (function () {
     searchEl.placeholder = t("searchPlaceholder");
     $("luckyBtn").textContent = fa ? "🎲 پروژه‌ی شانسی" : "🎲 Random project";
     $("ghLink").textContent = fa ? "⭐ گیت‌هاب" : "⭐ GitHub";
+    $("deskLink").textContent = fa ? "▦ میز داده" : "▦ Table Desk";
+    $("deskLink").href = "web/table-desk-inspector/" + (fa ? "?lang=fa" : "");
     $("cmpLink").innerHTML = fa ? "⚖️ مقایسه" : "⚖️ Compare";
     $("codeSearchLink").innerHTML = fa ? "🔍 کد" : "🔍 Code";
     $("statsLink").innerHTML = fa ? "📊 آمار" : "📊 Stats";

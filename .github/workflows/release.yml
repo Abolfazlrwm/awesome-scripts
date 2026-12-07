@@ -37,7 +37,7 @@ jobs:
 
       - name: Build release notes
         run: |
-          PREV_TAG=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          PREV_TAG=$(git describe --tags --match 'v[0-9]*' --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
           RANGE="${PREV_TAG:+${PREV_TAG}..}${GITHUB_REF_NAME}"
           {
             echo "## 📦 What's in this release"
@@ -55,7 +55,7 @@ jobs:
 
       - name: Pack source archive
         run: |
-          zip -qr "awesome-scripts-${GITHUB_REF_NAME}.zip" bots web desktop README.md LICENSE
+          zip -qr "awesome-scripts-${GITHUB_REF_NAME}.zip" bots web desktop products/table-desk README.md LICENSE
           cp "awesome-scripts-${GITHUB_REF_NAME}.zip" awesome-scripts.zip
           sha256sum awesome-scripts-*.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt

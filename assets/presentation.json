@@ -1,29 +1,29 @@
 {
   "inventory": {
-    "total": 208,
+    "total": 211,
     "bots": 149,
-    "web": 51,
-    "desktop": 8,
-    "demos": 43,
+    "web": 53,
+    "desktop": 9,
+    "demos": 45,
     "stacks": 12
   },
   "inputs": {
-    "catalog": "75caac446453cf8cc2427a057dd10986e06c9383dea1a746af454bc2b567304c",
+    "catalog": "02bff5bdb752b9705e2c2fdc3b5ab8701acef63b44815446f59ba88a04084c91",
     "comparison": "44050e9e4c296aa9d8a88db4567eb625ef7215e9da8ea996a3a85096d174b6a7",
-    "index.html": "70c5ff359265c64c5ed17e117ca42c388767538b75ccd6a70bea581819b28b0d",
+    "index.html": "06d11ae7bff43ce626097dd8c5dcb7f862da67cabee9c629f227c82881f5a806",
     "compare.html": "bbd1f2882755f861e0340689da877ef1b38e416759cc2a233a08494fd30733c7",
-    "assets/banner.svg": "8b36d4b98fa53261a6b083214baa30c05f23827cb03e3be5a9ab47e99d781583",
-    "assets/og-banner.svg": "d8817d7e55eb4c22f7968a8ed3d0790587f0fee5dd9beacb6047ef73d458a1f1",
+    "assets/banner.svg": "08a46a9aa106aab2824f5b81605f6af28a2458a40d867ce913a7f56f4156be7a",
+    "assets/og-banner.svg": "929ff93f234eaa91f7fa1e6a1d493b1341662f05c03fcd89a68b0f728a9750ee",
     "tools/render_presentation.py": "36a327212355f7b4d71572cbb7c5c1097c8ea60da909543b0875e9ae5e4c736d",
     "web/fractal-explorer/docs/preview.png": "200279a0579f63170a74fa72587b0fbbaf5109ea383e259199c3b692d08bc837",
     "web/2048-web/docs/preview.png": "c59dc23a413da276137c04e6b27be6f6afeb583f9731bdabb9a28a1cd6c62568",
     "web/pixel-art-studio/docs/preview.png": "2d795ee8ff6085c33b90d816aa8d062eab97756afe446058131891b0cc189ecc"
   },
   "images": {
-    "banner.png": "b5eb84638bb6d488819fc648393d3deeb910fe14e50e111456da23867215987b",
-    "og-banner.png": "35f8d016d7073f615f3a6ccc1376ea6029f30e5547bf48654e43b1b91b85db2c",
+    "banner.png": "254bc769223b58baa72fc80f72942afa48a22d7723690536f605d0daccae2667",
+    "og-banner.png": "c12b1177321e4ad6783b2b2ada94a67129b625de0b8ffdce54e0c4613e0a110d",
     "gallery.png": "35566e9f9861fe578f75bcd7cf906fd70a0a61c2548063e08669e03c37028fc2",
-    "site-preview.png": "f4fb0d1881c66e6aa91aac2f889008c987618e2470ca63309c0e89aef23d476d",
-    "site-demo.gif": "3503ec3c8131fb2e94c7d7692ae2e1efc307f87c4013d5501dc9678876075536"
+    "site-preview.png": "e08acdd95477bdddc0ead8304b19892a44ccef4e27c5d5ad7dc304d556479729",
+    "site-demo.gif": "ea45a97b6db50e394dc501273537b205917a172454c2c35016d801a3be50f4a4"
   }
 }

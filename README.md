@@ -9,11 +9,17 @@
 A bilingual collection of Telegram bots, web tools and desktop utilities. Each directory is an independent project: start with its README for dependencies, permissions and setup. The [verification register](docs/PROJECT-AUDIT-2026-12-07.md) distinguishes runtime tests from static checks.
 
 <!-- catalog-summary:en -->
-**208 catalog projects** · 149 Telegram bots · 51 web tools · 8 desktop utilities<br>
-**43 demo links** · **12 language/stack labels**
+**211 catalog projects** · 149 Telegram bots · 53 web tools · 9 desktop utilities<br>
+**45 demo links** · **12 language/stack labels**
 <!-- /catalog-summary:en -->
 
 [![Validate](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml) [![Lint](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml)
+
+## Featured product: Table Desk
+
+Check an inventory export for gaps and duplicates, then compare it with yesterday's snapshot by SKU. Start with the built-in example; no sign-in or upload. The two browser tools and Node CLI share one reporting engine and ship together as a small offline bundle.
+
+**[Try the inspector](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/)** · **[Compare two tables](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/)** · [Product guide](products/table-desk/README.md) · [Download Table Desk](https://github.com/Abolfazlrwm/awesome-scripts/releases/tag/table-desk-v1.0.0)
 
 ## Find a project
 
@@ -203,10 +209,12 @@ Open <http://127.0.0.1:8000/>. Bots and server-side tools have different require
 | [numberland-checker](./bots/numberland-checker) | Python | NumberLand.ir account checker — proxy support, rate-limit recovery, live captures (by professorzal, archived as-is) |
 | [faoxima-panel-bot](./bots/faoxima-panel-bot) | PHP | Mirza-refactored VPN shop bot — Marzban/x-ui/Hiddify/IBSng/WGDashboard panels, web admin, sub links, composer vendor |
 
-### 🌐 Web tools — 51
+### 🌐 Web tools — 53
 
 | Project | Lang | What it does | Live demo |
 | --- | --- | --- | --- |
+| [table-desk-inspector](./web/table-desk-inspector) | HTML/CSS/JS | Table Desk CSV Inspector — local blank, duplicate-row and column profiles with JSON export | [demo](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/) |
+| [table-desk-compare](./web/table-desk-compare) | HTML/CSS/JS | Table Desk Compare — keyed CSV snapshot changes with field-level detail, no upload | [demo](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/) |
 | [wheel-of-actions](./web/wheel-of-actions) | HTML/CSS/JS | Spin-the-wheel task prioritizer | [demo](https://abolfazlrwm.github.io/awesome-scripts/web/wheel-of-actions/) |
 | [twitter-media-api](./web/twitter-media-api) | PHP | Tweet URL → media JSON — guest-token auth, GraphQL TweetDetail, all photo/video variants |
 | [ai-chat-webapp-php](./web/ai-chat-webapp-php) | PHP | Single-file OpenRouter chat web app — conversation history, Markdown, light/dark theme, RTL UI |
@@ -260,10 +268,11 @@ Open <http://127.0.0.1:8000/>. Bots and server-side tools have different require
 | [shomal-vip-landing](./web/shomal-vip-landing) | HTML/CSS/JS | Persian VPN-config shop landing — plans & pricing, discounts, support section, single-file RTL | [demo](https://abolfazlrwm.github.io/awesome-scripts/web/shomal-vip-landing/) |
 | [persian-gpt-ui](./web/persian-gpt-ui) | HTML/CSS/JS | Persian ChatGPT-style chat UI — bring-your-own OpenAI-compatible key, conversation history, Markdown, RTL | [demo](https://abolfazlrwm.github.io/awesome-scripts/web/persian-gpt-ui/) |
 
-### 🖥 Desktop tools — 8
+### 🖥 Desktop tools — 9
 
 | Project | Lang | What it does |
 | --- | --- | --- |
+| [table-desk-cli](./desktop/table-desk-cli) | Node.js | Table Desk CLI — offline CSV quality and comparison reports with automation exit codes |
 | [downloads-organizer](./desktop/downloads-organizer) | PowerShell | Auto-sort Downloads by file type — with reports and full logging |
 | [pyautogui-automation-demo](./desktop/pyautogui-automation-demo) | Python | Desktop automation CLI — auto-typing, screenshots, clicks (PyAutoGUI) |
 | [system-monitor-gui](./desktop/system-monitor-gui) | Python | Live CPU/RAM/disk monitor with a PyQt6 GUI |
@@ -295,11 +304,15 @@ The repository uses the [MIT license](LICENSE). Retain attribution to **@Abolfaz
 هر پوشه یک پروژه‌ی مستقل است. برای انتخاب پروژه، گالری را بر اساس دسته یا زبان فیلتر کنید؛ برای اجرا، راهنمای همان پوشه را بخوانید. وجود یک پروژه در فهرست به معنی تست کامل آن در محیط عملیاتی نیست؛ [گزارش بررسی هر پروژه](docs/PROJECT-AUDIT-2026-12-07.md) در دسترس است.
 
 <!-- catalog-summary:fa -->
-**۲۰۸ پروژه** · ۱۴۹ ربات تلگرام · ۵۱ ابزار وب · ۸ ابزار دسکتاپ<br>
-**۴۳ لینک دمو** · **۱۲ برچسب زبان یا پشته‌ی فنی**
+**۲۱۱ پروژه** · ۱۴۹ ربات تلگرام · ۵۳ ابزار وب · ۹ ابزار دسکتاپ<br>
+**۴۵ لینک دمو** · **۱۲ برچسب زبان یا پشته‌ی فنی**
 <!-- /catalog-summary:fa -->
 
 برای دیدن نمونه‌های قابل‌مشاهده در مرورگر، «فقط دمودار» را انتخاب کنید. [ماتریس مقایسه](https://abolfazlrwm.github.io/awesome-scripts/compare.html) اندازه و ویژگی‌های پروژه‌ها را کنار هم می‌گذارد و [جست‌وجوی کد](https://abolfazlrwm.github.io/awesome-scripts/search.html) شما را به فایل و خط مربوط می‌برد.
+
+### محصول منتخب: میز داده
+
+[بازرس CSV](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/?lang=fa) و [مقایسه‌گر جدول](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/?lang=fa) را با مثال موجودی کالا امتحان کنید. همین گزارش‌ها با خط فرمان هم تولید می‌شوند. [راهنما و نسخه‌ی مستقل](products/table-desk/README.md) برای استفاده‌ی آفلاین در دسترس است.
 
 ### فهرست پروژه‌ها
 
@@ -458,10 +471,12 @@ The repository uses the [MIT license](LICENSE). Retain attribution to **@Abolfaz
 | [☎️ چکر نامبرلند](./bots/numberland-checker) | Python | چکر اکانت NumberLand.ir — پشتیبانی پروکسی، ریکاوری rate-limit و کپچر زنده (اثر professorzal) |
 | [🛰 فاکسیما](./bots/faoxima-panel-bot) | PHP | ریفکتور ربات میرزا — فروشگاه VPN چندپنلی (Marzban/x-ui/Hiddify/IBSng/WGDashboard)، پنل وب و لینک اشتراک |
 
-#### 🌐 ابزارهای وب (51)
+#### 🌐 ابزارهای وب (53)
 
 | پروژه | زبان | توضیح کوتاه |
 | --- | --- | --- |
+| [بازرس CSV میز داده](./web/table-desk-inspector) · [دمو زنده](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/) | HTML/CSS/JS | گزارش محلی خانه‌های خالی، ردیف‌های تکراری و مقادیر یکتا با خروجی JSON |
+| [مقایسه‌گر میز داده](./web/table-desk-compare) · [دمو زنده](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/) | HTML/CSS/JS | مقایسه‌ی دو جدول براساس شناسه و نمایش تغییرات هر فیلد، بدون آپلود |
 | [🎡 Wheel of Actions](./web/wheel-of-actions) · [دمو زنده](https://abolfazlrwm.github.io/awesome-scripts/web/wheel-of-actions/) | HTML/CSS/JS | ابزار وب برای اولویت‌بندی و چرخوندن تسک‌های روزانه |
 | [🐦 API مدیا توییتر](./web/twitter-media-api) | PHP | لینک توییت → JSON مدیا — guest-token، GraphQL و همه‌ی نسخه‌های عکس/ویدیو |
 | [💬 چت هوش مصنوعی وب](./web/ai-chat-webapp-php) | PHP | چت‌اپ تک‌فایلی با OpenRouter — تاریخچه گفتگوها، Markdown، تم روشن/تیره و رابط فارسی |
@@ -515,10 +530,11 @@ The repository uses the [MIT license](LICENSE). Retain attribution to **@Abolfaz
 | [🛍 شمال وی‌آی‌پی](./web/shomal-vip-landing) | HTML/CSS/JS | لندینگ فروش کانفیگ و اشتراک وی‌پی‌ان — پلن‌ها و قیمت، تخفیف، بخش پشتیبانی؛ تک‌فایل و RTL |
 | [💬 جی‌پی‌تی فارسی](./web/persian-gpt-ui) | HTML/CSS/JS | رابط چت فارسی به سبک ChatGPT — کلید API سازگار با OpenAI خودتان، تاریخچه‌ی گفتگو، Markdown، RTL |
 
-#### 🖥 ابزارهای دسکتاپ (8)
+#### 🖥 ابزارهای دسکتاپ (9)
 
 | پروژه | زبان | توضیح کوتاه |
 | --- | --- | --- |
+| [خط فرمان میز داده](./desktop/table-desk-cli) | Node.js | بررسی و مقایسه‌ی محلی CSV با گزارش JSON و کد خروج مناسب برای خودکارسازی |
 | [🗂 مرتب‌کننده پوشه Downloads](./desktop/downloads-organizer) | PowerShell | دسته‌بندی خودکار فایل‌های Downloads بر اساس نوع، با گزارش و لاگ کامل |
 | [🖱 ابزار اتوماسیون دسکتاپ](./desktop/pyautogui-automation-demo) | Python | تایپ خودکار، اسکرین‌شات و کلیک با PyAutoGUI از طریق آرگومان‌های خط‌فرمان |
 | [🖥 مانیتور سیستم](./desktop/system-monitor-gui) | Python | نمایش زنده مصرف CPU/RAM/Disk و اطلاعات سیستم با رابط گرافیکی PyQt6 |
