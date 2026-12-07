@@ -78,7 +78,7 @@ def test_filesystem_and_tables_are_in_sync(catalog):
 def test_readme_headline_and_table_rows_match_catalog(catalog):
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     n = len(catalog["projects"])
-    m = re.search(r"\*\*(\d+) complete, ready-to-run projects", readme)
+    m = re.search(r"\*\*(\d+) catalog projects", readme)
     assert m and int(m.group(1)) == n, "README headline count drifted from catalog"
     rows = len(re.findall(r"^\| \[", readme, re.M))
     assert rows == 2 * n, "README tables must carry EN + FA rows for every project"
@@ -106,3 +106,30 @@ def test_setup_commands_do_not_point_to_the_retired_src_layout(catalog):
         body = guide.read_text(encoding="utf-8-sig")
         former = re.escape(project["slug"])
         assert not re.search(rf"^\s*cd\s+(?:\./)?src/{former}(?:\s|$)", body, re.M), guide
+
+
+def test_presentation_inventory_and_bilingual_labels():
+    presentation = load_tool("generate_presentation")
+    sample = [
+        {"category": "web-tool", "language": "HTML/CSS/JS", "demo": "https://example.org/"},
+        {"category": "web-tool", "language": "HTML/CSS/JS", "demo": None},
+        {"category": "telegram-bot", "language": "Python", "demo": None},
+    ]
+    counts = presentation.inventory(sample)
+    assert counts == dict(total=3, bots=1, web=2, desktop=0, demos=1, stacks=2)
+    assert "۳ پروژه" in presentation.summary(counts, "fa")
+    assert "2 language/stack labels" in presentation.summary(counts, "en")
+
+
+def test_presentation_refresh_preserves_maintained_content():
+    presentation = load_tool("generate_presentation")
+    markers = "keep me\n<!-- catalog-summary:en -->\nold\n<!-- /catalog-summary:en -->\n"
+    markers += "<!-- catalog-summary:fa -->\nold\n<!-- /catalog-summary:fa -->\nkeep me too"
+    fresh = presentation.refresh_readme(markers, presentation.inventory([]))
+    assert "old" not in fresh and fresh.startswith("keep me\n") and fresh.endswith("keep me too")
+    with pytest.raises(ValueError, match="marker pair"):
+        presentation.refresh_readme(markers.replace("<!-- /catalog-summary:fa -->", ""), presentation.inventory([]))
+
+
+def test_published_presentation_matches_catalog():
+    load_tool("generate_presentation").main(["--check"])

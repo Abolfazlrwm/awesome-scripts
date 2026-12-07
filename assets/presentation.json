@@ -1,0 +1,29 @@
+{
+  "inventory": {
+    "total": 208,
+    "bots": 149,
+    "web": 51,
+    "desktop": 8,
+    "demos": 43,
+    "stacks": 12
+  },
+  "inputs": {
+    "catalog": "75caac446453cf8cc2427a057dd10986e06c9383dea1a746af454bc2b567304c",
+    "comparison": "44050e9e4c296aa9d8a88db4567eb625ef7215e9da8ea996a3a85096d174b6a7",
+    "index.html": "70c5ff359265c64c5ed17e117ca42c388767538b75ccd6a70bea581819b28b0d",
+    "compare.html": "bbd1f2882755f861e0340689da877ef1b38e416759cc2a233a08494fd30733c7",
+    "assets/banner.svg": "8b36d4b98fa53261a6b083214baa30c05f23827cb03e3be5a9ab47e99d781583",
+    "assets/og-banner.svg": "d8817d7e55eb4c22f7968a8ed3d0790587f0fee5dd9beacb6047ef73d458a1f1",
+    "tools/render_presentation.py": "36a327212355f7b4d71572cbb7c5c1097c8ea60da909543b0875e9ae5e4c736d",
+    "web/fractal-explorer/docs/preview.png": "200279a0579f63170a74fa72587b0fbbaf5109ea383e259199c3b692d08bc837",
+    "web/2048-web/docs/preview.png": "c59dc23a413da276137c04e6b27be6f6afeb583f9731bdabb9a28a1cd6c62568",
+    "web/pixel-art-studio/docs/preview.png": "2d795ee8ff6085c33b90d816aa8d062eab97756afe446058131891b0cc189ecc"
+  },
+  "images": {
+    "banner.png": "b5eb84638bb6d488819fc648393d3deeb910fe14e50e111456da23867215987b",
+    "og-banner.png": "35f8d016d7073f615f3a6ccc1376ea6029f30e5547bf48654e43b1b91b85db2c",
+    "gallery.png": "35566e9f9861fe578f75bcd7cf906fd70a0a61c2548063e08669e03c37028fc2",
+    "site-preview.png": "f4fb0d1881c66e6aa91aac2f889008c987618e2470ca63309c0e89aef23d476d",
+    "site-demo.gif": "3503ec3c8131fb2e94c7d7692ae2e1efc307f87c4013d5501dc9678876075536"
+  }
+}

@@ -29,6 +29,9 @@ jobs:
       - name: Check catalog data is up to date
         run: python tools/generate_catalog.py --check
 
+      - name: Verify bilingual README metrics and rendered gallery artwork
+        run: python tools/generate_presentation.py --check
+
       - name: Check sitemap is up to date
         run: python tools/generate_sitemap.py --check
 

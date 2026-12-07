@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Rebuild the bilingual repository introduction, gallery preview, cover artwork and walkthrough from the catalog. Guard presentation counts and raster provenance in CI; refresh the release chart, count C sources and use distinct calendar months for commit activity.
 - Repair setup paths in 59 project guides. Extend CI beyond syntax lint with offline bot suites, a real spreadsheet round trip, compiled C exercises, and additional language builds.
 - Stop duplicate-file deletion on stale comparisons and refuse report/undo collisions. Keep admin exports outside the web root and preserve the first record, nulls and text identifiers.
 - Fix code search on empty queries and language switches; correct source links and isolate the gallery's offline cache. Clean up PHP 8.5 compile warnings and make the optional image renderer return a useful unavailable status.

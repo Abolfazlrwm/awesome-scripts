@@ -49,9 +49,25 @@ python -m pytest tools/tests -q
 | README project tables | `generate_catalog.py` (+ `generate_sitemap.py` if `index.html` pages changed) |
 | Any project file | `generate_stats.py` **and** `generate_code_index.py` (both are CI-gated) |
 | New release tag | `generate_stats_history.py` |
-| Banner design | `scripts/banner_svg.py` (renders `assets/banner.svg` + PNGs) |
+| Catalog, gallery layout or featured previews | `generate_presentation.py` then `render_presentation.py` (see below) |
 
 CI runs `--check` modes for the catalog, sitemap, stats and code index — regenerate **before** you commit, or the Validate job will fail. All four generators are deterministic: the same files produce the same bytes on Windows and Linux (text is measured with LF line endings, gzip headers carry no timestamp).
+
+### README and gallery artwork
+
+The English and Persian category tables are the catalog source; do not hand-edit summary blocks or cover images. The presentation generator counts **projects**, **catalog language/stack labels** and **entries with a demo URL** (not a claim of endpoint availability). Run from the repository root after regenerating the catalog:
+
+```bash
+python tools/generate_presentation.py
+# In an isolated authoring environment, once:
+python -m pip install playwright pillow
+python -m playwright install chromium
+# Rebuild the banner PNGs, featured-project strip, screenshot and walkthrough:
+python tools/render_presentation.py
+python tools/generate_presentation.py --check
+```
+
+Alternatively use `--channel msedge` with an installed Edge browser. Rendering serves only allowlisted checkout files in a fresh browser context; it does not start a bot or fetch demos. The normal CI check needs only Python's standard library. It compares the README and SVGs with the catalog, and compares the raster assets and their inputs with the receipt under `assets/`. A new render can differ by platform or fonts without requiring identical browser installations in CI.
 
 ## Release checklist (maintainer)
 

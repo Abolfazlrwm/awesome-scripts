@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Awesome Scripts — 208 ready-to-run bots &amp; tools</title>
-<meta name="description" content="Interactive catalog of 208 ready-to-run Telegram bots, web tools and desktop utilities — live code search, project matrix, offline PWA. EN / فارسی.">
+<title>Awesome Scripts — Bilingual project catalog</title>
+<meta name="description" content="Interactive catalog of independent Telegram bots, web tools and desktop utilities — live code search, project matrix, offline PWA. EN / فارسی.">
 <link rel="canonical" href="https://abolfazlrwm.github.io/awesome-scripts/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awesome Scripts">
-<meta property="og:title" content="Awesome Scripts — 208 ready-to-run bots & tools">
-<meta property="og:description" content="208 production-ready Telegram bots, web tools and desktop utilities — live code search, project matrix and an offline-first PWA. EN / فارسی, dark mode, live search.">
+<meta property="og:title" content="Awesome Scripts — Bilingual project catalog">
+<meta property="og:description" content="Browse independent Telegram bots, web tools and desktop utilities — live code search, project matrix and an offline-first PWA. EN / فارسی, dark mode, live search.">
 <meta property="og:url" content="https://abolfazlrwm.github.io/awesome-scripts/">
 <meta property="og:image" content="https://abolfazlrwm.github.io/awesome-scripts/assets/og-banner.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,8 +18,8 @@
 <meta name="theme-color" content="#0a0a16">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="twitter:image" content="https://abolfazlrwm.github.io/awesome-scripts/assets/og-banner.png">
-<meta name="twitter:title" content="Awesome Scripts — 208 ready-to-run bots & tools">
-<meta name="twitter:description" content="208 production-ready Telegram bots, web tools and desktop utilities — live code search, project matrix and an offline-first PWA.">
+<meta name="twitter:title" content="Awesome Scripts — Bilingual project catalog">
+<meta name="twitter:description" content="Browse independent Telegram bots, web tools and desktop utilities — live code search, project matrix and an offline-first PWA.">
 <!-- Telegram: @Abolfazl_rwm -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,7 +363,7 @@
   .modal-cover.live iframe { width:100%; height:100%; border:0; background:#fff; }
   .embed-btn { position:absolute; top:10px; inset-inline-end:10px; z-index:5;
                background:rgba(10,10,22,.85); border:1px solid var(--border2); color:var(--text);
-               border-radius:999px; padding:6px 14px; font:600 12px var(--font-fa); cursor:pointer;
+               border-radius:999px; padding:6px 14px; font:600 12px/1.45 var(--font-fa, Arial, sans-serif); cursor:pointer;
                backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:.15s; }
   .embed-btn:hover { border-color:var(--a1); transform:translateY(-1px); }
 
@@ -404,10 +404,9 @@
 </header>
 
 <section class="hero">
-  <h1 id="heroTitle">208 ready-to-run projects. One repository.</h1>
+  <h1 id="heroTitle">Explore the project catalog.</h1>
   <p class="sub" id="heroSub">
-    Complete Telegram bots, web tools and desktop utilities — every folder is a full app with a
-    step-by-step README. Search it, filter it, ship it.
+    Find a Telegram bot, web tool or desktop utility. Filter by language, explore a demo, then open the project guide.
   </p>
   <div class="badges" id="heroBadges"></div>
 </section>
@@ -416,7 +415,7 @@
   <div class="search-wrap">
     <span class="magnifier">🔎</span>
     <input id="search" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Search 208 projects — name, feature or language…" aria-label="Search projects">
+           placeholder="Search the catalog — name, feature or language…" aria-label="Search projects">
     <span class="kbd-hint">/</span>
   </div>
   <div class="chips" id="catChips" role="tablist" aria-label="Filter by category"></div>
@@ -499,8 +498,8 @@ window.AS_UTIL = (function () {
 
   var T = {
     en: {
-      heroTitle: data.count + " ready-to-run projects. One repository.",
-      heroSub: "Complete Telegram bots, web tools and desktop utilities — every folder is a full app with a step-by-step README. Search it, filter it, ship it.",
+      heroTitle: data.count + " projects. One repository.",
+      heroSub: "Find a Telegram bot, web tool or desktop utility. Filter by language, explore a demo, then open the project guide.",
       searchPlaceholder: "Search " + data.count + " projects — name, feature or language…",
       all: "All", allCount: "All " + data.count,
       showing: "Showing {x} of {y} projects",
@@ -513,8 +512,8 @@ window.AS_UTIL = (function () {
       projects: "projects", languages: "languages"
     },
     fa: {
-      heroTitle: data.count + " پروژه‌ی آماده‌ی اجرا، در یک مخزن.",
-      heroSub: "ربات‌های تلگرام، ابزارهای وب و برنامه‌های دسکتاپ — هر پوشه یک اپلیکیشن کامل با README گام‌به‌گام است. جستجو کن، فیلتر کن، استفاده کن.",
+      heroTitle: data.count + " پروژه، در یک مخزن.",
+      heroSub: "ربات، ابزار وب یا برنامه‌ی دسکتاپ مورد نظرت را پیدا کن؛ بر اساس زبان فیلتر کن و دمو یا راهنمای همان پروژه را باز کن.",
       searchPlaceholder: "جستجو در " + data.count + " پروژه — نام، قابلیت یا زبان…",
       all: "همه", allCount: "همه (" + data.count + ")",
       showing: "نمایش {x} از {y} پروژه",
@@ -593,6 +592,7 @@ window.AS_UTIL = (function () {
     $("heroTitle").textContent = t("heroTitle");
     $("heroSub").textContent = t("heroSub");
     searchEl.placeholder = t("searchPlaceholder");
+    $("luckyBtn").textContent = fa ? "🎲 پروژه‌ی شانسی" : "🎲 Random project";
     $("ghLink").textContent = fa ? "⭐ گیت‌هاب" : "⭐ GitHub";
     $("cmpLink").innerHTML = fa ? "⚖️ مقایسه" : "⚖️ Compare";
     $("codeSearchLink").innerHTML = fa ? "🔍 کد" : "🔍 Code";
@@ -600,8 +600,8 @@ window.AS_UTIL = (function () {
     $("demoFilterBtn").textContent = fa ? "▶ فقط دمودار" : "▶ Live demo only";
     $("favFilterBtn").textContent = fa ? "⭐ علاقه‌مندی‌ها" : "⭐ Favorites";
     document.title = fa
-      ? data.count + " پروژه‌ی آماده‌ی اجرا — Awesome Scripts"
-      : data.count + " ready-to-run projects — Awesome Scripts";
+      ? data.count + " پروژه — Awesome Scripts"
+      : data.count + " projects — Awesome Scripts";
     store.set("as_lang", state.lang);
     buildChips();
     buildLangSelect();

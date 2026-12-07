@@ -18,6 +18,8 @@ import json
 import re
 import subprocess
 import tarfile
+
+from repo_files import repo_files
 from collections import Counter
 from pathlib import Path
 
@@ -26,12 +28,12 @@ PROJECT_DIRS = ("bots", "web", "desktop")
 # older releases kept every project under src/ — include it so the whole
 # history is measurable with one rule
 HISTORY_ROOTS = ("bots", "web", "desktop", "src")
-CODE_EXTS = {".py", ".js", ".php", ".java", ".cs", ".cpp", ".cc", ".h", ".ps1", ".lua",
+CODE_EXTS = {".py", ".js", ".php", ".java", ".cs", ".cpp", ".cc", ".c", ".h", ".ps1", ".lua",
              ".html", ".css", ".sql"}
 SKIP_DIRS = {"__pycache__", "node_modules", ".git"}
 LANG_OF = {".py": "Python", ".js": "JavaScript", ".html": "HTML", ".css": "CSS",
            ".php": "PHP", ".cs": "C#", ".cpp": "C/C++", ".cc": "C/C++",
-           ".h": "C/C++", ".ps1": "PowerShell", ".java": "Java", ".sql": "SQL"}
+           ".c": "C/C++", ".lua": "Lua", ".h": "C/C++", ".ps1": "PowerShell", ".java": "Java", ".sql": "SQL"}
 MONTHS_BACK = 18
 
 
@@ -89,7 +91,14 @@ def measure_archive(tag: str) -> dict:
         fh = tf.extractfile(member)
         if fh:
             loc += fh.read().decode("utf-8", "replace").count("\n") + 1
-    proc.wait()
+    # A Git tar archive has block padding after the final member. Drain it so
+    # the writer cannot block at exit when streaming large tags on Windows.
+    tf.close()
+    while proc.stdout.read(65536):
+        pass
+    proc.stdout.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"git archive failed for {tag}")
     return {"tag": tag,
             "projects": catalog_projects(tag) or len(readme_slugs),
             "files": files, "loc": loc}
@@ -99,7 +108,7 @@ def measure_worktree() -> dict:
     files = loc = 0
     slugs = set()
     for base in HISTORY_ROOTS:
-        for path in (REPO_ROOT / base).rglob("*"):
+        for path in repo_files(REPO_ROOT, under=base):
             if not path.is_file():
                 continue
             rel = path.relative_to(REPO_ROOT).parts
@@ -123,7 +132,7 @@ def measure_worktree() -> dict:
 def language_distribution() -> dict[str, int]:
     langs: Counter[str] = Counter()
     for base in PROJECT_DIRS:
-        for path in (REPO_ROOT / base).rglob("*"):
+        for path in repo_files(REPO_ROOT, under=base):
             if not path.is_file():
                 continue
             if any(p in SKIP_DIRS for p in path.relative_to(REPO_ROOT).parts):
@@ -141,9 +150,9 @@ def commit_activity() -> list[dict]:
     counts = Counter(dates)
     now = dt.date.today().replace(day=1)
     months = []
-    for i in range(MONTHS_BACK - 1, -1, -1):
-        m = now - dt.timedelta(days=30 * i + now.day - 1)
-        ym = m.strftime("%Y-%m")
+    for months_ago in range(MONTHS_BACK - 1, -1, -1):
+        year, month = divmod(now.year * 12 + now.month - 1 - months_ago, 12)
+        ym = f"{year:04d}-{month + 1:02d}"
         months.append({"ym": ym, "count": counts.get(ym, 0)})
     return months
 

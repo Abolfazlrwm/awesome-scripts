@@ -120,3 +120,31 @@ def test_stats_check_ignores_timestamp_but_catches_drift(tmp_path, monkeypatch):
     rf.clear_cache()
     with pytest.raises(SystemExit):
         gst.main(["--check"])
+
+
+def test_c_sources_contribute_to_stats_and_code_search(tmp_path):
+    project = tmp_path / "desktop" / "math"
+    project.mkdir(parents=True)
+    (project / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    assert gst.collect(project, tmp_path)["loc"] == 1
+    assert [name for _, name, _ in gci.collect_files(tmp_path)] == ["desktop/math/main.c"]
+
+
+def test_commit_activity_uses_calendar_months(monkeypatch):
+    import datetime
+    from types import SimpleNamespace
+
+    history = load_tool("generate_stats_history")
+
+    class FixedDate(datetime.date):
+        @classmethod
+        def today(cls):
+            return cls(2024, 3, 1)
+
+    monkeypatch.setattr(history, "dt", SimpleNamespace(date=FixedDate))
+    monkeypatch.setattr(history, "MONTHS_BACK", 4)
+    monkeypatch.setattr(history, "run", lambda *args: b"2024-02\n2024-02\n2024-03\n")
+    assert history.commit_activity() == [
+        {"ym": "2023-12", "count": 0}, {"ym": "2024-01", "count": 0},
+        {"ym": "2024-02", "count": 2}, {"ym": "2024-03", "count": 1},
+    ]
