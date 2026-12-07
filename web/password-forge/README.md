@@ -25,7 +25,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/password-forge
+cd web/password-forge
 python3 -m http.server 8080   # or just open index.html
 ```
 

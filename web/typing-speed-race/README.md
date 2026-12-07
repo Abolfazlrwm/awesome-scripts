@@ -25,7 +25,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/typing-speed-race
+cd web/typing-speed-race
 python3 -m http.server 8080   # or just open index.html
 ```
 

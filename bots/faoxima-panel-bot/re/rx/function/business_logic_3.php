@@ -55,21 +55,21 @@ function nmStockDeliveryKeyboard($content, $invoiceId = '', $subLink = '')
     return json_encode(['inline_keyboard' => $buttons], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 
-function nmPanelBool(array $panel = null, $field = 'national_net_status', $onValue = 'on_national_net')
+function nmPanelBool(?array $panel = null, $field = 'national_net_status', $onValue = 'on_national_net')
 {
     if (!$panel) return false;
     return (($panel[$field] ?? '') === $onValue || ($panel[$field] ?? '') === 'on' || ($panel[$field] ?? '') === 'active');
 }
-function nmPanelNationalEnabled(array $panel = null) { return nmPanelBool($panel, 'national_net_status', 'on_national_net'); }
-function nmPanelEmergencyEnabled(array $panel = null) { return nmPanelBool($panel, 'emergency_panel_status', 'on_emergency_panel'); }
-function nmPanelResolveStockCode(array $panel = null)
+function nmPanelNationalEnabled(?array $panel = null) { return nmPanelBool($panel, 'national_net_status', 'on_national_net'); }
+function nmPanelEmergencyEnabled(?array $panel = null) { return nmPanelBool($panel, 'emergency_panel_status', 'on_emergency_panel'); }
+function nmPanelResolveStockCode(?array $panel = null)
 {
     if (!$panel) return 'auto';
     $code = trim((string)($panel['stock_source_panel'] ?? ''));
     if ($code !== '') return $code;
     return trim((string)($panel['code_panel'] ?? '')) !== '' ? $panel['code_panel'] : 'auto';
 }
-function nmPanelEmergencyPanel(array $panel = null)
+function nmPanelEmergencyPanel(?array $panel = null)
 {
     if (!$panel || !nmPanelEmergencyEnabled($panel)) return false;
     $code = trim((string)($panel['emergency_source_panel'] ?? ''));

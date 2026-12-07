@@ -21,7 +21,7 @@
 ## 🚀 Setup — اجرا
 
 ```bash
-cd src/color-palette-studio
+cd web/color-palette-studio
 # open index.html in any browser, or serve it:
 python3 -m http.server 8080   # → http://localhost:8080
 ```

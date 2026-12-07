@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/noise-art-web
+cd web/noise-art-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

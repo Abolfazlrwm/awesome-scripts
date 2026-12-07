@@ -3,6 +3,17 @@
 * 📬 Telegram: @Abolfazl_rwm — ⚠️ استفاده، ویرایش و بازنشر فقط با ذکر منبع مجاز است؛ حذف این اعتبار اجازه نمی‌شود
 * Use, edit and redistribute only with attribution to @Abolfazl_rwm.
 * ============================== */
+// A clean source checkout does not include the optional rendering resources.
+// Never send input values, filesystem paths or partial image data in an error.
+header('Cache-Control: no-store');
+$font = ($_GET['x'] ?? '') == '4' ? 'Font/Far_Bank.ttf' : 'Font/Yekan.TTF';
+if (!function_exists('imagettftext') || !is_readable(__DIR__ . '/Font/FarsiGD.php')
+    || !is_readable(__DIR__ . '/jdf.php') || !is_readable(__DIR__ . '/' . $font)) {
+    http_response_code(503);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'image_renderer_unavailable']);
+    return;
+}
 function Sstr($card){
 $zx = str_split("$card");
 return "$zx[0]$zx[1]$zx[2]$zx[3]$zx[4]$zx[5]$zx[6]$zx[7]$zx[8]$zx[9]$zx[10]$zx[11]$zx[12]$zx[13]$zx[14]$zx[15]";

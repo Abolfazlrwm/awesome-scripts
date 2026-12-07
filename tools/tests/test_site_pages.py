@@ -124,3 +124,81 @@ def test_pages_do_not_touch_localstorage_unguarded():
         raw = re.findall(r"localStorage\.(?:get|set)Item", html)
         guarded = re.findall(r"try \{ return window\.localStorage\.getItem|try \{ window\.localStorage\.setItem", html)
         assert len(raw) == len(guarded), f"{page}: localStorage used outside the guarded store"
+
+
+@needs_node
+def test_worker_only_manages_this_gallery_scope():
+    worker = (REPO_ROOT / "sw.js").read_text(encoding="utf-8")
+    harness = r"""
+const assert = require('node:assert/strict');
+const handlers = {}, deleted = [];
+const installedScope = 'https://example.test/gallery/';
+const self = {registration: {scope: installedScope}, clients: {claim: async () => {}},
+  addEventListener: (name, handler) => { handlers[name] = handler; }};
+const caches = {
+  keys: async () => ['other-app', 'awesome-scripts:https://example.test/other/:shell-1',
+                     'awesome-scripts:' + installedScope + ':shell-1', VERSION],
+  delete: async key => { deleted.push(key); },
+  open: async key => { assert.equal(key, VERSION); return {match: url => ({url})}; }
+};
+const fetch = async () => { throw Error('offline'); };
+"""
+    checks = r"""
+(async () => {
+  let done;
+  handlers.activate({waitUntil(p) { done = p; }});
+  await done;
+  assert.deepEqual(deleted, ['awesome-scripts:' + self.registration.scope + ':shell-1']);
+  function request(url, mode) {
+    let reply;
+    handlers.fetch({request: {method:'GET', headers:new Headers(), url, mode},
+                    respondWith(p) { reply = p; }});
+    return reply;
+  }
+  assert.equal(request('https://example.test/other/private', 'navigate'), undefined);
+  assert.equal(request(self.registration.scope + 'web/demo/private.json', 'cors'), undefined);
+  const result = await request(self.registration.scope + 'search.html?q=term', 'navigate');
+  assert.equal(result.url, self.registration.scope + 'search.html');
+})().catch(e => { console.error(e); process.exitCode = 1; });
+"""
+    # The harness provides the worker's browser globals. No actual caches or network.
+    _node(harness + worker + checks)
+
+
+@needs_node
+def test_search_boot_and_language_toggle_use_index_paths_once():
+    script = next(s for s in _inline_scripts("search.html") if "function doSearch" in s)
+    harness = r"""
+const assert = require('node:assert/strict');
+const {gzipSync} = require('node:zlib');
+const els = {};
+function element() { return {children:[], innerHTML:'', handlers:{}, dataset:{},
+  classList:{add(){}, toggle(){}}, focus(){}, appendChild(e){ this.children.push(e); },
+  addEventListener(event, fn){ this.handlers[event] = fn; }}; }
+const document = {documentElement:{}, body:element(), createElement:element,
+  getElementById(id) { return els[id] || (els[id] = element()); }};
+const location = {search:'', pathname:'/gallery/search.html'};
+let url = '';
+const history = {replaceState(_a, _b, path) { url = path; }};
+const window = {AWESOME_CATALOG:{projects:[{slug:'demo', path:'web/demo', category:'web-tool', name_en:'Demo', name_fa:'دمو'}]}};
+const idx = {projects:['demo'], files:[[0,'demo/test #1.js']], tokens:{alpha:[0,1], beta:[0,1]},
+             meta:{files:1,lines:1,tokens:2}};
+const fetch = async path => new Response(gzipSync(JSON.stringify(path.includes('code-index') ? idx : ['alpha beta'])));
+"""
+    checks = r"""
+(async () => {
+  for (let i=0; i<100 && !els.results.innerHTML.includes('💡'); i++) {
+    await new Promise(r => setTimeout(r,10));
+  }
+  assert.match(els.results.innerHTML, /💡/);
+  els.q.value='alpha beta';
+  els.q.handlers.keydown.call(els.q,{key:'Enter'});
+  assert.match(els.results.innerHTML, /blob\/main\/web\/demo\/test%20%231\.js#L1/);
+  assert.match(els.meta.innerHTML, /<b>1<\/b>.*<b>1<\/b>/);
+  assert.ok(url.includes('q=alpha+beta'));
+  els.langBtn.handlers.click();
+  assert.equal(document.documentElement.lang, 'fa');
+  assert.match(els.results.innerHTML, /#L1/);
+})().catch(e => { console.error(e); process.exitCode=1; });
+"""
+    _node(harness + script + checks)

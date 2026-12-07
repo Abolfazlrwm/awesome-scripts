@@ -1476,8 +1476,15 @@ class TestV5InPlace(unittest.TestCase):
         import tempfile, shutil, os
         tmp = tempfile.mkdtemp()
         try:
-            shutil.copy("data/projects/forge-v6-test/final/forge-v5-test_016_forge-20261028-155740-3f1382_016_AgADhB0.tgs",
-                        os.path.join(tmp, "forge-v6-test_016_x.tgs"))
+            from pathlib import Path
+            original = Path("data/projects/forge-v6-test/final/forge-v5-test_016_forge-20261028-155740-3f1382_016_AgADhB0.tgs")
+            target = Path(tmp, "forge-v6-test_016_x.tgs")
+            # Exercise the historical fixture when available. A clean checkout
+            # still exercises the real validator on an actual compressed TGS.
+            if original.is_file():
+                shutil.copyfile(original, target)
+            else:
+                target.write_bytes(dump_tgs(make_tgs()))
             blocked = validate_before_upload(["forge-v6-test_016_x.tgs"], tmp)
             self.assertEqual(blocked, [])
         finally:
@@ -2082,10 +2089,14 @@ class TestPipelineV8Mode(unittest.TestCase):
 
     def test_raster_font_styles_load(self):
         from emoji_forge.image_engine import load_font
-        for style, needle in (("bold_sans", "Sans"), ("serif", "Serif"),
-                              ("mono", "Mono")):
+        families = {"bold_sans": ("Sans", "Arial", "Poppins"),
+                    "serif": ("Serif", "Times New Roman"),
+                    "mono": ("Mono", "Consolas", "Courier New")}
+        for style, allowed in families.items():
             font = load_font(style, 24)
-            self.assertIn(needle, font.getname()[0])
+            self.assertEqual(font.size, 24)
+            self.assertTrue(any(family in font.getname()[0] for family in allowed),
+                            (style, font.getname()))
 
 
 class TestRobustnessV9(unittest.TestCase):

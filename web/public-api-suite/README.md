@@ -25,9 +25,9 @@
 | `Font/FarsiGD.php` | کلاس `FarsiGD` برای چسباندن/راست‌چین کردن حروف فارسی در GD | پوشه‌ی `Font/` کنار `photo.php` |
 | `jdf.php` | کتابخانه‌ی تاریخ شمسی jdf (تابع `jdate`) — همان فایلی که در `bots/kaj-anonymous-bot/lib/jdf.php` آمده | کنار `photo.php` |
 
-بدون این دو فایل، `photo.php` با خطای «include failed» متوقف می‌شود.
+رندر همچنین به افزونه‌ی GD با FreeType و قلمِ قالب نیاز دارد؛ قلم‌ها در مخزن نیستند. در یک نصب تمیز این endpoint به‌جای خطای PHP، وضعیت HTTP 503 با کد `image_renderer_unavailable` برمی‌گرداند و اطلاعات ورودی را بازتاب نمی‌دهد. خروجی تصویری سند پرداخت نیست؛ وضعیت پرداخت را فقط از درگاه معتبر تأیید کنید.
 
-**EN:** `photo.php` needs two libraries that are *not* shipped here: the `FarsiGD` Persian text-shaping class at `Font/FarsiGD.php`, and the `jdf` Jalali-date library (`jdate()`) at `jdf.php` (the same file ships in `bots/kaj-anonymous-bot/lib/jdf.php`). The other endpoints do not need them.
+**EN:** `photo.php` needs two libraries that are *not* shipped here: the `FarsiGD` Persian text-shaping class at `Font/FarsiGD.php`, and the `jdf` Jalali-date library (`jdate()`) at `jdf.php` (the same file ships in `bots/kaj-anonymous-bot/lib/jdf.php`). GD with FreeType and the template fonts are also not bundled. In a clean checkout this endpoint returns HTTP 503 with `image_renderer_unavailable`; it does not prove a payment. The other endpoints do not require these rendering resources.
 
 ## ⚙️ نصب و راه‌اندازی
 

@@ -25,7 +25,7 @@ A dual-implementation **URL shortener bot** — the same product in PHP and Pyth
 
 **PHP:**
 ```bash
-cd src/url-shortener-php-bot
+cd bots/url-shortener-php-bot
 export BOT_TOKEN="123:ABC..."
 curl "https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://<host>/bot.php"
 ```

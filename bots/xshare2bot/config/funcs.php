@@ -6,7 +6,7 @@
 
 use Illuminate\Support\Arr;
 
-function config(string $key = null): mixed {
+function config(?string $key = null): mixed {
     static $config;
     if (!$config) {
         $config = require(__DIR__.'/config.php');

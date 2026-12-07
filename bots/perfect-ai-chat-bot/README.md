@@ -26,7 +26,7 @@ A structured PHP bot that turns your channel into a **live chat room**: members 
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/perfect-ai-chat-bot
+cd bots/perfect-ai-chat-bot
 # توکن و ادمین‌ها را ست کن (متغیر محیطی یا مستقیم در config.php):
 export BOT_TOKEN="123:ABC..."
 export ADMIN_IDS="111111111,222222222"

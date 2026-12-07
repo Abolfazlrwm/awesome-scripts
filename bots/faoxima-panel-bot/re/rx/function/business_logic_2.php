@@ -209,7 +209,7 @@ function nmStockForInvoice(array $invoice){
     return false;
 }}
 if (!function_exists('nmStockSubLinkForInvoice')) {
-function nmStockSubLinkForInvoice(array $invoice,array $stock=null){
+function nmStockSubLinkForInvoice(array $invoice,?array $stock=null){
     $stock=$stock?:nmStockForInvoice($invoice);
     $content=is_array($stock)?trim((string)($stock['content']??'')):trim((string)($invoice['user_info']??''));
     $sub=is_array($stock)?trim((string)($stock['sub_link']??'')):'';
@@ -217,7 +217,7 @@ function nmStockSubLinkForInvoice(array $invoice,array $stock=null){
     return preg_match('/^https?:\/\//i',$content)?$content:'';
 }}
 if (!function_exists('nmStockInvoiceText')) {
-function nmStockInvoiceText(array $invoice,array $stock=null){
+function nmStockInvoiceText(array $invoice,?array $stock=null){
     $stock=$stock?:nmStockForInvoice($invoice);
     $content=is_array($stock)?trim((string)($stock['content']??'')):trim((string)($invoice['user_info']??''));
     $sub=nmStockSubLinkForInvoice($invoice,is_array($stock)?$stock:null);
@@ -456,7 +456,7 @@ function nmStockDeliverConfig(array $stock, array $invoice, $captionPrefix = 'âœ
     }
 }
 
-function nmStockFallbackForInvoice(array $invoice, array $product = null, $mode = 'panel_fallback')
+function nmStockFallbackForInvoice(array $invoice, ?array $product = null, $mode = 'panel_fallback')
 {
     $panel = select('marzban_panel', '*', 'name_panel', $invoice['Service_location'] ?? '', 'select');
     if (!$product) $product = nmStockProductForInvoice($invoice);

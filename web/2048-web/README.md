@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/2048-web
+cd web/2048-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

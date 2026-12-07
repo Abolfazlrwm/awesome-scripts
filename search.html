@@ -221,7 +221,7 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function num(n) { return (n || 0).toLocaleString("en-US"); }
   function tokenize(s) {
-    var out = [], seen = {};
+    var out = [], seen = Object.create(null);
     (String(s || "").match(TOKEN_RE) || []).forEach(function (w) {
       w = w.toLowerCase();
       if (!seen[w]) { seen[w] = 1; out.push(w); }
@@ -263,8 +263,11 @@
     $("fMade").innerHTML = t("made") + ' <a href="https://t.me/Abolfazl_rwm" target="_blank" rel="noopener">Abolfazl — @Abolfazl_rwm</a>';
     $("statsLink").innerHTML = t("statsLbl");
     store.set("cs_lang", state.lang);
-    if (IDX) renderStats();
-    renderResults();
+    if (IDX) {
+      renderStats();
+      buildProjSelect();
+      doSearch();
+    }
   }
 
   function renderStats() {
@@ -310,8 +313,7 @@
     renderStats();
     buildProjSelect();
     $("q").focus();
-    if (state.q) doSearch();
-    else renderResults();
+    doSearch();
   }
 
   function doSearch() {
@@ -322,7 +324,7 @@
     for (var i = 0; i < qt.length; i++) {
       var flats = [];
       if (state.exact) {
-        if (IDX.tokens[qt[i]]) flats.push(IDX.tokens[qt[i]]);
+        if (Object.hasOwn(IDX.tokens, qt[i])) flats.push(IDX.tokens[qt[i]]);
       } else {
         Object.keys(IDX.tokens).forEach(function (k) {
           if (k.indexOf(qt[i]) === 0) flats.push(IDX.tokens[k]);
@@ -351,7 +353,10 @@
           if (!match) continue;
           var flat = IDX.tokens[k];
           for (var j = 0; j < flat.length; j += 2) {
-            if (files[flat[j]]) { files[flat[j]][flat[j + 1]] = 1; totalLines++; }
+            if (files[flat[j]] && !files[flat[j]][flat[j + 1]]) {
+              files[flat[j]][flat[j + 1]] = 1;
+              totalLines++;
+            }
           }
         }
       });
@@ -390,13 +395,15 @@
       var lines = Object.keys(res.files[fi]).map(Number).sort(function (a, b) { return a - b; });
       var meta = IDX.files[fi], slug = IDX.projects[meta[0]], rel = meta[1];
       var p = bySlug[slug];
-      var gh = esc(REPO_RAW + (p ? p.path : slug) + "/" + rel + "#L" + lines[0]);
+      // rel already begins with the project slug; prepend only the category directory.
+      var link = p ? REPO_RAW + (p.path.split("/")[0] + "/" + rel).split("/").map(encodeURIComponent).join("/") + "#L" + lines[0] : null;
       var head = '<div class="file-head"><span class="proj">' + (p ? (CAT_ICON[p.category] || "") + " " + esc(nameOf(p)) : esc(slug)) +
-        '</span><span class="path">' + esc(rel) + '</span><a href="' + gh + '" target="_blank" rel="noopener">#</a>' +
+        '</span><span class="path">' + esc(rel) + '</span>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">#</a>' : '') +
         '<span class="hits">' + lines.length + " " + t("hits") + "</span></div>";
       var max = state.expanded[fi] ? lines.length : Math.min(8, lines.length);
+      var sourceLines = TEXTS[fi].split("\n");
       var body = lines.slice(0, max).map(function (ln) {
-        var line = (TEXTS[fi].split("\n")[ln - 1] || "");
+        var line = sourceLines[ln - 1] || "";
         return "<code><span class=\"ln\">" + ln + "</span>" + fmt(line.length > 300 ? line.slice(0, 300) + "…" : line) + "</code>";
       }).join("");
       var more = lines.length > max
@@ -417,12 +424,12 @@
     }, 250);
   });
   $("q").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { clearTimeout(debounceT); state.q = this.value; doSearch(); }
+    if (e.key === "Enter") { clearTimeout(debounceT); state.q = this.value; syncUrl(); doSearch(); }
   });
   $("exact").addEventListener("change", function () {
-    state.exact = this.checked; $("chkExact").classList.toggle("on", this.checked); doSearch();
+    state.exact = this.checked; $("chkExact").classList.toggle("on", this.checked); syncUrl(); doSearch();
   });
-  $("fProj").addEventListener("change", function () { state.proj = this.value; doSearch(); });
+  $("fProj").addEventListener("change", function () { state.proj = this.value; syncUrl(); doSearch(); });
   $("resetBtn").addEventListener("click", function () {
     state.q = ""; state.expanded = {}; $("q").value = "";
     syncUrl(); doSearch();

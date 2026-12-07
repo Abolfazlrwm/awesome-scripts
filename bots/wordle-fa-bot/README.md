@@ -20,7 +20,7 @@
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/wordle-fa-bot
+cd bots/wordle-fa-bot
 pip install -r requirements.txt
 # set your token inside bot.py  →  BOT_TOKEN = ""
 python bot.py

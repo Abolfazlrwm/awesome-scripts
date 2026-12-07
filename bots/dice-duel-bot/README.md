@@ -20,7 +20,7 @@
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/dice-duel-bot
+cd bots/dice-duel-bot
 pip install -r requirements.txt
 # set your token inside bot.py  →  BOT_TOKEN = ""
 python bot.py

@@ -20,7 +20,7 @@
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/expense-splitter-bot
+cd bots/expense-splitter-bot
 pip install -r requirements.txt
 # set your token inside bot.py  →  BOT_TOKEN = ""
 python bot.py

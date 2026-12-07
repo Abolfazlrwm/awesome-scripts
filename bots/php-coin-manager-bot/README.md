@@ -24,7 +24,7 @@ A classic Persian **coin-economy bot** in pure PHP: users earn/spend coins, orde
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/php-coin-manager-bot
+cd bots/php-coin-manager-bot
 # توکن‌ها را ست کن:
 export BOT_TOKEN="123:ABC..."
 export ADMIN_ID="123456789"

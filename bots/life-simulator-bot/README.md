@@ -34,7 +34,7 @@ and a full admin panel. Everything runs on one SQLite file.
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/life-simulator-bot
+cd bots/life-simulator-bot
 python3 -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```

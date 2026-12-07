@@ -10,6 +10,14 @@ from conftest import load_tool
 val = load_tool("validate_projects")
 
 
+@pytest.fixture(autouse=True)
+def isolated_validation_root(tmp_path, monkeypatch):
+    # Synthetic files are a standalone collection, even if pytest's basetemp
+    # lives under the real repository's ignored build/cache directory.
+    monkeypatch.setattr(val, "REPO_ROOT", tmp_path.resolve())
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+
+
 # --- hygiene rules: real-shaped secrets must trip, placeholders must not ---
 
 # NOTE: samples are concatenated so the FILE TEXT never contains a full
@@ -282,3 +290,22 @@ def test_readme_consistency_flags_a_wrong_category_heading():
     # Regression: per-category numbers were computed but never compared.
     problems, _, _ = val.check_readme_consistency(_readme(bots_declared=5), _catalog())
     assert any("declares 5 'telegram-bot'" in p for p in problems)
+
+
+def test_optional_image_endpoint_fails_closed_without_assets(tmp_path):
+    import json
+    import shutil
+    import subprocess
+    from conftest import REPO_ROOT
+
+    php = shutil.which("php")
+    if php is None:
+        pytest.skip("PHP CLI not installed")
+    shutil.copyfile(REPO_ROOT / "web/public-api-suite/photo.php", tmp_path / "photo.php")
+    proc = subprocess.run(
+        [php, "-d", "display_errors=1", "-r",
+         "include 'photo.php'; exit(http_response_code() === 503 ? 0 : 1);"],
+        cwd=tmp_path, check=True, capture_output=True, text=True,
+    )
+    assert json.loads(proc.stdout) == {"error": "image_renderer_unavailable"}
+    assert not proc.stderr

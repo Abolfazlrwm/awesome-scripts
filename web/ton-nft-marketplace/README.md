@@ -24,7 +24,7 @@ A **TON-connect NFT marketplace UI** in one HTML file — connect a TON wallet (
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/ton-nft-marketplace
+cd web/ton-nft-marketplace
 python3 -m http.server 8080
 # باز کنید: http://localhost:8080
 ```

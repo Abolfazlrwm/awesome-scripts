@@ -29,7 +29,7 @@ function bot($method,$datas=[]){
     }
 }
 //------------------------------------------------------------------------------
-function CreateZip($files = array(),$destination) {
+function CreateZip($files,$destination) {
     if(file_exists($destination)){
 		return false;
 	}

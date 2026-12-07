@@ -13,23 +13,7 @@ from .brand import hex_to_rgb, shape_persian_text
 from .cleaning import is_skin_like
 
 
-# Raster text fonts (v9): user-selectable via BrandProfile.font_style.
-# Each style lists candidate files in preference order; the first one
-# that exists wins, else PIL's bitmap default is used (as before).
-FONT_STYLES = {
-    "bold_sans": [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    ],
-    "serif": [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
-    ],
-    "mono": [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
-    ],
-}
+from .font_paths import SYSTEM_FONTS as FONT_STYLES
 
 
 def load_font(font_style: str | None, size: int):

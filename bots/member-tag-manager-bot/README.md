@@ -27,7 +27,7 @@ A Telethon + Bot-API hybrid that gives your group **real member tags** (Telegram
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/member-tag-manager-bot
+cd bots/member-tag-manager-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # API_ID, API_HASH, BOT_TOKEN, ADMIN_ID, TARGET_GROUP_ID

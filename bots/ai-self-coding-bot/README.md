@@ -24,7 +24,7 @@ A wild experiment: a PHP Telegram bot that **writes its own code**. Message the 
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/ai-self-coding-bot
+cd bots/ai-self-coding-bot
 export BOT_TOKEN="123:ABC..."       # توکن ربات
 export OWNER_ID="123456789"         # فقط مالک می‌تواند برنامه‌نویسی کند
 export OPENROUTER_KEY="sk-or-..."   # در abolfazl.php یا متغیر محیطی

@@ -28,7 +28,7 @@ easy to extend, works in groups and private chats.
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/poll-vote-bot
+cd bots/poll-vote-bot
 python3 -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env       # put your @BotFather token in BOT_TOKEN

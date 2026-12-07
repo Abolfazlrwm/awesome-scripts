@@ -23,7 +23,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/cron-explainer-web
+cd web/cron-explainer-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

@@ -25,7 +25,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/fractal-explorer
+cd web/fractal-explorer
 python3 -m http.server 8080   # or just open index.html
 ```
 

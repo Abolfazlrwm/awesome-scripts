@@ -27,7 +27,7 @@ updates in place, and all likes are stored in SQLite.
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/channel-likes-bot
+cd bots/channel-likes-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```

@@ -23,7 +23,7 @@ A tiny PHP endpoint that resolves any tweet URL into its **media files** — per
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/twitter-media-api
+cd web/twitter-media-api
 composer install          # guzzlehttp/guzzle
 export X_BEARER_TOKEN="AAAA..."   # توکن عمومی وب یا توکن خودت
 php -S localhost:8080 index.php

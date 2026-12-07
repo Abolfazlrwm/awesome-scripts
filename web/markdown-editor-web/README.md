@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/markdown-editor-web
+cd web/markdown-editor-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

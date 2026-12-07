@@ -25,7 +25,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/pomodoro-focus
+cd web/pomodoro-focus
 python3 -m http.server 8080   # or just open index.html
 ```
 

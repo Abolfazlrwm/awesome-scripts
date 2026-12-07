@@ -4,6 +4,7 @@
  * ============================== */
 
 #include <stdio.h>
+#include <ctype.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -147,6 +148,26 @@ void divideLargeNumbers(char* dividend, char* divisor, char* quotient, char* rem
     strcpy(remainder, tempRemainder);
 }
 
+/* Read one decimal token without truncating it into the next operand. */
+static int read_decimal(char out[MAX_DIGITS + 1]) {
+    size_t used = 0;
+    int ch;
+    do { ch = getchar(); } while (ch != EOF && isspace((unsigned char)ch));
+    while (ch != EOF && !isspace((unsigned char)ch)) {
+        if (ch < '0' || ch > '9' || used == MAX_DIGITS) {
+            return 0;
+        }
+        out[used++] = (char)ch;
+        ch = getchar();
+    }
+    if (!used || ferror(stdin)) return 0;
+    out[used] = '\0';
+    size_t first = 0;
+    while (first + 1 < used && out[first] == '0') ++first;
+    memmove(out, out + first, used - first + 1);
+    return 1;
+}
+
 int main() {
     char num1[MAX_DIGITS + 1], num2[MAX_DIGITS + 1];
     char result[MAX_DIGITS * 2 + 1];
@@ -154,22 +175,30 @@ int main() {
     char remainder[MAX_DIGITS + 1];
 
     printf("Enter first number for multiplication: ");
-    scanf("%s", num1);
+    if (!read_decimal(num1)) goto invalid_number;
     printf("Enter second number for multiplication: ");
-    scanf("%s", num2);
+    if (!read_decimal(num2)) goto invalid_number;
 
     multiplyLargeNumbers(num1, num2, result);
     printf("Multiplication Result: %s\n", result);
 
 
     printf("Enter dividend for division: ");
-    scanf("%s", num1);
+    if (!read_decimal(num1)) goto invalid_number;
     printf("Enter divisor for division: ");
-    scanf("%s", num2);
+    if (!read_decimal(num2)) goto invalid_number;
 
+    if (strcmp(num2, "0") == 0) {
+        fputs("Division by zero is undefined.\n", stderr);
+        return EXIT_FAILURE;
+    }
     divideLargeNumbers(num1, num2, quotient, remainder);
     printf("Quotient: %s\n", quotient);
     printf("Remainder: %s\n", remainder);
 
-    return 0;
+    return EXIT_SUCCESS;
+
+invalid_number:
+    fputs("Expected an unsigned decimal number of 1 to 50 digits.\n", stderr);
+    return EXIT_FAILURE;
 }

@@ -2493,108 +2493,38 @@ n2", $backadmin, 'HTML');
     update("setting", $rx_h_field, (int) $text, null, null);
     step('admin_nav_cron_jobs', $from_id);
     nm_adminInstantReply($from_id, "✅ ساعت اجرا روی <b>" . (int) $text . ":00</b> تنظیم شد.", buildCronJobsKeyboard(), 'HTML');
-} elseif ($text == "خروجی کاربران" && $adminrulecheck['rule'] == "administrator") {
-    $counttable = select("user", "*", null, null, "count");
-    if ($counttable == 0) {
-        nm_adminInstantReply($from_id, "❌ دیتایی برای ارسال خروجی وجود ندارد", null, 'HTML');
-        return;
-    }
-    $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-    $sheet = $spreadsheet->getActiveSheet();
-
-    $sql = "SELECT * FROM user";
-    $result = $connect->query($sql);
-
-    $col = 1;
-    $headers = array_keys($result->fetch_assoc());
-    foreach ($headers as $header) {
-        $sheet->setCellValue([$col, 1], $header);
-        $col++;
-    }
-
-    $row = 2;
-    while ($row_data = $result->fetch_assoc()) {
-        $col = 1;
-        foreach ($row_data as $value) {
-            $sheet->setCellValue([$col, $row], $value);
-            $col++;
+} elseif ($adminrulecheck['rule'] == "administrator"
+    && in_array($text, ["خروجی کاربران", "خروجی سفارشات", "خروجی گرفتن پرداخت ها"], true)) {
+    require_once REFACTORED_LEGACY_ROOT . '/lib/AdminSpreadsheetExport.php';
+    [$sql, $prefix, $caption] = match ($text) {
+        "خروجی کاربران" => ['SELECT * FROM user', 'users', '🪪 خروجی دیتای کاربران'],
+        "خروجی سفارشات" => ['SELECT * FROM invoice', 'invoice', '🪪 خروجی سفارشات کاربران'],
+        "خروجی گرفتن پرداخت ها" => ['SELECT * FROM Payment_report', 'Payment_report', '🪪 خروجی پرداختی های کاربران'],
+    };
+    try {
+        $result = $connect->query($sql);
+        if ($result === false) {
+            throw new RuntimeException('Failed to load export rows.');
         }
-        $row++;
-    }
-    $date = date("Y-m-d");
-    $filename = "users_{$date}.xlsx";
-    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-    $writer->save($filename);
-    sendDocument($from_id, $filename, "🪪 خروجی دیتای کاربران");
-    unlink($filename);
-} elseif ($text == "خروجی سفارشات" && $adminrulecheck['rule'] == "administrator") {
-    $counttable = select("invoice", "*", null, null, "count");
-    if ($counttable == 0) {
-        nm_adminInstantReply($from_id, "❌ دیتایی برای ارسال خروجی وجود ندارد", null, 'HTML');
-        return;
-    }
-    $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-    $sheet = $spreadsheet->getActiveSheet();
-
-    $sql = "SELECT * FROM invoice";
-    $result = $connect->query($sql);
-
-    $col = 1;
-    $headers = array_keys($result->fetch_assoc());
-    foreach ($headers as $header) {
-        $sheet->setCellValue([$col, 1], $header);
-        $col++;
-    }
-
-    $row = 2;
-    while ($row_data = $result->fetch_assoc()) {
-        $col = 1;
-        foreach ($row_data as $value) {
-            $sheet->setCellValue([$col, $row], $value);
-            $col++;
+        try {
+            $sent = nmDeliverSpreadsheet($result, static function ($file) use ($from_id, $prefix, $caption) {
+                $mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+                $upload = new CURLFile($file, $mime, $prefix . '_' . date('Y-m-d') . '.xlsx');
+                $response = sendDocument($from_id, $upload, $caption);
+                if (empty($response['ok'])) {
+                    throw new RuntimeException('Export delivery failed.');
+                }
+            });
+        } finally {
+            $result->free();
         }
-        $row++;
-    }
-    $date = date("Y-m-d");
-    $filename = "invoice_{$date}.xlsx";
-    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-    $writer->save($filename);
-    sendDocument($from_id, $filename, "🪪 خروجی سفارشات کاربران");
-    unlink($filename);
-} elseif ($text == "خروجی گرفتن پرداخت ها" && $adminrulecheck['rule'] == "administrator") {
-    $counttable = select("Payment_report", "*", null, null, "count");
-    if ($counttable == 0) {
-        nm_adminInstantReply($from_id, "❌ دیتایی برای ارسال خروجی وجود ندارد", null, 'HTML');
-        return;
-    }
-    $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-    $sheet = $spreadsheet->getActiveSheet();
-
-    $sql = "SELECT * FROM Payment_report";
-    $result = $connect->query($sql);
-
-    $col = 1;
-    $headers = array_keys($result->fetch_assoc());
-    foreach ($headers as $header) {
-        $sheet->setCellValue([$col, 1], $header);
-        $col++;
-    }
-
-    $row = 2;
-    while ($row_data = $result->fetch_assoc()) {
-        $col = 1;
-        foreach ($row_data as $value) {
-            $sheet->setCellValue([$col, $row], $value);
-            $col++;
+        if (!$sent) {
+            nm_adminInstantReply($from_id, "❌ دیتایی برای ارسال خروجی وجود ندارد", null, 'HTML');
         }
-        $row++;
+    } catch (Throwable $error) {
+        error_log('Admin spreadsheet export failed (' . get_class($error) . ')');
+        nm_adminInstantReply($from_id, "❌ تهیه یا ارسال گزارش ناموفق بود. دوباره تلاش کنید.", null, 'HTML');
     }
-    $date = date("Y-m-d");
-    $filename = "Payment_report_{$date}.xlsx";
-    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-    $writer->save($filename);
-    sendDocument($from_id, $filename, "🪪 خروجی پرداختی های کاربران");
-    unlink($filename);
 } elseif (preg_match('/rejectremoceserviceadmin-(\w+)/', $datain, $dataget)) {
     $id_invoice = $dataget[1];
     $invoice = select("invoice", "*", "id_invoice", $id_invoice, "select");

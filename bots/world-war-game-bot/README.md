@@ -27,7 +27,7 @@ A full **geopolitical war simulator** for Telegram — found a country, build an
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/world-war-game-bot
+cd bots/world-war-game-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # BOT_TOKEN (و اختیاری: ADMIN_IDS, CHANNEL_ID) را پر کن

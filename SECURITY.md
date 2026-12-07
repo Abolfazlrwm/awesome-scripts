@@ -36,13 +36,14 @@ steps to reproduce, and your assessment of the impact.
 ### Secrets
 
 Never hard-code bot tokens, API keys or passwords. The CI pipeline
-(`tools/validate_projects.py`) scans every push and pull request for leaked credentials in
-**every committed text file** (configs such as `wrangler.toml`, systemd units, SQL dumps and
+(`tools/validate_projects.py`) checks pushes to `main` and pull requests targeting it for
+credential-shaped values in eligible text files up to 20 MB (configs such as `wrangler.toml`, systemd units, SQL dumps and
 extensionless scripts included; vendored third-party trees excluded): Telegram bot tokens and
 API hashes, GitHub, AWS, Google, Slack, Stripe-live and OpenAI-style keys, private key blocks and
-hard-coded credential literals. The complete git history was re-scanned with these rules in
-v1.33.0 and is clean. If you find a leaked secret in the history, report it immediately so it
-can be revoked.
+hard-coded credential literals. The v1.33.0 historical scan of selected text blobs with these
+rules found only test fixtures. A pattern scan cannot prove that there are no secrets: it can miss
+unknown formats, binary or archived content, larger files, and values mistaken for placeholders.
+Revoke or rotate suspected exposures independently of a green CI run.
 
 ### Site
 

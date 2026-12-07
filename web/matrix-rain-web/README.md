@@ -22,7 +22,7 @@
 ## 🚀 Demo / اجرا
 
 ```bash
-cd src/matrix-rain-web
+cd web/matrix-rain-web
 python3 -m http.server 8080   # or just open index.html
 ```
 

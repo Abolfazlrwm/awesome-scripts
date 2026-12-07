@@ -29,7 +29,7 @@ preview before publishing. One Python file, `requests` only, no framework.
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/post-manager-bot
+cd bots/post-manager-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 ```

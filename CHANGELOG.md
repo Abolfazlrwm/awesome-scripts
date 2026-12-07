@@ -2,7 +2,12 @@
 
 ## [Unreleased]
 
-_Nothing yet._
+- Repair setup paths in 59 project guides. Extend CI beyond syntax lint with offline bot suites, a real spreadsheet round trip, compiled C exercises, and additional language builds.
+- Stop duplicate-file deletion on stale comparisons and refuse report/undo collisions. Keep admin exports outside the web root and preserve the first record, nulls and text identifiers.
+- Fix code search on empty queries and language switches; correct source links and isolate the gallery's offline cache. Clean up PHP 8.5 compile warnings and make the optional image renderer return a useful unavailable status.
+- Fix cross-platform Emoji Forge font selection and exercise the upload validator from a clean checkout. Reject incomplete decimal input and division by zero in the C exercises.
+
+اصلاح مسیر نصب، محافظت از فایل‌ها هنگام حذف و بازگشت، کامل شدن گزارش‌های اکسل، رفع خطاهای جست‌وجو و کش، و اجرای تست‌های آفلاین پروژه‌ها در CI.
 
 
 All notable releases of this repository. Every entry matches a published [GitHub Release](https://github.com/Abolfazlrwm/awesome-scripts/releases) with a downloadable ZIP archive.

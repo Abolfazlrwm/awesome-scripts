@@ -28,7 +28,7 @@ A complete **digital-goods storefront** in one Python file — sell **Telegram S
 ## 🚀 Setup — نصب و اجرا
 
 ```bash
-cd src/giftix-premium-shop-bot
+cd bots/giftix-premium-shop-bot
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # BOT_TOKEN و ADMIN_CHAT_ID را پر کن
