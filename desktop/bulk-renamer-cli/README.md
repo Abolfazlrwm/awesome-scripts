@@ -31,6 +31,12 @@ python bulk_renamer.py ./photos --ext jpg --template "trip_{n:03}" --apply
 python bulk_renamer.py --undo rename-undo-<timestamp>.json
 ```
 
+### Recovery
+
+The JSON log is created before any move. Undo refuses occupied destinations and (for new logs) replaced files; it also accepts old path-only logs in their original directory. Run on a quiet filesystem with a backup. POSIX volumes must support hard links. If a move is interrupted between linking and unlinking, both names may exist: inspect them before retrying.
+
+گزارش بازگشت پیش از اولین تغییر نوشته می‌شود. اگر فایل دیگری نام قبلی را گرفته باشد، بازگشت متوقف می‌شود و آن فایل را بازنویسی نمی‌کند.
+
 ## ⚙️ Examples — نمونه‌ها
 
 ```bash

@@ -12,10 +12,12 @@
 
 - 🧬 **3-phase pipeline** — size buckets → 64 KB partial MD5 → full SHA-256/SHA-1/MD5; identical-size files never get fully hashed unless they pass the partial pass
 - 👁 **Dry-run default** — prints `keep`/`delete` per path; the shortest path in each group is kept
-- 🗑 **Safe delete** — `--apply` writes a log of removed paths
+- 🗑 **Safe delete** — `--apply` compares both regular files byte-for-byte again immediately before deletion. Symlinks, junctions and multiply-linked files are excluded. Reports and logs must be new files. Do not run deletion in a directory being modified by another process; verification and unlink are not atomic. Keep a backup for recovery.
 - 📄 **CSV report** — group, status, path, size, hash
 - 🎯 **Filters** — `--ext jpg png`, `--min-size`, `--depth` recursion levels
 - 🐍 Python 3.9+, stdlib only, single file
+
+فایل‌های دارای لینک و مسیرهای اتصال بررسی نمی‌شوند. هنگام حذف، پوشه نباید هم‌زمان توسط برنامه‌ای دیگر تغییر کند. برای گزارش CSV یک نام تازه بدهید.
 
 ## 🚀 Setup — نصب و اجرا
 

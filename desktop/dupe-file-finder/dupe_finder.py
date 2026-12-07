@@ -18,6 +18,7 @@ import argparse
 import csv
 import hashlib
 import os
+import stat
 from collections import defaultdict
 from pathlib import Path
 
@@ -25,35 +26,73 @@ CHUNK = 1024 * 1024  # 1 MiB
 PARTIAL_BYTES = 64 * 1024  # bytes hashed in the first pass
 
 
+def is_link(st: os.stat_result) -> bool:
+    # Windows junctions and other reparse points need not be symbolic links.
+    return stat.S_ISLNK(st.st_mode) or bool(
+        getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    )
+
+
 def iter_files(root: Path, exts: set[str] | None, min_size: int, depth: int) -> list[Path]:
-    out: list[Path] = []
-    seen_dirs: set[Path] = set()
-    for level in range(depth):
-        for p in root.glob("*/" * level + "*"):
-            if p.is_dir() and p not in seen_dirs:
-                continue
-            if not p.is_file():
-                continue
-            try:
-                if p.stat().st_size < min_size:
+    files = []
+    pending = [(root, 1)]
+    while pending:
+        folder, level = pending.pop()
+        if level > depth or is_link(folder.lstat()):
+            continue
+        with os.scandir(folder) as entries:
+            for entry in entries:
+                # Windows DirEntry.stat omits the inode and link count.
+                info = os.lstat(entry.path)
+                if is_link(info):
                     continue
-                if exts and p.suffix.lower().lstrip(".") not in exts:
-                    continue
-            except OSError:
-                continue
-            out.append(p)
-    # include files directly in the root when depth >= 1
-    if depth >= 1:
-        for p in root.iterdir():
-            if p.is_file():
-                try:
-                    if p.stat().st_size >= min_size and (
-                        not exts or p.suffix.lower().lstrip(".") in exts
-                    ):
-                        out.append(p)
-                except OSError:
-                    continue
-    return sorted(set(out))
+                path = Path(entry.path)
+                if stat.S_ISDIR(info.st_mode) and level < depth:
+                    pending.append((path, level + 1))
+                elif stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size >= min_size:
+                    if not exts or path.suffix.lower().lstrip(".") in exts:
+                        files.append(path)
+    return sorted(files)
+
+
+def file_stamp(info: os.stat_result) -> tuple[int, ...]:
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def eligible_file(path: Path, root: Path) -> os.stat_result:
+    # Reject renamed paths, symlinks and junctions even if introduced after discovery.
+    relative = path.relative_to(root)
+    parent = root
+    for part in relative.parts[:-1]:
+        if is_link(parent.lstat()):
+            raise OSError(f"linked directory: {parent}")
+        parent = parent / part
+    if is_link(parent.lstat()):
+        raise OSError(f"linked directory: {parent}")
+    info = path.lstat()
+    if is_link(info) or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise OSError(f"not a single-link regular file: {path}")
+    return info
+
+
+def remove_verified(keeper: Path, candidate: Path, root: Path) -> None:
+    """Hashes choose candidates; fresh byte equality authorizes deletion."""
+    left = eligible_file(keeper, root)
+    right = eligible_file(candidate, root)
+    if os.path.samestat(left, right) or left.st_size != right.st_size:
+        raise OSError("files changed since discovery")
+    with keeper.open("rb") as a, candidate.open("rb") as b:
+        if not os.path.samestat(os.fstat(a.fileno()), left) or not os.path.samestat(os.fstat(b.fileno()), right):
+            raise OSError("file replaced before comparison")
+        while True:
+            block = a.read(CHUNK)
+            if block != b.read(CHUNK):
+                raise OSError("contents no longer match")
+            if not block:
+                break
+    if file_stamp(eligible_file(keeper, root)) != file_stamp(left) or file_stamp(eligible_file(candidate, root)) != file_stamp(right):
+        raise OSError("file changed during comparison")
+    candidate.unlink()
 
 
 def partial_hash(path: Path) -> str:
@@ -128,7 +167,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--csv", help="write a CSV report of duplicate groups")
     args = ap.parse_args(argv)
 
-    root = Path(args.dir)
+    root = Path(args.dir).absolute()
+    if args.depth < 1 or args.min_size < 0:
+        ap.error("--depth must be positive and --min-size nonnegative")
     if not root.is_dir():
         raise SystemExit(f"error: {root} is not a directory")
 
@@ -153,7 +194,7 @@ def main(argv: list[str] | None = None) -> None:
         print()
 
     if args.csv:
-        with open(args.csv, "w", newline="", encoding="utf-8") as f:
+        with open(args.csv, "x", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["group", "status", "path", "size_bytes", "hash"])
             for i, g in enumerate(groups, 1):
@@ -165,18 +206,26 @@ def main(argv: list[str] | None = None) -> None:
     if args.apply:
         log = Path(f"dupe-deleted-{os.getpid()}.log")
         removed = 0
-        with open(log, "w", encoding="utf-8") as lf:
-            for p in doomed:
-                try:
-                    p.unlink()
-                    lf.write(str(p) + "\n")
+        with log.open("x", encoding="utf-8") as lf:
+            for keeper, *candidates in groups:
+                for candidate in candidates:
+                    try:
+                        remove_verified(keeper, candidate, root)
+                    except OSError as exc:
+                        print(f"  ! skipped {candidate}: {exc}")
+                        continue
+                    lf.write(str(candidate) + "\n")
+                    lf.flush()
                     removed += 1
-                except OSError as exc:
-                    print(f"  ! could not delete {p}: {exc}")
         print(f"🗑 deleted {removed}/{len(doomed)} file(s) — paths logged in {log}")
+        if removed != len(doomed):
+            raise SystemExit(1)
     else:
         print(f"🔍 preview only — {len(doomed)} file(s) would be deleted. re-run with --apply to execute.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except OSError as exc:
+        raise SystemExit(f"error: {exc}") from exc
