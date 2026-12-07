@@ -64,3 +64,26 @@ jobs:
 
       - name: Run pipeline test suite
         run: python -m pytest tools/tests -q
+
+  bot-regressions:
+    name: Offline project tests (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [gfw-music-bot, what-i-own-bot, voicecall-userbot, emoji-forge-bot]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Exercise fixtures without Telegram credentials
+        working-directory: bots/${{ matrix.project }}
+        run: |
+          set -euo pipefail
+          case "${{ matrix.project }}" in
+            what-i-own-bot) python -m pip install -r requirements.txt; python test_smoke.py ;;
+            voicecall-userbot) python -m unittest discover -s tests ;;
+            *) python -m pip install pytest -r requirements.txt; python -m pytest tests -q -rs ;;
+          esac

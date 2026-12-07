@@ -90,3 +90,32 @@ jobs:
 
       - name: Verify database-to-XLSX export offline
         run: php tools/tests/check_admin_export.php
+
+  other-runtimes:
+    name: C++ / Java / .NET builds and PowerShell parsing (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build the independent entry points (do not launch bots)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev nlohmann-json3-dev
+          g++ -std=c++17 -pthread bots/rss-news-bot/main.cpp -lcurl -o "$RUNNER_TEMP/rss-news"
+          mkdir -p "$RUNNER_TEMP/quiz-classes"
+          javac -encoding UTF-8 -d "$RUNNER_TEMP/quiz-classes" bots/quiz-trivia-bot/src/*.java
+          dotnet build bots/uptime-monitor-bot -c Release -o "$RUNNER_TEMP/uptime"
+      - name: Parse PowerShell without running the organizer
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path desktop/downloads-organizer/Organize.ps1), [ref]$null, [ref]$errors) > $null
+          if ($errors.Count) { throw "PowerShell parse failed: $($errors.Count) diagnostics" }
