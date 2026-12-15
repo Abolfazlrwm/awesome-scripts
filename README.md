@@ -15,6 +15,11 @@ A bilingual collection of Telegram bots, web tools and desktop utilities. Each d
 
 [![Validate](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/validate.yml) [![Lint](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml/badge.svg)](https://github.com/Abolfazlrwm/awesome-scripts/actions/workflows/lint.yml)
 
+**Choose a starting point:** [compare two sample CSVs](https://abolfazlrwm.github.io/awesome-scripts/products/table-desk/)
+for one focused workflow, or [browse the full catalog](https://abolfazlrwm.github.io/awesome-scripts/) for individual projects.
+A demo link means a preview exists, not that every entry has the same maintenance status.
+For Table Desk, see [what the acceptance suite checks](.github/workflows/table-desk.yml).
+
 ## Featured product: Table Desk
 
 Check an inventory export for gaps and duplicates, then compare it with yesterday's snapshot by SKU. Start with the built-in example; no sign-in or upload. Review the full change list by ID or field, then share a printable summary containing counts rather than record values. The browser tools and Node CLI use the same reporting engine.
@@ -311,6 +316,11 @@ The repository uses the [MIT license](LICENSE). Retain attribution to **@Abolfaz
 <!-- /catalog-summary:fa -->
 
 برای دیدن نمونه‌های قابل‌مشاهده در مرورگر، «فقط دمودار» را انتخاب کنید. [ماتریس مقایسه](https://abolfazlrwm.github.io/awesome-scripts/compare.html) اندازه و ویژگی‌های پروژه‌ها را کنار هم می‌گذارد و [جست‌وجوی کد](https://abolfazlrwm.github.io/awesome-scripts/search.html) شما را به فایل و خط مربوط می‌برد.
+
+**از کجا شروع کنم؟** برای یک نمونهٔ عملی، [دو فایل نمونه را مقایسه کن](https://abolfazlrwm.github.io/awesome-scripts/products/table-desk/).
+برای پیدا کردن پروژه‌های دیگر [فهرست کامل](https://abolfazlrwm.github.io/awesome-scripts/) را ببین.
+داشتن دمو لزوماً به معنی پشتیبانی یکسان همهٔ پروژه‌ها نیست.
+[آزمون پذیرش میز داده](.github/workflows/table-desk.yml)
 
 ### محصول منتخب: میز داده
 
