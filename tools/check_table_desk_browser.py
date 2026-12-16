@@ -91,6 +91,97 @@ def check_full_review(page, root):
     print('PASS: page boundaries, key/field search, filters, unfiltered private-count export and RTL print layout')
 
 
+def check_keys_and_values(page, root):
+    """Review a real mismatch without guessing a key or rewriting the data."""
+    page.goto((root / 'web/table-desk-compare/index.html').as_uri() + '?lang=en')
+    key = page.locator('#key')
+    check = page.locator('#check-keys')
+    advisor = page.locator('#key-advisor')
+    choices = advisor.locator('button.key-option')
+    page.locator('#before').fill('tag,id,stock\nA,001,10\nA,002,10\n,003,5')
+    page.locator('#after').fill('stock,id,tag\n10,002,A\n11,001,A\n5,003,B')
+    check.click()
+    expect(advisor).to_be_visible()
+    expect(choices).to_have_count(1)
+    expect(choices.first).to_contain_text('Shared IDs: 3')
+    expect(advisor).to_contain_text('1 blank · 1 repeated')
+    expect(key).to_have_value('sku')  # Advice is not consent to choose a column.
+    expect(page.locator('#download')).to_be_disabled()
+    choices.first.click()
+    expect(key).to_have_value('id')
+    expect(advisor).to_be_hidden()
+    expect(page.locator('#run')).to_be_focused()
+    page.keyboard.press('Enter')
+    # Stock changed for 001, and a blank tag was filled in for 003.
+    expect(page.locator('.kpi b').nth(2)).to_have_text('2')
+    expect(page.locator('#review-list summary bdi')).to_have_text(['001', '003'])
+    page.locator('#review-query').fill('۰۰۱')
+    expect(page.locator('#review-list summary')).to_have_count(1)
+    page.locator('#review-list summary').click()
+    page.locator('#language').click()
+    expect(page.locator('#review-list details[open] td').last).to_have_text('11')
+    expect(page.locator('#review-query')).to_have_value('۰۰۱')
+    page.locator('#reset-filters').click()
+    expect(page.locator('#review-query')).to_be_focused()
+    expect(page.locator('#reset-filters')).to_be_hidden()
+    page.locator('#language').click()
+
+    page.locator('#before').fill('id,name\n001,A\n002,B')
+    page.locator('#after').fill('id,name\n۰۰۱,C\n۰۰۲,D')
+    check.click()
+    expect(advisor).to_contain_text('No shared IDs')
+    page.locator('#run').click()
+    expect(page.locator('.kpi b').first).to_have_text('2')
+    expect(page.locator('.kpi b').nth(1)).to_have_text('2')
+    page.locator('#review-query').fill('٠٠١')
+    expect(page.locator('#review-list details')).to_have_count(2)
+    with page.expect_download() as download:
+        page.locator('#download').click()
+    report = json.loads(Path(download.value.path()).read_text(encoding='utf-8'))
+    assert {c['key'] for c in report['changes']} == {'001', '002', '۰۰۱', '۰۰۲'}
+
+    page.locator('#before').fill('id,n\n1,\n1,')
+    page.locator('#after').fill('id,n\n1,\n1,')
+    check.click()
+    expect(advisor).to_contain_text('No column is unique')
+    expect(choices).to_have_count(0)
+    page.locator('#after').fill('id,price\n1,9')
+    expect(advisor).to_be_hidden()
+    check.click()
+    expect(page.locator('#status')).to_have_attribute('data-state', 'error')
+    expect(page.locator('#download')).to_be_disabled()
+
+    # The first difference is beyond the compact preview. Raw CR/LF and tab
+    # characters are also invisible in normal HTML, even in a displayed diff.
+    prefix = 'a' * 190
+    before = ('id,n\n1,"' + prefix + ' x\r\n"').encode()
+    after = ('id,n\n1,"' + prefix + '\ty\n"').encode()
+    for side, data in (('before', before), ('after', after)):
+        page.locator('#file-' + side).set_input_files({
+            'name': side + '.csv', 'mimeType': 'text/csv', 'buffer': data,
+        })
+        expect(page.locator('#' + side)).to_have_value(data.decode().replace('\r\n', '\n'))
+    page.locator('#run').click()
+    page.locator('#review-list summary').click()
+    page.locator('#show-spaces').check()
+    details = page.locator('#review-list details[open]')
+    expect(details.locator('.full-value')).to_have_count(2)
+    details.locator('.full-value').first.click()
+    details.locator('.full-value').last.click()
+    expect(details).to_contain_text('·x␍␊')
+    expect(details).to_contain_text('⇥y␊')
+    page.locator('#language').click()
+    check.click()
+    for width in (320, 390, 1280):
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('#clear').click()
+    expect(advisor).to_be_hidden()
+    expect(page.locator('#show-spaces')).not_to_be_checked()
+    expect(page.locator('#brief')).to_be_disabled()
+    print('PASS: key advice, exact joins, multilingual search, long values, whitespace, RTL and reset')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT, help='Checkout or extracted standalone package')
@@ -164,6 +255,7 @@ def main():
         if args.showcase_root:
             check_showcase(page, args.showcase_root.resolve())
         check_full_review(page, root)
+        check_keys_and_values(page, root)
         assert not errors, errors
         assert not external, 'Offline product attempted an HTTP request'
         browser.close()

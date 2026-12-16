@@ -4,7 +4,7 @@
   else root.TableDesk = factory();
 })(globalThis, function () {
   'use strict';
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const LIMITS = Object.freeze({bytes: 2 * 1024 * 1024, rows: 20000, columns: 128, cells: 300000});
   const separators = Object.freeze({comma: ',', semicolon: ';', tab: '\t'});
   const messages = {
@@ -122,9 +122,39 @@
     });
     return map;
   }
-  function compare(before, after, key) {
+  function columnOrder(before, after) {
     const order = before.header.map(name => after.header.indexOf(name));
     if (order.includes(-1) || order.length !== after.header.length) throw new TableError('schema');
+    return order;
+  }
+  // Keep only counts in the result. Never coerce numeric-looking IDs or
+  // let a strong overlap silently choose a key on the user's behalf.
+  function keyCandidates(before, after) {
+    const order = columnOrder(before, after);
+    function inspect(rows, index) {
+      const values = new Set();
+      let blank = 0, duplicates = 0;
+      for (const row of rows) {
+        const value = row[index];
+        if (!value.trim()) blank++;
+        else if (values.has(value)) duplicates++;
+        else values.add(value);
+      }
+      return {values, counts: {blank, duplicates}, valid: blank === 0 && duplicates === 0};
+    }
+    return before.header.map((name, i) => {
+      const left = inspect(before.rows, i);
+      const right = inspect(after.rows, order[i]);
+      let shared = 0;
+      for (const value of left.values) {
+        if (right.values.has(value)) shared++;
+      }
+      return {name, shared, valid: left.valid && right.valid,
+        before: left.counts, after: right.counts};
+    }).sort((a, b) => Number(b.valid) - Number(a.valid) || b.shared - a.shared);
+  }
+  function compare(before, after, key) {
+    const order = columnOrder(before, after);
     const old = byKey(before, key, 'before');
     const fresh = byKey(after, key, 'after');
     const changes = [];
@@ -144,5 +174,5 @@
     }
     return {schemaVersion: 1, kind: 'comparison', keyColumn: key, columns: before.header, counts, changes};
   }
-  return Object.freeze({VERSION, LIMITS, TableError, decode, parse, profile, compare});
+  return Object.freeze({VERSION, LIMITS, TableError, decode, parse, profile, keyCandidates, compare});
 });
