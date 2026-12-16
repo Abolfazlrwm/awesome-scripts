@@ -1,8 +1,8 @@
 # Table Desk · میز داده
 
-**Version 1.1.0** · A local CSV inspector, keyed snapshot comparison and automation CLI. No account, telemetry, backend, runtime dependencies or build step. The same parser and reporting code serves all three projects.
+**Version 1.2.0** · A local CSV inspector, keyed snapshot comparison and automation CLI. No account, telemetry, backend, runtime dependencies or build step. The same parser and reporting code serves all three projects.
 
-[Open Inspector](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/) · [Compare snapshots](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/) · [Standalone download](https://github.com/Abolfazlrwm/awesome-scripts/releases/tag/table-desk-v1.1.0)
+[Open Inspector](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/) · [Compare snapshots](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/) · [Standalone download](https://github.com/Abolfazlrwm/awesome-scripts/releases/tag/table-desk-v1.2.0)
 
 ## A two-minute demonstration
 
@@ -12,6 +12,24 @@
 4. Choose **Full JSON** for detail, or **Counts-only HTML** for a printable brief. Exports always use the whole input, never just the filtered page. The HTML brief contains no source filenames, column names, keys, values or search terms. Totals may still be sensitive. [See an English sample](example-summary-en.html) · [نمونه‌ی فارسی](example-summary-fa.html). The [CLI](../../desktop/table-desk-cli/README.md) produces the same reports. Pick **فارسی** for the RTL workspace. The examples are synthetic and labeled as such.
 
 ![Snapshot comparison](../../web/table-desk-compare/docs/preview.png)
+
+## Choosing a key without guessing
+
+Select **Check columns** in Compare. The check runs only when requested and
+ranks nonblank, unique columns by shared IDs. Ties keep the baseline column
+order. A repeated count is the number of extra occurrences, not the number
+of distinct repeated values. Empty cells never contribute to overlap. If
+there are no matches, all records will be additions or removals. A header-only
+file is allowed. A usable key is not necessarily a meaningful one: an
+inventory quantity could be unique today without identifying an item.
+Choose the intended column, then **Compare tables**. No key is selected for you.
+
+The review search folds Persian, Arabic-Indic and Latin digits. This changes
+**only the search**: `۰۰۱` and `001` remain different keys. **Show whitespace**
+marks a space, tab, carriage return and line feed as `·`, `⇥`, `␍` and `␊`.
+Use **Show full text** for a long cell. The markers are a display aid; full
+JSON retains the original text. Changing language keeps the current page,
+filter and open records. **Clear filters** does not clear the source tables.
 
 ## Offline use
 
@@ -28,6 +46,8 @@ Extract the **entire** standalone ZIP; keep its directory layout. Double-click `
 - Each file: at most **2 MiB**, **20,000 data records**, **128 columns**, **300,000 cells including the header**. The Inspector previews up to 10 rows and 12 columns, while Compare offers paged review of the full change list. Exported JSON includes the entire report. Not a streaming engine or an Excel workbook reader.
 
 ## میز داده به فارسی
+
+در مقایسه‌گر «بررسی ستون‌ها» را بزنید. تعداد شناسه‌های مشترک و خانه‌های خالی یا تکراری هر جدول را ببینید و خودتان ستون مناسب را انتخاب کنید. این بررسی مقدار هیچ سلولی را تغییر نمی‌دهد. جست‌وجوی «۰۰۱» شکل‌های دیگر همین ارقام را پیدا می‌کند، اما در مقایسه، «۰۰۱» و «001» دو شناسهٔ جدا هستند. با «نمایش فاصله‌ها» و «نمایش متن کامل» می‌توانید تفاوت‌های پنهان را هم ببینید.
 
 [بازرس CSV](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-inspector/?lang=fa) خانه‌های خالی، مقادیر یکتا و ردیف‌های تکراری را می‌شمارد. [مقایسه‌گر](https://abolfazlrwm.github.io/awesome-scripts/web/table-desk-compare/?lang=fa) دو خروجی را با شناسه‌ی یکتا تطبیق می‌دهد؛ جابه‌جایی ردیف یا ستون تغییر محسوب نمی‌شود. نسخه‌ی خط فرمان همان گزارش را برای استفاده در کارهای دوره‌ای تولید می‌کند. داده‌ها روی دستگاه می‌مانند، اما گزارش دانلودشده ممکن است حاوی مقادیر واقعی باشد. برای ارائه، از «بارگذاری نمونه» شروع کنید.
 

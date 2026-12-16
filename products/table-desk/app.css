@@ -7,3 +7,54 @@
 .review-filters label{margin-top:0}.pager{justify-content:space-between;margin-top:12px}
 .results>.heading{align-items:flex-start;flex-wrap:wrap}#review-count{margin-top:13px}#pager[hidden]{display:none}
 @media(max-width:460px){.review-filters{grid-template-columns:1fr}.exports button,.pager button{padding:7px 10px}}
+
+/* The optional key check stays next to the input, even in the offline ZIP. */
+.key-heading, .review-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.key-heading { margin-top: 9px; }
+.key-heading label, .review-options label { margin: 0; }
+.key-heading button, .review-options button { font-size: 13px; padding-block: 6px; }
+.key-advisor {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #afcfc3;
+  border-radius: 12px;
+  background: #edf6f0;
+  font-size: 13px;
+}
+.key-advisor h3 { font-size: 16px; margin: 0 0 5px; }
+.key-advisor strong { color: var(--teal); }
+.key-advisor p { margin: 4px 0 10px; color: var(--muted); }
+.key-options { display: grid; max-height: 295px; overflow: auto; gap: 6px; padding: 5px; }
+.key-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 10px;
+  background: #faf4eb;
+  color: #743b19;
+  border: 1px solid #e8d9c5;
+  border-radius: 8px;
+  text-align: start;
+  font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.key-option bdi { font-weight: 700; }
+button.key-option { color: var(--ink); border-color: #9abeb1; background: white; }
+button.key-option:hover { background: #f8fffb; border-color: var(--teal); }
+.key-score { color: var(--teal); font-weight: 600; font-variant-numeric: tabular-nums; }
+.search-note { margin-block: 7px; font-size: 12px; }
+.review-options { padding-block: 6px; border-bottom: 1px solid var(--line); }
+.review-options label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.review-options input { accent-color: var(--teal); inline-size: 17px; block-size: 17px; }
+.empty-cell { border: 1px dashed var(--line); padding-inline: 5px; color: var(--muted); }
+.literal { white-space: pre-wrap; unicode-bidi: plaintext; }
+.full-value { display: block; font-size: 12px; }

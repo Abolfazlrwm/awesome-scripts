@@ -144,3 +144,40 @@ test('published sample briefs match live engine output for the included CSV fixt
     assert.equal(saved.replace(/\r\n/g, '\n'), brief.render(report, lang));
   }
 });
+
+test('key check counts blanks, repeated occurrences and exact overlap by column name', () => {
+  const a = E.parse('code,label,area\n001,A,East\n002,A,\n003,A,East\n004,B,South');
+  const b = E.parse('label,area,code\nA,North,003\nB,East,001\nC,East,002\nB, ,1');
+  assert.deepEqual(E.keyCandidates(a, b), [
+    {name: 'code', shared: 3, valid: true,
+      before: {blank: 0, duplicates: 0}, after: {blank: 0, duplicates: 0}},
+    {name: 'label', shared: 2, valid: false,
+      before: {blank: 0, duplicates: 2}, after: {blank: 0, duplicates: 1}},
+    {name: 'area', shared: 1, valid: false,
+      before: {blank: 1, duplicates: 1}, after: {blank: 1, duplicates: 1}},
+  ]);
+  assert.equal(E.compare(a, b, 'code').counts.added, 1);
+  fails(() => E.compare(a, b, 'label'), 'duplicateKey');
+});
+
+test('key candidates favor usable overlap without guessing or normalizing literal IDs', () => {
+  const a = E.parse('tag,id,sku,ref\nA,۱,01,1\nA,۲,02,2');
+  const b = E.parse('sku,ref,id,tag\n01,1,1,A\n02,2,2,A');
+  const checks = E.keyCandidates(a, b);
+  assert.deepEqual(checks.map(c => [c.name,c.shared,c.valid]), [
+    ['sku',2,true],['ref',2,true],['id',0,true],['tag',1,false],
+  ]);
+  assert.deepEqual(a.header, ['tag','id','sku','ref']);
+  assert.equal(E.compare(a, b, 'id').counts.added, 2);
+  assert.equal(E.compare(a, b, 'id').counts.removed, 2);
+});
+
+test('key check has the same schema rules as compare, including empty tables', () => {
+  const a = E.parse('__proto__,id');
+  const b = E.parse('id,__proto__\nprivate-value,first');
+  const result = E.keyCandidates(a, b);
+  assert.ok(result.every(c => c.valid && c.shared === 0));
+  assert.equal(JSON.stringify(result).includes('private-value'), false);
+  fails(() => E.keyCandidates(a, E.parse('id,other')), 'schema');
+  fails(() => E.keyCandidates(b, E.parse('id')), 'schema');
+});
