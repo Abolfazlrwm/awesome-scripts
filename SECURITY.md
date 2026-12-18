@@ -45,6 +45,11 @@ rules found only test fixtures. A pattern scan cannot prove that there are no se
 unknown formats, binary or archived content, larger files, and values mistaken for placeholders.
 Revoke or rotate suspected exposures independently of a green CI run.
 
+### Known findings in catalog projects
+
+Code scanning results for the collected projects, with the change to make before deploying each one,
+are listed in [docs/SECURITY-TRIAGE.md](docs/SECURITY-TRIAGE.md).
+
 ### Site
 
 The gallery, matrix, code-search and stats pages escape every catalog value before rendering,

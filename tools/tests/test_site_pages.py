@@ -19,7 +19,7 @@ from conftest import REPO_ROOT
 NODE = shutil.which("node")
 needs_node = pytest.mark.skipif(NODE is None, reason="node is not installed")
 PAGES = ("index.html", "compare.html", "search.html", "stats.html", "404.html")
-INLINE_SCRIPT_RE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S | re.I)
+INLINE_SCRIPT_RE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script\b[^>]*>", re.S | re.I)
 
 
 def _inline_scripts(page: str) -> list[str]:
