@@ -1,24 +1,26 @@
 name: Greetings
 
+# Issues only: greeting a first pull request needs pull_request_target, which
+# GitHub blocks by default in public repositories. The pull request template
+# carries the contributor guidance instead.
 on:
   issues:
     types: [opened]
-  pull_request_target:
-    types: [opened]
+  # A manual run checks the action and its inputs without opening an issue.
+  workflow_dispatch:
 
 permissions:
   issues: write
-  pull-requests: write
 
 jobs:
   welcome:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Welcome first-time contributors
         uses: actions/first-interaction@v3
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: |
+          issue_message: |
             👋 Thanks for opening your first issue in **awesome-scripts**!
 
             - Bug report? Add the project slug (e.g. `bots/dice-duel-bot`) and your OS/runtime version.
@@ -26,11 +28,7 @@ jobs:
             - Live demo of every web tool: https://abolfazlrwm.github.io/awesome-scripts/
 
             I'll take a look as soon as possible — مرسی! 🙏
-          pr-message: |
-            🎉 Thanks for your first pull request!
-
-            CI will run **Lint**, **Validate** (README quality + secrets hygiene for every project folder) and **Link Check** automatically.
-            - Keep one project per PR and follow `CONTRIBUTING.md`.
-            - The interactive gallery is regenerated from the README tables — after adding a row, run `python tools/generate_catalog.py`.
-
-            Welcome aboard — خوش اومدی! 🚀
+          # v3 stops with "Input required and not supplied: pr_message" when
+          # it is missing, even though this workflow never runs on PRs.
+          pr_message: |
+            🎉 Thanks for your first pull request! Keep one project per PR and follow CONTRIBUTING.md.
