@@ -69,10 +69,8 @@ async def get(table, column):
 async def edit(table, column,d,where,d2):
 	sql = await aiosqlite.connect("database.db")
 	cur = await sql.cursor()
-	if type(d) == str:
-		await cur.execute(f'UPDATE {table} SET {column} = "{d}" WHERE {where} = {d2}')
-	elif type(d) == int:
-				await cur.execute(f'UPDATE {table} SET {column} = {d} WHERE {where} = {d2}')
+	if type(d) in (str, int):
+		await cur.execute(f'UPDATE {table} SET {column} = ? WHERE {where} = ?', (d, d2))
 		
 	await sql.commit()
 	await cur.close()
@@ -81,7 +79,7 @@ async def edit(table, column,d,where,d2):
 async def add_users(name,numid,hash,link,message):
 	sql = await aiosqlite.connect("database.db")
 	cursor = await sql.cursor()
-	await cursor.execute(f'INSERT INTO Users (name,numid,hash,link,message) VALUES ("{name}",{numid},"{hash}","{link}","{message}")')
+	await cursor.execute('INSERT INTO Users (name,numid,hash,link,message) VALUES (?,?,?,?,?)', (name, numid, hash, link, message))
 	await sql.commit()
 	await sql.close()
 

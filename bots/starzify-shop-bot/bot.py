@@ -347,8 +347,9 @@ def update_user(user_id: int, **fields) -> None:
 
 
 def add_balance(user_id: int, amount: int, column: str = "balance") -> None:
-    assert column in ("balance", "discount_balance", "ref_earnings",
-                      "total_ref_earned", "points")
+    if column not in ("balance", "discount_balance", "ref_earnings",
+                      "total_ref_earned", "points"):
+        raise ValueError(f"unknown balance column: {column}")
     with closing(db()) as conn:
         conn.execute(
             f"UPDATE users SET {column}={column}+? WHERE id=?",
@@ -1964,6 +1965,11 @@ async def challenge_pick_game(call: CallbackQuery, state: FSMContext):
 @router.callback_query(F.data.startswith("chbal:"))
 async def challenge_play(call: CallbackQuery, state: FSMContext):
     _, game, column = call.data.split(":")
+    # Callback data comes from the client: accept only the buttons this bot sends,
+    # otherwise a crafted callback could credit the prize to ref_earnings.
+    if game not in ("dice", "bowling") or column not in ("balance", "discount_balance"):
+        await call.answer()
+        return
     user = get_user(call.from_user.id)
     today = time.strftime("%Y-%m-%d")
     last_field = "dice_last" if game == "dice" else "bowling_last"

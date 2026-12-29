@@ -40,26 +40,59 @@ class CustomDict:
     def __repr__(self):
         return str(self.data)
 
+BOT_COLUMNS = {'Acc'}
+
+
 def selectbot(cloumn):
     swq = sqlite3.connect('BotData.db')
     cq = swq.cursor()
-    cq.execute(f'SELECT {str(cloumn)} FROM Bot')
+    if cloumn not in BOT_COLUMNS:
+        raise ValueError(f'unknown Bot column: {cloumn}')
+    cq.execute(f'SELECT {cloumn} FROM Bot')
     f = cq.fetchone()
     return f[0]
 
 def addbot(cloumn: str,data: str):
     swq = sqlite3.connect('BotData.db')
     cq = swq.cursor()
-    cq.execute(f'UPDATE Bot SET {cloumn} = "{data}"')
+    if cloumn not in BOT_COLUMNS:
+        raise ValueError(f'unknown Bot column: {cloumn}')
+    cq.execute(f'UPDATE Bot SET {cloumn} = ?', (data,))
     f = cq.fetchone()
     swq.commit()
 
 def sop(user:int):
     s = sqlite3.connect('BotData.db')
     c = s.cursor()
-    c.execute(f'SELECT Sodday FROM Users WHERE ID = {user}')
+    c.execute('SELECT Sodday FROM Users WHERE ID = ?', (user,))
     d = c.fetchone()
     return d[0]
+
+def init_db():
+    # Create every table the bot uses, so a fresh BotData.db works.
+    db = sqlite3.connect('BotData.db')
+    db.executescript('''
+        CREATE TABLE IF NOT EXISTS Bot (Acc TEXT);
+        CREATE TABLE IF NOT EXISTS Users (
+            ID INTEGER, Name TEXT, Block INTEGER DEFAULT 0,
+            Amonut INTEGER DEFAULT 0, Allamount INTEGER DEFAULT 0,
+            DualNum INTEGER DEFAULT 0, Dualnumday INTEGER DEFAULT 0, Wins INTEGER DEFAULT 0,
+            Sodday INTEGER DEFAULT 0, Allsod INTEGER DEFAULT 0,
+            Loseday INTEGER DEFAULT 0, Alllose INTEGER DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS Admins (
+            ID INTEGER, Name TEXT, Link TEXT, Banner TEXT, Amount INTEGER DEFAULT 0,
+            ProfitDay INTEGER DEFAULT 0, AllProfit INTEGER DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS Title (ID INTEGER, Y TEXT);
+        CREATE TABLE IF NOT EXISTS Names (ID INTEGER, Sender INTEGER, Amount INTEGER DEFAULT 0);
+    ''')
+    if db.execute('SELECT COUNT(*) FROM Bot').fetchone()[0] == 0:
+        db.execute("INSERT INTO Bot (Acc) VALUES ('')")
+    db.commit()
+    db.close()
+
+init_db()
 
 if os.path.exists('session.txt') == False:
     acc = input('Enter StringSession: ')
@@ -244,7 +277,7 @@ async def start(event: Message):
     global users_num
     con = sqlite3.connect('BotData.db')
     cursor = con.cursor()
-    user = cursor.execute(f'SELECT ID FROM Users WHERE ID = {event.sender_id}')
+    user = cursor.execute('SELECT ID FROM Users WHERE ID = ?', (event.sender_id,))
     data = cursor.fetchone()
     try:
         if event.sender_id == data[0]:
@@ -265,7 +298,7 @@ async def start(event: Message):
         users_name[event.sender_id] = 'ثبت نشده'
         users_num += 1
         users_list.append(event.sender_id)
-        cursor.execute(f'INSERT INTO Users (ID) VALUES ({event.sender_id})')
+        cursor.execute('INSERT INTO Users (ID) VALUES (?)', (event.sender_id,))
     con.commit()
     con.close()
 
@@ -273,7 +306,7 @@ async def start(event: Message):
 async def top_loser(event):
     ca = sqlite3.connect('BotData.db')
     ca = ca.cursor()
-    ca.execute(f'SELECT ID,Loseday FROM Users')
+    ca.execute('SELECT ID,Loseday FROM Users')
     s = ca.fetchall()
     result = ''
     for i,r in enumerate(s,1):
@@ -302,16 +335,16 @@ async def top(event):
     top_10 = cs.fetchall()
     cs.execute('SELECT ID,Dualnumday FROM Users ORDER BY Dualnumday DESC LIMIT 10')
     top_10_name = cs.fetchall()
-    cs.execute(F'SELECT ID,Amonut FROM Users ORDER BY Amonut DESC')
+    cs.execute('SELECT ID,Amonut FROM Users ORDER BY Amonut DESC')
     top_sender_shr = cs.fetchall()
-    cs.execute(F'SELECT ID,Dualnumday FROM Users ORDER BY Dualnumday DESC')
+    cs.execute('SELECT ID,Dualnumday FROM Users ORDER BY Dualnumday DESC')
     top_sender_shrr = cs.fetchall()
     message_text = "برترین بازیکنان امروز🔱\n\nبیشترین مقدار دوئل 👇\n"
     for ii,rr in enumerate(top_sender_shr,1):
         me,amo = rr
         if event.sender_id == int(me):
             me_none = ii
-            cs.execute(f'SELECT Amonut FROM Users WHERE ID = {event.sender_id}')
+            cs.execute('SELECT Amonut FROM Users WHERE ID = ?', (event.sender_id,))
             top_sender_ta = cs.fetchone()
             continue
     message_text += f'شما: {top_sender_ta[0]}  ـ رتبه {me_none} ام\n\n'
@@ -325,7 +358,7 @@ async def top(event):
         me,amo = rrr
         if event.sender_id == int(me):
             me_nonee = iii
-            cs.execute(f'SELECT Dualnumday FROM Users WHERE ID = {event.sender_id}')
+            cs.execute('SELECT Dualnumday FROM Users WHERE ID = ?', (event.sender_id,))
             top_sender_taa = cs.fetchone()
             continue
     messaget += f'شما: {top_sender_taa[0]}  ـ رتبه {me_nonee} ام\n\n'
@@ -352,23 +385,23 @@ async def forward(event: Message):
 async def prof(event):
     con = sqlite3.connect('BotData.db')
     cursor = con.cursor()
-    d = cursor.execute(f'SELECT Name FROM Users WHERE ID = {event.sender_id}')
+    d = cursor.execute('SELECT Name FROM Users WHERE ID = ?', (event.sender_id,))
     name = cursor.fetchall()
-    dd = cursor.execute(f'SELECT DualNum FROM Users WHERE ID = {event.sender_id}')
+    dd = cursor.execute('SELECT DualNum FROM Users WHERE ID = ?', (event.sender_id,))
     dualnumm = cursor.fetchall()
     for dn in dualnumm:
         pass
-    cursor.execute(f'SELECT Amonut FROM Users WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT Amonut FROM Users WHERE ID = ?', (event.sender_id,))
     dm = cursor.fetchone()
-    cursor.execute(f'SELECT Allamount FROM Users WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT Allamount FROM Users WHERE ID = ?', (event.sender_id,))
     dk = cursor.fetchone()
-    cursor.execute(f'SELECT Dualnumday FROM Users WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT Dualnumday FROM Users WHERE ID = ?', (event.sender_id,))
     dj = cursor.fetchone()
-    cursor.execute(f'SELECT Wins FROM Users WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT Wins FROM Users WHERE ID = ?', (event.sender_id,))
     dw = cursor.fetchone()
-    cursor.execute(f'SELECT DualNum FROM Users WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT DualNum FROM Users WHERE ID = ?', (event.sender_id,))
     dwd = cursor.fetchone()
-    cursor.execute(f'SELECT ID FROM Admins WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT ID FROM Admins WHERE ID = ?', (event.sender_id,))
     are_ad = cursor.fetchall()
     for ads in are_ad:
         pass
@@ -416,8 +449,8 @@ async def setname(event):
         else:
             con = sqlite3.connect('BotData.db')
             cursor = con.cursor()
-            cursor.execute(f'SELECT Name FROM Users WHERE ID = ({event.sender_id})')
-            cursor.execute(f"UPDATE Users SET Name = '{mes.message}' WHERE ID = {event.sender_id}")
+            cursor.execute('SELECT Name FROM Users WHERE ID = (?)', (event.sender_id,))
+            cursor.execute("UPDATE Users SET Name = ? WHERE ID = ?", (mes.message, event.sender_id))
             con.commit()
             con.close()
             await event.respond('تنظیمش کردم',buttons=public_button)
@@ -426,11 +459,11 @@ async def setname(event):
 async def panel(event):
     con = sqlite3.connect('BotData.db')
     cursor = con.cursor()
-    d = cursor.execute(f'SELECT ID FROM Admins WHERE ID = {event.sender_id}')
+    d = cursor.execute('SELECT ID FROM Admins WHERE ID = ?', (event.sender_id,))
     ad = cursor.fetchone()
-    dd = cursor.execute(f'SELECT ProfitDay FROM Admins WHERE ID = {event.sender_id} ')
+    dd = cursor.execute('SELECT ProfitDay FROM Admins WHERE ID = ? ', (event.sender_id,))
     sd = cursor.fetchone()
-    ddd = cursor.execute(f'SELECT AllProfit FROM Admins WHERE ID = {event.sender_id}')
+    ddd = cursor.execute('SELECT AllProfit FROM Admins WHERE ID = ?', (event.sender_id,))
     asod = cursor.fetchone()
     if event.sender_id == ad[0]:
         await event.respond(f'آقا جان\nسود امروزت: {sd[0]}\nسود کلت: {asod[0]}',buttons=[[Button.inline('بنر','bannerr')],[Button.inline('تنظیم بنر','banner')]])
@@ -458,13 +491,13 @@ async def inline(event: Message):
     elif event.data == b'adminn':
         fd = sqlite3.connect('BotData.db')
         cursor = fd.cursor()
-        sagh = cursor.execute(f'SELECT Amount FROM Admins WHERE ID = {event.sender_id}')
+        sagh = cursor.execute('SELECT Amount FROM Admins WHERE ID = ?', (event.sender_id,))
         saghf = cursor.fetchone()
-        dd = cursor.execute(f'SELECT ProfitDay FROM Admins WHERE ID = {event.sender_id} ')
+        dd = cursor.execute('SELECT ProfitDay FROM Admins WHERE ID = ? ', (event.sender_id,))
         sd = cursor.fetchone()
-        ddd = cursor.execute(f'SELECT AllProfit FROM Admins WHERE ID = {event.sender_id}')
+        ddd = cursor.execute('SELECT AllProfit FROM Admins WHERE ID = ?', (event.sender_id,))
         asod = cursor.fetchone()
-        a = cursor.execute(F'SELECT ID FROM Admins WHERE ID = {event.sender_id}')
+        a = cursor.execute('SELECT ID FROM Admins WHERE ID = ?', (event.sender_id,))
         adsa = cursor.fetchone()
         if event.sender_id == adsa[0]:
             await event.edit(f'سقف شما: {saghf[0]}\nسود امروز: {sd[0]}\nسود کل: {asod[0]}',buttons=[[Button.inline('بنر','bannerr')],[Button.inline('تنظیم بنر','banner')],[Button.inline('برگشت','backp')]])
@@ -477,23 +510,23 @@ async def inline(event: Message):
     elif event.data == b'backp':
         con = sqlite3.connect('BotData.db')
         cursor = con.cursor()
-        d = cursor.execute(f'SELECT Name FROM Users WHERE ID = {event.sender_id}')
+        d = cursor.execute('SELECT Name FROM Users WHERE ID = ?', (event.sender_id,))
         name = cursor.fetchall()
-        dd = cursor.execute(f'SELECT DualNum FROM Users WHERE ID = {event.sender_id}')
+        dd = cursor.execute('SELECT DualNum FROM Users WHERE ID = ?', (event.sender_id,))
         dualnumm = cursor.fetchall()
         for dn in dualnumm:
             pass
-        cursor.execute(f'SELECT Amonut FROM Users WHERE ID = {event.sender_id}')
+        cursor.execute('SELECT Amonut FROM Users WHERE ID = ?', (event.sender_id,))
         dm = cursor.fetchone()
-        cursor.execute(f'SELECT Allamount FROM Users WHERE ID = {event.sender_id}')
+        cursor.execute('SELECT Allamount FROM Users WHERE ID = ?', (event.sender_id,))
         dk = cursor.fetchone()
-        cursor.execute(f'SELECT Dualnumday FROM Users WHERE ID = {event.sender_id}')
+        cursor.execute('SELECT Dualnumday FROM Users WHERE ID = ?', (event.sender_id,))
         dj = cursor.fetchone()
-        cursor.execute(f'SELECT Wins FROM Users WHERE ID = {event.sender_id}')
+        cursor.execute('SELECT Wins FROM Users WHERE ID = ?', (event.sender_id,))
         dw = cursor.fetchone()
-        cursor.execute(f'SELECT DualNum FROM Users WHERE ID = {event.sender_id}')
+        cursor.execute('SELECT DualNum FROM Users WHERE ID = ?', (event.sender_id,))
         dwd = cursor.fetchone()
-        cursor.execute(f'SELECT ID FROM Admins WHERE ID = {event.sender_id}')
+        cursor.execute('SELECT ID FROM Admins WHERE ID = ?', (event.sender_id,))
         are_ad = cursor.fetchall()
         for ads in are_ad:
             pass
@@ -543,16 +576,16 @@ async def inline(event: Message):
         top_10 = cs.fetchall()
         cs.execute('SELECT ID,Dualnumday FROM Users ORDER BY Dualnumday DESC LIMIT 10')
         top_10_name = cs.fetchall()
-        cs.execute(F'SELECT ID,Amonut FROM Users ORDER BY Amonut DESC')
+        cs.execute('SELECT ID,Amonut FROM Users ORDER BY Amonut DESC')
         top_sender_shr = cs.fetchall()
-        cs.execute(F'SELECT ID,Dualnumday FROM Users ORDER BY Dualnumday DESC')
+        cs.execute('SELECT ID,Dualnumday FROM Users ORDER BY Dualnumday DESC')
         top_sender_shrr = cs.fetchall()
         message_text = "برترین بازیکنان امروز🔱\n\nبیشترین مقدار دوئل 👇\n"
         for ii,rr in enumerate(top_sender_shr,1):
             me,amo = rr
             if event.sender_id == int(me):
                 me_none = ii
-                cs.execute(f'SELECT Amonut FROM Users WHERE ID = {event.sender_id}')
+                cs.execute('SELECT Amonut FROM Users WHERE ID = ?', (event.sender_id,))
                 top_sender_ta = cs.fetchone()
                 continue
         message_text += f'شما: {top_sender_ta[0]}  ـ رتبه {me_none} ام\n\n'
@@ -566,7 +599,7 @@ async def inline(event: Message):
             me,amo = rrr
             if event.sender_id == int(me):
                 me_nonee = iii
-                cs.execute(f'SELECT Dualnumday FROM Users WHERE ID = {event.sender_id}')
+                cs.execute('SELECT Dualnumday FROM Users WHERE ID = ?', (event.sender_id,))
                 top_sender_taa = cs.fetchone()
                 continue
         messaget += f'شما: {top_sender_taa[0]}  ـ رتبه {me_nonee} ام\n\n'
@@ -585,16 +618,16 @@ async def inline(event: Message):
         top_10 = cs.fetchall()
         cs.execute('SELECT ID,Dualnum FROM Users ORDER BY Dualnum DESC LIMIT 10')
         top_10_name = cs.fetchall()
-        cs.execute(F'SELECT ID,allamount FROM Users ORDER BY allamount DESC')
+        cs.execute('SELECT ID,allamount FROM Users ORDER BY allamount DESC')
         top_sender_shr = cs.fetchall()
-        cs.execute(F'SELECT ID,Dualnum FROM Users ORDER BY Dualnum DESC')
+        cs.execute('SELECT ID,Dualnum FROM Users ORDER BY Dualnum DESC')
         top_sender_shrr = cs.fetchall()
         message_text = "برترین بازیکن ها 🔱\n\nبیشترین مقدار دوئل 👇\n"
         for ii,rr in enumerate(top_sender_shr,1):
             me,amo = rr
             if event.sender_id == int(me):
                 me_none = ii
-                cs.execute(f'SELECT allamount FROM Users WHERE ID = {event.sender_id}')
+                cs.execute('SELECT allamount FROM Users WHERE ID = ?', (event.sender_id,))
                 top_sender_ta = cs.fetchone()
                 continue
         message_text += f'شما: {top_sender_ta[0]}  ـ رتبه {me_none} ام\n\n'
@@ -608,7 +641,7 @@ async def inline(event: Message):
             me,amo = rrr
             if event.sender_id == int(me):
                 me_nonee = iii
-                cs.execute(f'SELECT Dualnum FROM Users WHERE ID = {event.sender_id}')
+                cs.execute('SELECT Dualnum FROM Users WHERE ID = ?', (event.sender_id,))
                 top_sender_taa = cs.fetchone()
                 continue
         messaget += f'شما: {top_sender_taa[0]}  ـ رتبه {me_nonee} ام\n\n'
@@ -626,13 +659,13 @@ async def inline(event: Message):
     elif event.data == b'backk':
         con = sqlite3.connect('BotData.db')
         cursor = con.cursor()
-        d = cursor.execute(f'SELECT ID FROM Admins WHERE ID = {event.sender_id}')
+        d = cursor.execute('SELECT ID FROM Admins WHERE ID = ?', (event.sender_id,))
         ad = cursor.fetchone()
-        dd = cursor.execute(f'SELECT ProfitDay FROM Admins WHERE ID = {event.sender_id} ')
+        dd = cursor.execute('SELECT ProfitDay FROM Admins WHERE ID = ? ', (event.sender_id,))
         sd = cursor.fetchone()
-        ddd = cursor.execute(f'SELECT AllProfit FROM Admins WHERE ID = {event.sender_id}')
+        ddd = cursor.execute('SELECT AllProfit FROM Admins WHERE ID = ?', (event.sender_id,))
         asod = cursor.fetchone()
-        sagh = cursor.execute(f'SELECT Amount FROM Admins WHERE ID = {event.sender_id}')
+        sagh = cursor.execute('SELECT Amount FROM Admins WHERE ID = ?', (event.sender_id,))
         saghf = cursor.fetchone()
         if event.sender_id == ad[0]:
             await event.edit(f'سقف شما: {saghf[0]}\nسود امروز: {sd[0]}\nسود کل: {asod[0]}',buttons=[[Button.inline('بنر','bannerr')],[Button.inline('تنظیم بنر','banner')],[Button.inline('برگشت','backp')]])
@@ -670,10 +703,10 @@ async def inline(event: Message):
                 sghfa = await conv.get_response()
                 conf = sqlite3.connect('BotData.db')
                 cur = conf.cursor()
-                cur.execute(f'UPDATE Admins SET Amount = {int(sghfa.message) + 1} WHERE ID = {int(mese.message)}')
-                cur.execute(f'DELETE FROM Title WHERE ID = {int(mese.message)}')
+                cur.execute('UPDATE Admins SET Amount = ? WHERE ID = ?', (int(sghfa.message) + 1, int(mese.message)))
+                cur.execute('DELETE FROM Title WHERE ID = ?', (int(mese.message),))
                 userrr = await bot.get_entity(int(mese.message))
-                cur.execute(f'INSERT INTO Title (ID,Y) VALUES ({int(mese.message)},"کاربر {userrr.first_name} با {sghfa.message} سقف")')
+                cur.execute('INSERT INTO Title (ID,Y) VALUES (?,?)', (int(mese.message), f"کاربر {userrr.first_name} با {sghfa.message} سقف"))
                 conf.commit()
                 conf.close()
                 await conv.send_message('تنظیم شد')
@@ -698,8 +731,8 @@ async def inline(event: Message):
             cursor = con.cursor()
             adid = int(admin_id.message)
             inad = int(mes.message) + 1
-            cursor.execute(f'INSERT INTO Admins (ID,Amount,Name,Link) VALUES ({adid},{inad},"{userr.first_name}","{linkg.message}")')
-            cursor.execute(f'INSERT INTO Title (ID,Y) VALUES ({admin_id.message},"کاربر {userr.first_name} با {mes.message} سقف")')
+            cursor.execute('INSERT INTO Admins (ID,Amount,Name,Link) VALUES (?,?,?,?)', (adid, inad, userr.first_name, linkg.message))
+            cursor.execute('INSERT INTO Title (ID,Y) VALUES (?,?)', (adid, f"کاربر {userr.first_name} با {mes.message} سقف"))
             admins[int(admin_id.message)] = int(mes.message) + 1
             if len(admin_list_button[-1]) == 1:
                 admin_list_button.append([])
@@ -732,18 +765,18 @@ async def inline(event: Message):
             if ida.message == 'انصراف':
                 conv.cancel()
                 await event.respond('Panel',buttons=priavte_button)
-            cursor0.execute(f'SELECT ID FROM Admins WHERE ID = {int(ida.message)}')
+            cursor0.execute('SELECT ID FROM Admins WHERE ID = ?', (int(ida.message),))
             adido = cursor0.fetchone()
             if adido == None:
                 await event.respond(f'این یارو ادمین نیست\n',buttons=priavte_button)
             if int(ida.message) == 7369338105:
                 await event.respond('سازنده رو نمیتونی حذف کنی',buttons=public_button)
-            cursor0.execute(f'SELECT ID FROM Admins WHERE ID = {int(ida.message)}')
+            cursor0.execute('SELECT ID FROM Admins WHERE ID = ?', (int(ida.message),))
             adidob = cursor0.fetchone()
             if int(ida.message) == adidob[0]:
                 userrr = await bot.get_entity(int(ida.message))
-                cursor0.execute(f'DELETE FROM Admins WHERE ID = {int(ida.message)}')
-                cursor0.execute(f'DELETE FROM Title WHERE ID = {int(ida.message)}')
+                cursor0.execute('DELETE FROM Admins WHERE ID = ?', (int(ida.message),))
+                cursor0.execute('DELETE FROM Title WHERE ID = ?', (int(ida.message),))
                 admins_num -= 1
                 con0.commit()
                 con0.close()
@@ -765,7 +798,7 @@ async def inline(event: Message):
             lo = None
             conp = sqlite3.connect('BotData.db')
             cursorp = conp.cursor()
-            cursorp.execute(f'SELECT ID FROM Admins')
+            cursorp.execute('SELECT ID FROM Admins')
             adminssa = cursorp.fetchall()
             d = []
             for adsa in adminssa:
@@ -774,13 +807,13 @@ async def inline(event: Message):
             if event.sender_id in d:
                 lo = event.sender_id
             print(lo)
-            cursorp.execute(f'SELECT Amount FROM Admins WHERE ID = {lo}')
+            cursorp.execute('SELECT Amount FROM Admins WHERE ID = ?', (lo,))
             sghf = cursorp.fetchone()
             if event.sender_id == lo and num < sghf[0]:
                 admin_ban_mes[event.message_id] = lo
                 mesa[event.message_id] = num
                 global mes_maf
-                cursorp.execute(f'SELECT Link FROM Admins WHERE ID = {lo}')
+                cursorp.execute('SELECT Link FROM Admins WHERE ID = ?', (lo,))
                 game = cursorp.fetchone()
                 await event.edit(buttons=[[Button.inline('شرکت در دوئل 💥',b'sh')],[Button.url('ورود به بازی ⬅️',f'{game[0]}')]])
                 ban_zrf[event.message_id] = (0,0)
@@ -811,14 +844,14 @@ async def inline(event: Message):
             else:
                 con = sqlite3.connect('BotData.db')
                 cursor = con.cursor()
-                d = cursor.execute(f"UPDATE Admins SET Banner = '{ban.message}' WHERE ID = {event.sender_id}")
+                d = cursor.execute("UPDATE Admins SET Banner = ? WHERE ID = ?", (ban.message, event.sender_id))
                 con.commit()
                 con.close()
                 await event.respond('تنظیم شد')
     elif event.data == b'bannerr':
         con = sqlite3.connect('BotData.db')
         cursor = con.cursor()
-        d = cursor.execute(f'SELECT Banner FROM Admins WHERE ID = {event.sender_id}')
+        d = cursor.execute('SELECT Banner FROM Admins WHERE ID = ?', (event.sender_id,))
         ad = cursor.fetchone()
         await event.edit(f'{ad[0]}',buttons=[[Button.inline('برگشت','backk')]])
         con.commit()
@@ -827,18 +860,18 @@ async def inline(event: Message):
         try:
             cond = sqlite3.connect('BotData.db')
             cursord = cond.cursor()
-            cursord.execute(f'SELECT ID FROM Users WHERE ID = {event.sender_id}')
+            cursord.execute('SELECT ID FROM Users WHERE ID = ?', (event.sender_id,))
             iddb = cursord.fetchone()
-            cursord.execute(f'SELECT Sender FROM Names WHERE Sender = {event.sender_id}')
+            cursord.execute('SELECT Sender FROM Names WHERE Sender = ?', (event.sender_id,))
             usad = cursord.fetchone()
-            cursord.execute(f'SELECT Amount FROM Names WHERE Sender = {event.sender_id}')
+            cursord.execute('SELECT Amount FROM Names WHERE Sender = ?', (event.sender_id,))
             zrf = cursord.fetchone()
-            cursord.execute(f'SELECT Block FROM Users WHERE ID = {event.sender_id}')
+            cursord.execute('SELECT Block FROM Users WHERE ID = ?', (event.sender_id,))
             is_block = cursord.fetchone()
             if iddb == None:
-                cursord.execute(f'INSERT INTO Users (ID) VALUES ({event.sender_id})')
+                cursord.execute('INSERT INTO Users (ID) VALUES (?)', (event.sender_id,))
             elif usad == None:
-                cursord.execute(f'INSERT INTO Names (ID,Sender,Amount) VALUES ({event.message_id},{event.sender_id},1)')
+                cursord.execute('INSERT INTO Names (ID,Sender,Amount) VALUES (?,?,1)', (event.message_id, event.sender_id))
             cond.commit()
             cond.close()
             if event.sender_id not in user_num_daul:
@@ -860,7 +893,7 @@ async def inline(event: Message):
             elif event.sender_id in users_name:
                 cds = sqlite3.connect('BotData.db')
                 cdsc = cds.cursor()
-                cdsc.execute(f'SELECT Name FROM Users WHERE ID = {event.sender_id}')
+                cdsc.execute('SELECT Name FROM Users WHERE ID = ?', (event.sender_id,))
                 usdb = cdsc.fetchone()
                 c = await bot.get_messages(channelid,ids=event.message_id)
                 m = await bot.get_entity(event.sender_id)
@@ -891,7 +924,7 @@ async def inline(event: Message):
             elif event.sender_id not in users_name:
                 cds = sqlite3.connect('BotData.db')
                 cdsc = cds.cursor()
-                cdsc.execute(f'SELECT Name FROM Users WHERE ID = {event.sender_id}')
+                cdsc.execute('SELECT Name FROM Users WHERE ID = ?', (event.sender_id,))
                 usdb = cdsc.fetchone()
                 c = await bot.get_messages(channelid,ids=event.message_id)
                 m = await bot.get_entity(event.sender_id)
@@ -920,14 +953,14 @@ async def inline(event: Message):
     elif event.data == b'un':
         conh = sqlite3.connect('BotData.db')
         cra = conh.cursor()
-        cra.execute(f'UPDATE Users SET Block = 0 WHERE ID = {user_dual[event.message_id]}')
+        cra.execute('UPDATE Users SET Block = 0 WHERE ID = ?', (user_dual[event.message_id],))
         await event.answer('کاربر انبلاک شد',alert=True)
         conh.commit()
         conh.close()
     elif event.data == b'bl':
         conhh = sqlite3.connect('BotData.db')
         crah = conhh.cursor()
-        crah.execute(f'UPDATE Users SET Block = 1 WHERE ID = {user_dual[event.message_id]}')
+        crah.execute('UPDATE Users SET Block = 1 WHERE ID = ?', (user_dual[event.message_id],))
         await event.answer('کاربر بلاک شد',alert=True)
         conhh.commit()
         conhh.close()
@@ -1106,26 +1139,26 @@ async def chs(event):
                                 await bot.edit_message(entity=channelid,message=d,text=ca.message + f'\n-\n[{user1.first_name}](tg://user?id={user1.id}) : {f1}\n[{user2.first_name}](tg://user?id={user2.id}) : {f2}\n-\n{user1.first_name} Win🤩🎉')
                             datac = sqlite3.connect('BotData.db')
                             dataa = datac.cursor()
-                            dataa.execute(f'UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Wins = Wins + 1 WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Amonut = Amonut + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Allamount = Allamount + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Amonut = Amonut + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Allamount = Allamount + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = {f_dual3[event.id]}')
+                            dataa.execute('UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = ?', (f_dual2[event.id],))
+                            dataa.execute('UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = ?', (f_dual2[event.id],))
+                            dataa.execute('UPDATE Users SET Wins = Wins + 1 WHERE ID = ?', (f_dual2[event.id],))
+                            dataa.execute('UPDATE Users SET Amonut = Amonut + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual2[event.id]))
+                            dataa.execute('UPDATE Users SET Allamount = Allamount + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual2[event.id]))
+                            dataa.execute('UPDATE Users SET Amonut = Amonut + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual3[event.id]))
+                            dataa.execute('UPDATE Users SET Allamount = Allamount + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual3[event.id]))
+                            dataa.execute('UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = ?', (f_dual3[event.id],))
+                            dataa.execute('UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = ?', (f_dual3[event.id],))
                             num0 = daul_num[event.forward.channel_post]
                             num000 = round(num0 * 1.8182)
                             num00 = num0 * 2 - num0 * 1.8182
                             sod = round(num00)
                             global lo
-                            dataa.execute(f'UPDATE Users SET Sodday = Sodday + {num000 - num0} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Allsod = Allsod + {num000 - num0} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Loseday = Loseday + {sop(f_dual3[event.id]) - num0} WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Alllose = Alllose + {sop(f_dual3[event.id]) - num0} WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Admins SET ProfitDay = ProfitDay + {sod} WHERE ID = {admin_dual_mes[event.forward.channel_post]}')
-                            dataa.execute(f'UPDATE Admins SET AllProfit = AllProfit + {sod} WHERE ID = {admin_dual_mes[event.forward.channel_post]}')
+                            dataa.execute('UPDATE Users SET Sodday = Sodday + ? WHERE ID = ?', (num000 - num0, f_dual2[event.id]))
+                            dataa.execute('UPDATE Users SET Allsod = Allsod + ? WHERE ID = ?', (num000 - num0, f_dual2[event.id]))
+                            dataa.execute('UPDATE Users SET Loseday = Loseday + ? WHERE ID = ?', (sop(f_dual3[event.id]) - num0, f_dual3[event.id]))
+                            dataa.execute('UPDATE Users SET Alllose = Alllose + ? WHERE ID = ?', (sop(f_dual3[event.id]) - num0, f_dual3[event.id]))
+                            dataa.execute('UPDATE Admins SET ProfitDay = ProfitDay + ? WHERE ID = ?', (sod, admin_dual_mes[event.forward.channel_post]))
+                            dataa.execute('UPDATE Admins SET AllProfit = AllProfit + ? WHERE ID = ?', (sod, admin_dual_mes[event.forward.channel_post]))
                             datac.commit()
                             datac.close()
                             await client.send_message(entity=admin_dual_mes[event.forward.channel_post],message=f'ادمین گرامی\n+{sod} سود گرفتی\nاز دوعل\n{channel_link}/{mess.id}')
@@ -1145,25 +1178,25 @@ async def chs(event):
                                 await bot.edit_message(entity=channelid,message=d,text=ca.message + f'\n-\n[{user1.first_name}](tg://user?id={user1.id}) : {f1}\n[{user2.first_name}](tg://user?id={user2.id}) : {f2}\n-\n{user2.first_name} Win🤩🎉')
                             datac = sqlite3.connect('BotData.db')
                             dataa = datac.cursor()
-                            dataa.execute(f'UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Wins = Wins + 1 WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Amonut = Amonut + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Allamount = Allamount + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Amonut = Amonut + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Allamount = Allamount + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual3[event.id]}')
+                            dataa.execute('UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = ?', (f_dual2[event.id],))
+                            dataa.execute('UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = ?', (f_dual3[event.id],))
+                            dataa.execute('UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = ?', (f_dual2[event.id],))
+                            dataa.execute('UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = ?', (f_dual3[event.id],))
+                            dataa.execute('UPDATE Users SET Wins = Wins + 1 WHERE ID = ?', (f_dual3[event.id],))
+                            dataa.execute('UPDATE Users SET Amonut = Amonut + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual2[event.id]))
+                            dataa.execute('UPDATE Users SET Allamount = Allamount + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual2[event.id]))
+                            dataa.execute('UPDATE Users SET Amonut = Amonut + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual3[event.id]))
+                            dataa.execute('UPDATE Users SET Allamount = Allamount + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual3[event.id]))
                             num0 = daul_num[event.forward.channel_post]
                             num000 = num0 * 1.8182
                             num00 = num0 * 2 - num0 * 1.8182
                             sod = round(num00)
-                            dataa.execute(f'UPDATE Users SET Sodday = Sodday + {num000 - num0} WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Allsod = Allsod + {num000 - num0} WHERE ID = {f_dual3[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Loseday = Loseday + {sop(f_dual2[event.id]) - num0} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Users SET Alllose = Alllose + {sop(f_dual2[event.id]) - num0} WHERE ID = {f_dual2[event.id]}')
-                            dataa.execute(f'UPDATE Admins SET ProfitDay = ProfitDay + {sod} WHERE ID = {admin_dual_mes[event.forward.channel_post]}')
-                            dataa.execute(f'UPDATE Admins SET AllProfit = AllProfit + {sod} WHERE ID = {admin_dual_mes[event.forward.channel_post]}')
+                            dataa.execute('UPDATE Users SET Sodday = Sodday + ? WHERE ID = ?', (num000 - num0, f_dual3[event.id]))
+                            dataa.execute('UPDATE Users SET Allsod = Allsod + ? WHERE ID = ?', (num000 - num0, f_dual3[event.id]))
+                            dataa.execute('UPDATE Users SET Loseday = Loseday + ? WHERE ID = ?', (sop(f_dual2[event.id]) - num0, f_dual2[event.id]))
+                            dataa.execute('UPDATE Users SET Alllose = Alllose + ? WHERE ID = ?', (sop(f_dual2[event.id]) - num0, f_dual2[event.id]))
+                            dataa.execute('UPDATE Admins SET ProfitDay = ProfitDay + ? WHERE ID = ?', (sod, admin_dual_mes[event.forward.channel_post]))
+                            dataa.execute('UPDATE Admins SET AllProfit = AllProfit + ? WHERE ID = ?', (sod, admin_dual_mes[event.forward.channel_post]))
                             datac.commit()
                             datac.close()
                             await client.send_message(entity=admin_dual_mes[event.forward.channel_post],message=f'ادمین گرامی\n+{sod} سود گرفتی\nاز دوعل\n{channel_link}/{mess.id}')
@@ -1201,19 +1234,19 @@ async def chs(event):
                 num000 = num0 * 1.8182
                 num00 = num0 * 2 - num0 * 1.8182
                 sod = round(num00)
-                dataa.execute(f'UPDATE Users SET Sodday = Sodday + {num000 - num0} WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET Allsod = Allsod + {num000 - num0} WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET Loseday = Loseday + {sop(f_dual3[event.id]) - num0} WHERE ID = {f_dual3[event.id]}')
-                dataa.execute(f'UPDATE Users SET Alllose = Alllose + {sop(f_dual3[event.id]) - num0} WHERE ID = {f_dual3[event.id]}')
+                dataa.execute('UPDATE Users SET Sodday = Sodday + ? WHERE ID = ?', (num000 - num0, f_dual2[event.id]))
+                dataa.execute('UPDATE Users SET Allsod = Allsod + ? WHERE ID = ?', (num000 - num0, f_dual2[event.id]))
+                dataa.execute('UPDATE Users SET Loseday = Loseday + ? WHERE ID = ?', (sop(f_dual3[event.id]) - num0, f_dual3[event.id]))
+                dataa.execute('UPDATE Users SET Alllose = Alllose + ? WHERE ID = ?', (sop(f_dual3[event.id]) - num0, f_dual3[event.id]))
                 datac = sqlite3.connect('BotData.db')
                 dataa = datac.cursor()
-                dataa.execute(f'UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET Wins = Wins + 1 WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET Amonut = Amonut + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET Allamount = Allamount + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Admins SET ProfitDay = ProfitDay + {sod} WHERE ID = {lo}')
-                dataa.execute(f'UPDATE Admins SET AllProfit = AllProfit + {sod} WHERE ID = {lo}')
+                dataa.execute('UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = ?', (f_dual2[event.id],))
+                dataa.execute('UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = ?', (f_dual2[event.id],))
+                dataa.execute('UPDATE Users SET Wins = Wins + 1 WHERE ID = ?', (f_dual2[event.id],))
+                dataa.execute('UPDATE Users SET Amonut = Amonut + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual2[event.id]))
+                dataa.execute('UPDATE Users SET Allamount = Allamount + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual2[event.id]))
+                dataa.execute('UPDATE Admins SET ProfitDay = ProfitDay + ? WHERE ID = ?', (sod, lo))
+                dataa.execute('UPDATE Admins SET AllProfit = AllProfit + ? WHERE ID = ?', (sod, lo))
                 datac.commit()
                 datac.close()
                 await client.send_message(entity=admin_dual_mes[event.forward.channel_post],message=f'ادمین گرامی\n+{sod} سود گرفتی\nاز دوعل\n{channel_link}/{mess.id}')
@@ -1228,19 +1261,19 @@ async def chs(event):
                 num0 = daul_num[event.forward.channel_post]
                 num00 = num0 * 2 - num0 * 1.8182
                 sod = round(num00)
-                dataa.execute(f'UPDATE Users SET Sodday = Sodday + {num000 - num0} WHERE ID = {f_dual3[event.id]}')
-                dataa.execute(f'UPDATE Users SET Allsod = Allsod + {num000 - num0} WHERE ID = {f_dual3[event.id]}')
-                dataa.execute(f'UPDATE Users SET Loseday = Loseday + {sop(f_dual2[event.id]) - num0} WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET Alllose = Alllose + {sop(f_dual2[event.id]) - num0} WHERE ID = {f_dual2[event.id]}')
+                dataa.execute('UPDATE Users SET Sodday = Sodday + ? WHERE ID = ?', (num000 - num0, f_dual3[event.id]))
+                dataa.execute('UPDATE Users SET Allsod = Allsod + ? WHERE ID = ?', (num000 - num0, f_dual3[event.id]))
+                dataa.execute('UPDATE Users SET Loseday = Loseday + ? WHERE ID = ?', (sop(f_dual2[event.id]) - num0, f_dual2[event.id]))
+                dataa.execute('UPDATE Users SET Alllose = Alllose + ? WHERE ID = ?', (sop(f_dual2[event.id]) - num0, f_dual2[event.id]))
                 datac = sqlite3.connect('BotData.db')
                 dataa = datac.cursor()
-                dataa.execute(f'UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = {f_dual3[event.id]}')
-                dataa.execute(f'UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = {f_dual3[event.id]}')
-                dataa.execute(f'UPDATE Users SET Wins = Wins + 1 WHERE ID = {f_dual2[event.id]}')
-                dataa.execute(f'UPDATE Users SET Amonut = Amonut + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual3[event.id]}')
-                dataa.execute(f'UPDATE Users SET Allamount = Allamonut + {daul_num[event.forward.channel_post]} WHERE ID = {f_dual3[event.id]}')
-                dataa.execute(f'UPDATE Admins SET ProfitDay = ProfitDay + {sod} WHERE ID = {admin_dual_mes[event.forward.channel_post]}')
-                dataa.execute(f'UPDATE Admins SET AllProfit = AllProfit + {sod} WHERE ID = {admin_dual_mes[event.forward.channel_post]}')
+                dataa.execute('UPDATE Users SET Dualnumday = Dualnumday + 1 WHERE ID = ?', (f_dual3[event.id],))
+                dataa.execute('UPDATE Users SET DualNum = Dualnum + 1 WHERE ID = ?', (f_dual3[event.id],))
+                dataa.execute('UPDATE Users SET Wins = Wins + 1 WHERE ID = ?', (f_dual2[event.id],))
+                dataa.execute('UPDATE Users SET Amonut = Amonut + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual3[event.id]))
+                dataa.execute('UPDATE Users SET Allamount = Allamount + ? WHERE ID = ?', (daul_num[event.forward.channel_post], f_dual3[event.id]))
+                dataa.execute('UPDATE Admins SET ProfitDay = ProfitDay + ? WHERE ID = ?', (sod, admin_dual_mes[event.forward.channel_post]))
+                dataa.execute('UPDATE Admins SET AllProfit = AllProfit + ? WHERE ID = ?', (sod, admin_dual_mes[event.forward.channel_post]))
                 datac.commit()
                 datac.close()
                 await client.send_message(entity=admin_dual_mes[event.forward.channel_post],message=f'ادمین گرامی\n+{sod} سود گرفتی\nاز دوعل\n{channel_link}/{mess.id}')
@@ -1266,9 +1299,9 @@ async def inlineQ(event):
         pass
     con = sqlite3.connect('BotData.db')
     cursor = con.cursor()
-    cursor.execute(f'SELECT Banner FROM Admins WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT Banner FROM Admins WHERE ID = ?', (event.sender_id,))
     adb = cursor.fetchall()
-    cursor.execute(f'SELECT ID FROM Admins WHERE ID = {event.sender_id}')
+    cursor.execute('SELECT ID FROM Admins WHERE ID = ?', (event.sender_id,))
     ad = cursor.fetchone()
     for ban in adb:
         pass
